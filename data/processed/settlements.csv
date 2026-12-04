@@ -1,0 +1,5 @@
+settlement_id,name,latitude,longitude,place,population,coordinate_method,source_url,source_id
+osm_relation_15519270,Покровск,61.4832700,129.1540617,town,,nominatim_centroid,https://www.openstreetmap.org/relation/15519270,e80bacf6a3bbb339e03037f380e0d176bfddedd13db7b19c5a2c4828b9a594f5
+osm_way_487964544,Мохсоголлох,61.3946970,128.9417777,town,,nominatim_centroid,https://www.openstreetmap.org/way/487964544,a4498881a3d7573c78b6c48cd34d3bc6e4fddadccb62db2daec5e5a0d6bae2b8
+osm_way_104668564,Булгунняхтах,61.3005037,128.6609323,village,,nominatim_centroid,https://www.openstreetmap.org/way/104668564,22bdc86433548d498307b7939dd6516c2aa22520d2cdb09169fb23e35b2c0dce
+osm_relation_17449670,Тит-Ары,61.2262765,127.7330538,village,,nominatim_centroid,https://www.openstreetmap.org/relation/17449670,c1baa507b52cee47ada04be27146b687fe41ca815639e354090b72d65dadd571

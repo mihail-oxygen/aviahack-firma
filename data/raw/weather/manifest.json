@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source": "Open-Meteo Historical Weather API / ERA5",
+  "retrieved_at_utc": "2026-12-04T15:51:53.817825+00:00",
+  "status": "complete",
+  "artifacts": [
+    {
+      "point_id": "pokrovsk",
+      "raw_path": "pokrovsk.json",
+      "sha256": "c7ea76b29a8621a0e47cda1c1922f7444220d4eabbd22b1eccdaa4cfb7772ce1",
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.4832700&longitude=129.1540617&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms"
+    },
+    {
+      "point_id": "mokhsogollokh",
+      "raw_path": "mokhsogollokh.json",
+      "sha256": "2c2450653f6be3f0a934d09cd13f31ff9d5b3bd97ff2617dc6c1e69e9f6f9d22",
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.3946970&longitude=128.9417777&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms"
+    },
+    {
+      "point_id": "bulgunnyakhtakh",
+      "raw_path": "bulgunnyakhtakh.json",
+      "sha256": "deb095544888cc46412a4b55a17f6d0ae4bfc542f81349311120ae9b1621d2b1",
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.3005037&longitude=128.6609323&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms"
+    },
+    {
+      "point_id": "tit_ary",
+      "raw_path": "tit_ary.json",
+      "sha256": "ab04f34ad9571523af1f5606d69171ba5e2b3672faf954cb0c02382e0c4a96ce",
+      "request_url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.2262765&longitude=127.7330538&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms"
+    }
+  ],
+  "attribution": "Weather data by Open-Meteo; ERA5 reanalysis by ECMWF / Copernicus",
+  "license_url": "https://open-meteo.com/en/terms",
+  "points": [
+    {
+      "point_id": "pokrovsk",
+      "name": "Покровск",
+      "latitude": "61.4832700",
+      "longitude": "129.1540617"
+    },
+    {
+      "point_id": "mokhsogollokh",
+      "name": "Мохсоголлох",
+      "latitude": "61.3946970",
+      "longitude": "128.9417777"
+    },
+    {
+      "point_id": "bulgunnyakhtakh",
+      "name": "Булгунняхтах",
+      "latitude": "61.3005037",
+      "longitude": "128.6609323"
+    },
+    {
+      "point_id": "tit_ary",
+      "name": "Тит-Ары",
+      "latitude": "61.2262765",
+      "longitude": "127.7330538"
+    }
+  ],
+  "year": 2025,
+  "timezone": "Asia/Yakutsk",
+  "model": "era5"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "source": "OpenStreetMap via Overpass API",
+  "retrieved_at_utc": "2026-12-04T15:49:22.070264+00:00",
+  "status": "failed",
+  "artifacts": [
+    {
+      "raw_path": "settlements.json",
+      "sha256": "afa80eb2e0112d3a6e5427d6f0ed402b6cb2c0a25fa648a128cdd04bd08e22ec",
+      "request_url": "https://overpass.kumi.systems/api/interpreter"
+    }
+  ],
+  "bbox_south_west_north_east": null,
+  "osm_relation": 1399817,
+  "attribution": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "query": "[out:json][timeout:120];area(3601399817)->.district;nwr[\"place\"~\"^(city|town|village|hamlet)$\"][\"name\"](area.district);out center tags;",
+  "error": "API did not return valid JSON"
+}

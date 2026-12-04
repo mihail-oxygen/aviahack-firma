@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source": "OpenStreetMap via Overpass API",
+  "retrieved_at_utc": "2026-12-04T15:50:38.358940+00:00",
+  "status": "failed",
+  "artifacts": [],
+  "bbox_south_west_north_east": null,
+  "osm_relation": 1399817,
+  "attribution": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "query": "[out:json][timeout:120];area(3601399817)->.district;nwr[\"place\"~\"^(city|town|village|hamlet)$\"][\"name\"](area.district);out center tags;",
+  "error": "HTTP 502 from public API; no substitute data generated"
+}

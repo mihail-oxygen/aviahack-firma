@@ -1,0 +1,7 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search?q=Khangalassky+District%2C+Russia&format=jsonv2&addressdetails=1&polygon_geojson=1&limit=1",
+  "retrieved_at_utc": "2026-12-04T15:46:46.957183+00:00",
+  "http_status": 200,
+  "sha256": "bb011f96633fff6a5d196675ce25a6a8a635abb18bbad349df67c0d24199dfbd",
+  "bytes": 116071
+}

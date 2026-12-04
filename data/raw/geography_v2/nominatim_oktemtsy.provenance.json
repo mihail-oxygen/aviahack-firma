@@ -1,0 +1,10 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search?q=%D0%9E%D0%BA%D1%82%D1%91%D0%BC%D1%86%D1%8B%2C+%D0%AF%D0%BA%D1%83%D1%82%D0%B8%D1%8F&format=jsonv2&addressdetails=1&limit=3",
+  "retrieved_at_utc": "2026-12-04T16:04:21.969116+00:00",
+  "status": "complete",
+  "attribution": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "http_status": 200,
+  "sha256": "92fc9e39027fd3851c2c959d8ced3b3d309f4ec6665539b96355160ce16bd758",
+  "bytes": 976
+}

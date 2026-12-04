@@ -1,0 +1,7 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search?q=Bulgunnyakhtakh%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+  "retrieved_at_utc": "2026-12-04T15:51:12.329740+00:00",
+  "http_status": 200,
+  "sha256": "22bdc86433548d498307b7939dd6516c2aa22520d2cdb09169fb23e35b2c0dce",
+  "bytes": 1028
+}

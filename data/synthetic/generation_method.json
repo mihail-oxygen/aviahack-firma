@@ -1,0 +1,31 @@
+{
+  "dataset_type": "synthetic",
+  "scenario": "synthetic_medical_or_marketplace",
+  "seed": 42,
+  "count": 500,
+  "generator": "scripts/data_pipeline.py generate-requests",
+  "command": "python scripts/data_pipeline.py generate-requests --settlements data/processed/settlements.csv --output data/synthetic/requests.csv --seed 42 --count 500",
+  "random_algorithm": "Python random.Random(42), sorted settlement IDs; independent artificial choices; no demand calibration",
+  "origin_destination": "sample two distinct settlement IDs without replacement for each request",
+  "ready_at": "uniform integer hour from 2025-01-01T00:00+09:00 through start+8735hours; last24hours excluded to keep due_at in2025",
+  "due_at": "ready_at + uniform choice of 6,12,24 hours",
+  "mass_kg": "uniform integer1..50 divided by10, i.e.0.1..5.0kg, 0.1kg steps",
+  "priority": "uniform independent choice normal/high; modeled label, no clinical priority",
+  "personal_data": false,
+  "weather_dependency": false,
+  "real_demand_claim": false,
+  "interpretation": "Example workload only; does not encode observed volumes, clinical needs, commercial commitments, travel times or drone capacity limits",
+  "schema": [
+    "request_id",
+    "origin_id",
+    "destination_id",
+    "ready_at",
+    "due_at",
+    "mass_kg",
+    "priority",
+    "scenario",
+    "seed"
+  ],
+  "settlement_input_sha256": "b10e7c5b0cf610891f98b432b242f64cbb724a2a4e5dd8cf1d7b203c07aa16fc",
+  "request_output_sha256": "0ae335fb6e08706763612a5df8aadce52128950cffafad0d1b837bf7ef9a11fd"
+}

@@ -1,0 +1,7 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search?q=Pokrovsk%2C+Sakha%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+  "retrieved_at_utc": "2026-12-04T15:50:55.873450+00:00",
+  "http_status": 200,
+  "sha256": "e80bacf6a3bbb339e03037f380e0d176bfddedd13db7b19c5a2c4828b9a594f5",
+  "bytes": 991
+}
