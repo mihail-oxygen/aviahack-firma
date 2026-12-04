@@ -1,0 +1,8 @@
+# Versions verified locally with Python 3.14.0 on Windows; no installation performed here.
+numpy==2.2.6
+rasterio==1.5.2
+pyproj==3.8.0
+pyvista==0.49.3
+vtk==9.7.2
+matplotlib==3.11.2
+Pillow==11.3.0
