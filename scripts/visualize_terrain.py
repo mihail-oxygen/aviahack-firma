@@ -506,48 +506,28 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
                                  shape_opacity=0.75, pickable=False)
     zone_label = plotter.add_point_labels(
         np.array([[zone_east, zone_north, zone_top * vertical_exaggeration]]),
-        ["SYNTHETIC CELLULAR NO-SIGNAL ZONE"], font_size=12, text_color=INK,
+        ["SYNTHETIC NO-SIGNAL ZONE"], font_size=12, text_color=INK,
         show_points=False, shape_color=BACKGROUND, shape_opacity=0.9,
         pickable=False, name="synthetic_zone_label")
     zone_actors.append(zone_label)
-    inside_zone = np.hypot(route_east - zone_east, route_north - zone_north) < zone_radius_m
-    previous_inside = np.r_[False, inside_zone[:-1]]
-    entry_positions = np.flatnonzero(inside_zone & ~previous_inside)
-    exit_positions = np.flatnonzero(~inside_zone & previous_inside)
-    gnss_loss_start = round((len(route_points) - 1) * 0.72)
-    gnss_loss_end = round((len(route_points) - 1) * 0.88)
-    event_positions = sorted({0, gnss_loss_start, gnss_loss_end,
-                              *[int(position) for position in entry_positions],
-                              *[int(position) for position in exit_positions]})
     state = {"index": 0, "visible": True, "playing": False, "picked": None,
              "timer_started": False, "comparison_visible": True, "zone_visible": True}
     widgets = {}
 
     def update_status() -> None:
         position = state["index"]
-        if inside_zone[position]:
-            cellular_status = "2/3 LOST"
-        elif np.any(inside_zone[:position]):
-            cellular_status = "3/3 RESTORED"
-        else:
-            cellular_status = "1/3 AVAILABLE"
-        if position < gnss_loss_start:
-            gnss_status = "AVAILABLE"
-        elif position < gnss_loss_end:
-            gnss_status = "LOST"
-        else:
-            gnss_status = "RESTORED"
+        in_zone = np.hypot(route_east[position] - zone_east,
+                           route_north[position] - zone_north) < zone_radius_m
         route_label = "A: synthetic direct" if trajectory_csv is None else "A: model CSV"
-        text = ("REAL DEM - SIGNAL STATES ARE SYNTHETIC\n"
-                f"CELLULAR: {cellular_status}  |  GNSS (separate simulated event): {gnss_status}\n"
+        text = ("REAL DEM - SYNTHETIC NO-SIGNAL SCENARIO\n"
                 f"{'Simulated route' if trajectory_csv is None else 'Model trajectory'}: "
                 f"{distance_m[position] / 1000:.1f} / {distance_m[-1] / 1000:.1f} km\n"
                 f"Marker: {format_position(route_lat[position], route_lon[position])}\n"
                 f"Surface: {route_elevation[position]:.1f} m  |  "
                 f"Marker: {marker_altitude[position]:.1f} m  |  "
                 f"Above ground: {clearance[position]:.1f} m\n"
-                 f"Synthetic cellular zone (R={zone_radius_m / 1000:.1f} km): "
-                 f"marker {'INSIDE' if inside_zone[position] else 'outside'}\n"
+                 f"SYNTHETIC no-signal zone (R={zone_radius_m / 1000:.1f} km): "
+                 f"marker {'INSIDE' if in_zone else 'outside'}\n"
                  f"{route_label} (orange): {distance_m[-1] / 1000:.1f} km  |  "
                  f"min ground distance ~{np.min(clearance):.0f} m  |  "
                  f"in zone ~{primary_zone_m / 1000:.1f} km")
@@ -612,26 +592,16 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
         set_playing(not state["playing"])
         widgets["play"].GetRepresentation().SetState(int(state["playing"]))
 
-    def show_position(position: int) -> None:
-        state["index"] = position
-        marker.position = (route_east[position], route_north[position],
-                           marker_altitude[position] * vertical_exaggeration)
-        surface_foot.position = (route_east[position], route_north[position],
-                                 route_elevation[position] * vertical_exaggeration)
-        guide_mesh.points = guide_points(position)
-        update_status()
-        plotter.render()
-
     def animate(_step: int) -> None:
         if state["playing"]:
-            show_position((state["index"] + 1) % len(route_points))
-
-    def next_event() -> None:
-        state["playing"] = False
-        widgets["play"].GetRepresentation().SetState(0)
-        next_position = next((position for position in event_positions if position > state["index"]),
-                             event_positions[0])
-        show_position(next_position)
+            state["index"] = (state["index"] + 1) % len(route_points)
+            marker.position = (route_east[state["index"]], route_north[state["index"]],
+                               marker_altitude[state["index"]] * vertical_exaggeration)
+            surface_foot.position = (route_east[state["index"]], route_north[state["index"]],
+                                     route_elevation[state["index"]] * vertical_exaggeration)
+            guide_mesh.points = guide_points(state["index"])
+            update_status()
+            plotter.render()
 
     def pick_surface(point) -> None:
         if point is None or not np.all(np.isfinite(point)):
@@ -650,7 +620,7 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
     plotter.enable_surface_point_picking(callback=pick_surface, left_clicking=False,
                                          show_point=False, show_message=False)
     plotter.add_text("LMB rotate  |  wheel zoom  |  middle drag pan\n"
-                     "R reset  |  T route  |  C compare  |  Z zone  |  A play  |  N next event  |  right click inspect",
+                     "R reset  |  T route  |  C compare  |  Z zone  |  A play/pause  |  right click inspect",
                      position="lower_left", font_size=11, color=INK)
     widgets["route"] = plotter.add_checkbox_button_widget(
         set_route_visible, value=True, position=(15, 85), size=28,
@@ -673,17 +643,6 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
         color_on=UI_ACCENT, color_off="#A8B9BE", background_color=BACKGROUND
     )
     plotter.add_text("Synthetic zone", position=(54, 271), font_size=11, color=INK)
-    next_widget = {}
-
-    def click_next_event(_value: bool) -> None:
-        next_event()
-        next_widget["button"].GetRepresentation().SetState(0)
-
-    next_widget["button"] = plotter.add_checkbox_button_widget(
-        click_next_event, value=False, position=(15, 310), size=28,
-        color_on=UI_ACCENT, color_off="#A8B9BE", background_color=BACKGROUND
-    )
-    plotter.add_text("Next signal event", position=(54, 316), font_size=11, color=INK)
     update_status()
     plotter.view_isometric()
     plotter.reset_camera()
@@ -711,7 +670,6 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
         plotter.add_key_event("c", toggle_comparison)
     plotter.add_key_event("z", toggle_zone)
     plotter.add_key_event("a", toggle_animation)
-    plotter.add_key_event("n", next_event)
     return plotter
 
 
