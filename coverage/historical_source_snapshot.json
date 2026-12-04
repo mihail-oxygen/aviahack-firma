@@ -1,0 +1,33 @@
+{
+  "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+  "source_url": "https://play.clickhouse.com/?user=play&query=SELECT+radio%2Cmcc%2Cnet%2Carea%2Ccell%2Cunit%2Clon%2Clat%2Crange%2Csamples%2Cchangeable%2CtoUnixTimestamp%28created%29+AS+created%2CtoUnixTimestamp%28updated%29+AS+updated%2CaverageSignal+FROM+cell_towers+WHERE+mcc%3D250+AND+lon+BETWEEN+105+AND+163+AND+lat+BETWEEN+55+AND+77+ORDER+BY+radio%2Cnet%2Carea%2Ccell+FORMAT+CSVWithNames",
+  "query": "SELECT radio,mcc,net,area,cell,unit,lon,lat,range,samples,changeable,toUnixTimestamp(created) AS created,toUnixTimestamp(updated) AS updated,averageSignal FROM cell_towers WHERE mcc=250 AND lon BETWEEN 105 AND 163 AND lat BETWEEN 55 AND 77 ORDER BY radio,net,area,cell FORMAT CSVWithNames",
+  "historical": true,
+  "attribution": {
+    "source": "https://opencellid.org",
+    "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+  },
+  "sha256": "d1fbafba3e5a61863955d737dc5743380f3600b36a74e25e37443e2c72886272",
+  "bbox": [
+    105,
+    55,
+    163,
+    77
+  ],
+  "area_kind": "bounding_box_not_administrative_boundary",
+  "counts": {
+    "rows": 7854,
+    "invalid": 0,
+    "outside": 0,
+    "cells": 7854
+  },
+  "imported_at": "2026-12-04T21:25:40.543168+00:00",
+  "warnings": [
+    "Not an RF coverage map",
+    "No data does not mean no service",
+    "Not validated at flight altitude",
+    "A snapshot does not establish historical service availability"
+  ]
+}

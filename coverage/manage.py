@@ -1,6 +1,6 @@
 """Local OpenCellID snapshots. Python standard library only."""
 import argparse, csv, gzip, hashlib, json, math, os, shutil, tempfile
-import urllib.request
+import urllib.request, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -77,7 +77,7 @@ def import_csv(path, output, bbox, provenance):
             out.write("]}")
         if not counts["cells"]: raise ValueError("No matching cells; previous snapshot retained")
         if counts["invalid"]: raise ValueError(f"Invalid rows: {counts['invalid']}; previous snapshot retained")
-        manifest = dict(provenance, sha256=digest, bbox=list(bbox), area_kind="bounding_box_not_administrative_boundary", counts=counts, imported_at=datetime.now(timezone.utc).isoformat(), attribution=CREDIT, warnings=["Not an RF coverage map", "No data does not mean no service", "Not validated at flight altitude", "Current snapshot is not historical coverage for 2024"])
+        manifest = dict(provenance, sha256=digest, bbox=list(bbox), area_kind="bounding_box_not_administrative_boundary", counts=counts, imported_at=datetime.now(timezone.utc).isoformat(), attribution=provenance.get("attribution", CREDIT), warnings=["Not an RF coverage map", "No data does not mean no service", "Not validated at flight altitude", "A snapshot does not establish historical service availability"])
         (stage/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
         if not snapshot.exists(): stage.rename(snapshot)
         else: shutil.rmtree(stage)
@@ -107,9 +107,34 @@ def update(output, bbox):
             if temp.exists(): temp.unlink()
     return import_csv(dest, output, bbox, {"snapshot":f["path"].split("/")[1],"revision":revision,"source_file":f["path"],"source_url":f"{REPO}/datasets/{DATASET}/resolve/{revision}/{f['path']}"})
 
+def historical(output, bbox):
+    """Fetch bounded historical OpenCellID data from the public read-only playground."""
+    w,s,e,n=bbox
+    query = ("SELECT radio,mcc,net,area,cell,unit,lon,lat,range,samples,changeable,"
+             "toUnixTimestamp(created) AS created,toUnixTimestamp(updated) AS updated,averageSignal "
+             f"FROM cell_towers WHERE mcc=250 AND lon BETWEEN {w} AND {e} "
+             f"AND lat BETWEEN {s} AND {n} ORDER BY radio,net,area,cell FORMAT CSVWithNames")
+    url="https://play.clickhouse.com/?"+urllib.parse.urlencode({"user":"play","query":query})
+    raw=Path(output)/"historical"/"raw"
+    raw.mkdir(parents=True,exist_ok=True)
+    dest=raw/"clickhouse.csv"
+    temp=dest.with_suffix(".part")
+    try:
+        with urllib.request.urlopen(url,timeout=90) as r, temp.open("wb") as f:
+            shutil.copyfileobj(r,f)
+        # Publication validates the CSV before replacing either the pointer or cached input.
+        credit=dict(CREDIT,mirror="https://clickhouse.com/docs/get-started/sample-datasets/cell-towers")
+        manifest=import_csv(temp,Path(output)/"historical",bbox,{
+            "snapshot":"historical OpenCellID via ClickHouse (observations through 2020)",
+            "source_url":url,"query":query,"historical":True,"attribution":credit})
+        os.replace(temp,dest)
+        return manifest
+    finally:
+        if temp.exists(): temp.unlink()
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("command",choices=["update","import"])
+    p.add_argument("command",choices=["update","import","historical"])
     p.add_argument("--input",type=Path)
     p.add_argument("--output",type=Path,default=DATA)
     p.add_argument("--bbox",nargs=4,type=float,default=[105,55,163,77],metavar=("WEST","SOUTH","EAST","NORTH"))
@@ -118,7 +143,7 @@ def main():
     if not (-180<=w<e<=180 and -90<=s<n<=90): p.error("Invalid bbox")
     if a.command=="import" and not a.input: p.error("import requires --input")
     try:
-        result=update(a.output,a.bbox) if a.command=="update" else import_csv(a.input,a.output,a.bbox,{"snapshot":"local-import"})
+        result = historical(a.output,a.bbox) if a.command=="historical" else update(a.output,a.bbox) if a.command=="update" else import_csv(a.input,a.output,a.bbox,{"snapshot":"local-import"})
         print(json.dumps(result,ensure_ascii=True,indent=2))
     except Exception as exc:
         p.exit(1,f"Update failed ({type(exc).__name__}): {exc}\n")
