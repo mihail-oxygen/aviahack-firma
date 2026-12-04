@@ -1,0 +1,47 @@
+{
+  "source": "OSM via Nominatim",
+  "coverage": "Explicitly selected reference settlements, not a complete district census",
+  "district_raw": "C:\\Users\\asus\\OneDrive\\Desktop\\хэкатон рвб\\хак-ии-вызовы\\data\\raw\\geography\\nominatim_district.json",
+  "district_sha256": "bb011f96633fff6a5d196675ce25a6a8a635abb18bbad349df67c0d24199dfbd",
+  "district_name": "Хангаласский улус",
+  "coordinate_method": "nominatim_centroid",
+  "population": "Not returned; kept empty",
+  "evidence": [
+    {
+      "settlement_id": "osm_relation_15519270",
+      "point_id": "pokrovsk",
+      "raw_path": "C:\\Users\\asus\\OneDrive\\Desktop\\хэкатон рвб\\хак-ии-вызовы\\data\\raw\\geography\\nominatim_pokrovsk.json",
+      "request_url": "https://nominatim.openstreetmap.org/search?q=Pokrovsk%2C+Sakha%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+      "sha256": "e80bacf6a3bbb339e03037f380e0d176bfddedd13db7b19c5a2c4828b9a594f5",
+      "inside_district_polygon": true,
+      "address_county_matches": true
+    },
+    {
+      "settlement_id": "osm_way_487964544",
+      "point_id": "mokhsogollokh",
+      "raw_path": "C:\\Users\\asus\\OneDrive\\Desktop\\хэкатон рвб\\хак-ии-вызовы\\data\\raw\\geography\\nominatim_mokhsogollokh.json",
+      "request_url": "https://nominatim.openstreetmap.org/search?q=Mokhsogollokh%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+      "sha256": "a4498881a3d7573c78b6c48cd34d3bc6e4fddadccb62db2daec5e5a0d6bae2b8",
+      "inside_district_polygon": true,
+      "address_county_matches": true
+    },
+    {
+      "settlement_id": "osm_way_104668564",
+      "point_id": "bulgunnyakhtakh",
+      "raw_path": "C:\\Users\\asus\\OneDrive\\Desktop\\хэкатон рвб\\хак-ии-вызовы\\data\\raw\\geography\\nominatim_bulgunnyakhtakh.json",
+      "request_url": "https://nominatim.openstreetmap.org/search?q=Bulgunnyakhtakh%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+      "sha256": "22bdc86433548d498307b7939dd6516c2aa22520d2cdb09169fb23e35b2c0dce",
+      "inside_district_polygon": true,
+      "address_county_matches": true
+    },
+    {
+      "settlement_id": "osm_relation_17449670",
+      "point_id": "tit_ary",
+      "raw_path": "C:\\Users\\asus\\OneDrive\\Desktop\\хэкатон рвб\\хак-ии-вызовы\\data\\raw\\geography\\nominatim_tit_ary.json",
+      "request_url": "https://nominatim.openstreetmap.org/search?q=Tit-Ary%2C+Khangalassky+District%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+      "sha256": "c1baa507b52cee47ada04be27146b687fe41ca815639e354090b72d65dadd571",
+      "inside_district_polygon": true,
+      "address_county_matches": true
+    }
+  ]
+}

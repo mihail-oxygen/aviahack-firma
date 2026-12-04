@@ -1,0 +1,271 @@
+{
+  "weather": {
+    "kind": "weather",
+    "rows": 35040,
+    "missing": {
+      "snow_depth_m": 35040
+    },
+    "duplicate_keys": 0,
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "snow_depth_m: unavailable_for_era5; missing values retained, no imputation"
+    ],
+    "units": {
+      "temperature_2m_c": "°C",
+      "precipitation_mm": "mm",
+      "snowfall_cm": "cm",
+      "snow_depth_m": "m",
+      "wind_speed_10m_ms": "m/s",
+      "wind_gusts_10m_ms": "m/s",
+      "relative_humidity_2m_pct": "%",
+      "surface_pressure_hpa": "hPa"
+    }
+  },
+  "settlements": {
+    "kind": "settlements",
+    "rows": 4,
+    "missing": {
+      "population": 4
+    },
+    "duplicate_keys": 0,
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "units": {
+      "latitude": "degrees_north",
+      "longitude": "degrees_east"
+    }
+  },
+  "requests": {
+    "kind": "requests",
+    "rows": 500,
+    "missing": {},
+    "duplicate_keys": 0,
+    "valid": true,
+    "errors": [],
+    "warnings": [],
+    "units": {
+      "mass_kg": "kg",
+      "ready_at": "ISO8601 +09:00",
+      "due_at": "ISO8601 +09:00"
+    }
+  },
+  "raw_weather": [
+    {
+      "point_id": "pokrovsk",
+      "rows": 8760,
+      "requested_latitude": "61.4832700",
+      "requested_longitude": "129.1540617",
+      "grid_latitude": 61.5,
+      "grid_longitude": 129.25,
+      "nulls": {
+        "temperature_2m": 0,
+        "precipitation": 0,
+        "snowfall": 0,
+        "snow_depth": 8760,
+        "wind_speed_10m": 0,
+        "wind_gusts_10m": 0,
+        "relative_humidity_2m": 0,
+        "surface_pressure": 0
+      },
+      "sha256_verified": true,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.4832700&longitude=129.1540617&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms",
+      "sha256": "c7ea76b29a8621a0e47cda1c1922f7444220d4eabbd22b1eccdaa4cfb7772ce1"
+    },
+    {
+      "point_id": "mokhsogollokh",
+      "rows": 8760,
+      "requested_latitude": "61.3946970",
+      "requested_longitude": "128.9417777",
+      "grid_latitude": 61.5,
+      "grid_longitude": 129.0,
+      "nulls": {
+        "temperature_2m": 0,
+        "precipitation": 0,
+        "snowfall": 0,
+        "snow_depth": 8760,
+        "wind_speed_10m": 0,
+        "wind_gusts_10m": 0,
+        "relative_humidity_2m": 0,
+        "surface_pressure": 0
+      },
+      "sha256_verified": true,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.3946970&longitude=128.9417777&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms",
+      "sha256": "2c2450653f6be3f0a934d09cd13f31ff9d5b3bd97ff2617dc6c1e69e9f6f9d22"
+    },
+    {
+      "point_id": "bulgunnyakhtakh",
+      "rows": 8760,
+      "requested_latitude": "61.3005037",
+      "requested_longitude": "128.6609323",
+      "grid_latitude": 61.25,
+      "grid_longitude": 128.75,
+      "nulls": {
+        "temperature_2m": 0,
+        "precipitation": 0,
+        "snowfall": 0,
+        "snow_depth": 8760,
+        "wind_speed_10m": 0,
+        "wind_gusts_10m": 0,
+        "relative_humidity_2m": 0,
+        "surface_pressure": 0
+      },
+      "sha256_verified": true,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.3005037&longitude=128.6609323&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms",
+      "sha256": "deb095544888cc46412a4b55a17f6d0ae4bfc542f81349311120ae9b1621d2b1"
+    },
+    {
+      "point_id": "tit_ary",
+      "rows": 8760,
+      "requested_latitude": "61.2262765",
+      "requested_longitude": "127.7330538",
+      "grid_latitude": 61.25,
+      "grid_longitude": 127.75,
+      "nulls": {
+        "temperature_2m": 0,
+        "precipitation": 0,
+        "snowfall": 0,
+        "snow_depth": 8760,
+        "wind_speed_10m": 0,
+        "wind_gusts_10m": 0,
+        "relative_humidity_2m": 0,
+        "surface_pressure": 0
+      },
+      "sha256_verified": true,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=61.2262765&longitude=127.7330538&start_date=2025-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Csnowfall%2Csnow_depth%2Cwind_speed_10m%2Cwind_gusts_10m%2Crelative_humidity_2m%2Csurface_pressure&timezone=Asia%2FYakutsk&models=era5&temperature_unit=celsius&precipitation_unit=mm&wind_speed_unit=ms",
+      "sha256": "ab04f34ad9571523af1f5606d69171ba5e2b3672faf954cb0c02382e0c4a96ce"
+    }
+  ],
+  "hour_counts": {
+    "bulgunnyakhtakh": 8760,
+    "mokhsogollokh": 8760,
+    "pokrovsk": 8760,
+    "tit_ary": 8760
+  },
+  "weather_ranges": {
+    "temperature_2m_c": {
+      "min": -52.5,
+      "max": 30.9,
+      "unit": "°C",
+      "missing": 0
+    },
+    "precipitation_mm": {
+      "min": 0.0,
+      "max": 5.1,
+      "unit": "mm",
+      "missing": 0
+    },
+    "snowfall_cm": {
+      "min": 0.0,
+      "max": 1.26,
+      "unit": "cm",
+      "missing": 0
+    },
+    "snow_depth_m": {
+      "min": null,
+      "max": null,
+      "unit": "m",
+      "missing": 35040
+    },
+    "wind_speed_10m_ms": {
+      "min": 0.0,
+      "max": 6.93,
+      "unit": "m/s",
+      "missing": 0
+    },
+    "wind_gusts_10m_ms": {
+      "min": 0.3,
+      "max": 16.3,
+      "unit": "m/s",
+      "missing": 0
+    },
+    "relative_humidity_2m_pct": {
+      "min": 15.0,
+      "max": 100.0,
+      "unit": "%",
+      "missing": 0
+    },
+    "surface_pressure_hpa": {
+      "min": 969.3,
+      "max": 1034.5,
+      "unit": "hPa",
+      "missing": 0
+    }
+  },
+  "synthetic_reproducibility": {
+    "seed": 42,
+    "rows": 500,
+    "byte_identical_regeneration": true,
+    "sha256": "0ae335fb6e08706763612a5df8aadce52128950cffafad0d1b837bf7ef9a11fd"
+  },
+  "limitations": [
+    "snow_depth_m unavailable_for_era5: 35040 missing values retained, no imputation; optional with explicit CLI warning; exclude from modeling.",
+    "Four named settlement centroids are reference points, not a district-wide complete geographic inventory or launch/delivery sites.",
+    "Population missing for all four reference points.",
+    "No official statistical aggregate extracted: Rosstat PDF TLS handshake timeout.",
+    "Weather is gridded ERA5 reanalysis, not a local weather-station record or flight permission."
+  ],
+  "weather_feature_availability": {
+    "snow_depth_m": {
+      "status": "unavailable_for_era5",
+      "missing": 35040,
+      "total": 35040,
+      "imputed": false,
+      "use_in_model": false
+    },
+    "other_seven_variables": {
+      "status": "available",
+      "missing": 0
+    }
+  },
+  "validation_command": "scripts/data_pipeline.py validate --kind weather --input data/processed/weather.csv",
+  "validation_history": [
+    "Initial strict validation failed because snow_depth_m was required; backend corrected ERA5 source availability contract. Final CLI validates available fields, preserves unavailable snow_depth column and warns explicitly."
+  ],
+  "geography_reproduction": {
+    "command": "python -B scripts/nominatim_pipeline.py normalize --input-dir data/raw/geography --point-ids pokrovsk,mokhsogollokh,bulgunnyakhtakh,tit_ary --output-settlements data/processed/settlements_reproduced.csv --output-points data/processed/weather_points_reproduced.csv --output-report data/processed/geography_reproduced.json",
+    "status": "complete",
+    "checks": [
+      {
+        "canonical": "data/processed/settlements.csv",
+        "reproduced": "data/processed/settlements_reproduced.csv",
+        "byte_identical": true,
+        "sha256": "b10e7c5b0cf610891f98b432b242f64cbb724a2a4e5dd8cf1d7b203c07aa16fc"
+      },
+      {
+        "canonical": "data/processed/weather_points.csv",
+        "reproduced": "data/processed/weather_points_reproduced.csv",
+        "byte_identical": true,
+        "sha256": "a1dec5ca80ce20025b0844ba7a68ec8203bb7443ae0d9ed84ae3b32ac6bb6a0d"
+      }
+    ]
+  },
+  "published_indicators": {
+    "rows": 4,
+    "valid": true,
+    "duplicate_keys": 0,
+    "unconfirmed_periods": 4,
+    "source_id": "R15",
+    "source_url": "https://ysia.ru/bespilotniki-dostavili-v-yakutii-pochti-670-kg-gruzov-za-god/",
+    "verification": "Direct web open of public YSIA article on 2026-12-04; four reported numbers match. Exact period and publication year left unconfirmed. No full news text retained.",
+    "demand_calibration_allowed": false,
+    "medbpla_attribution_allowed": false
+  },
+  "pilot_plans": {
+    "rows": 5,
+    "valid": true,
+    "duplicate_keys": 0,
+    "official_announcement_rows": 2,
+    "media_report_rows": 3,
+    "planned_rows": 4,
+    "verification": "Direct web opens on 2026-12-04: Mintrans dated2026-11-20 confirms Yakutia selection and federal horizon to end2027; GTRK dated2026-11-27 reports three delivery scenarios and Apr-Nov2027 planned tests. Month precision preserved; no daily dates invented. Full news texts not retained.",
+    "source_urls": [
+      "https://www.mintrans.gov.ru/press-center/news/13166",
+      "https://gtrksakha.ru/news/2026/11/27/v-yakutii-nachnut-testirovat-dostavku-zakazov-i-medicinskih-gruzov-s-pomoshyu-bespilotnikov/"
+    ],
+    "unverified_flight_or_mass_targets_included": false,
+    "selected_rows": 1,
+    "status_semantics": "selected refers to confirmed regional selection; planned refers to program horizon and future trials, never completed operations"
+  }
+}

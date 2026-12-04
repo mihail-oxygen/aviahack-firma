@@ -1,0 +1,7 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search?q=Mokhsogollokh%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+  "retrieved_at_utc": "2026-12-04T15:50:58.620147+00:00",
+  "http_status": 200,
+  "sha256": "a4498881a3d7573c78b6c48cd34d3bc6e4fddadccb62db2daec5e5a0d6bae2b8",
+  "bytes": 1045
+}

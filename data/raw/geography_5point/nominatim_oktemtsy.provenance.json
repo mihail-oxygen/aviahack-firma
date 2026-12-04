@@ -1,0 +1,10 @@
+{
+  "url": "https://nominatim.openstreetmap.org/search?q=Oktyomtsy%2C+Khangalassky+District%2C+Russia&format=jsonv2&addressdetails=1&limit=3",
+  "retrieved_at_utc": "2026-12-04T16:03:58.757065+00:00",
+  "status": "complete",
+  "attribution": "© OpenStreetMap contributors",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "http_status": 200,
+  "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "bytes": 2
+}
