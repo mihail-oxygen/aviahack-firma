@@ -1,0 +1,30 @@
+{
+  "snapshot": "OSM physical structures: RU-SA",
+  "source_sha256": "05b64541f6c418f4029af3fc7b8379e972c2ec52a57e1e261960b3ee5eddadb2",
+  "osm_data_timestamp": "2026-12-03T23:00:51Z",
+  "source_download": "https://download.geofabrik.de/russia/far-eastern-fed-district-latest.osm.pbf",
+  "imported_at": "2026-12-04T22:09:04.954556+00:00",
+  "bbox": [
+    105.507311,
+    55.4867312,
+    163.105983,
+    77.3102287
+  ],
+  "region": "RU-SA",
+  "area_kind": "osm_administrative_boundary",
+  "counts": {
+    "cellular_tagged": 10,
+    "telecom_candidates": 310
+  },
+  "attribution": {
+    "source": "https://www.openstreetmap.org",
+    "mirror": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+    "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "text": "© OpenStreetMap contributors, ODbL 1.0; filtered by tags and RU-SA boundary"
+  },
+  "warnings": [
+    "OSM mapping is incomplete and not a survey",
+    "Candidates are not confirmed cellular sites",
+    "No RF range has been calculated"
+  ]
+}
