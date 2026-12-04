@@ -1,0 +1,33 @@
+{
+  "snapshot": "2026-10-06",
+  "revision": "82e4acdb5ea93250ea6128ce08c03a4ca8870c88",
+  "source_file": "raw/2026-10-06/cell_towers.csv.gz",
+  "source_url": "https://huggingface.co/datasets/yuiseki/opencellid/resolve/82e4acdb5ea93250ea6128ce08c03a4ca8870c88/raw/2026-10-06/cell_towers.csv.gz",
+  "sha256": "6ce8d77f1b421aa76ff9aafb7887043e4bbebbc6bdab5edcdf8a3d6cabd48c89",
+  "bbox": [
+    105,
+    55,
+    163,
+    77
+  ],
+  "area_kind": "bounding_box_not_administrative_boundary",
+  "counts": {
+    "rows": 5502843,
+    "invalid": 0,
+    "outside": 5502627,
+    "cells": 216
+  },
+  "imported_at": "2026-12-04T20:47:22.688783+00:00",
+  "attribution": {
+    "source": "https://opencellid.org",
+    "mirror": "https://huggingface.co/datasets/yuiseki/opencellid",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+  },
+  "warnings": [
+    "Not an RF coverage map",
+    "No data does not mean no service",
+    "Not validated at flight altitude",
+    "Current snapshot is not historical coverage for 2024"
+  ]
+}
