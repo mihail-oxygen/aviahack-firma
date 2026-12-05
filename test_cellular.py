@@ -51,6 +51,19 @@ class CellularTests(unittest.TestCase):
             self.assertLessEqual(abs(sim.applied_correction-previous), sim.acceleration*.02+1e-9)
             previous = sim.applied_correction
 
+    def test_position_and_heading_stay_continuous_at_route_corner(self):
+        sim = CellularSimulation([[0,0,500],[100,0,500],[100,100,500]], speed_mps=20)
+        sim.actual_xy[1] = 50.
+        previous_position = sim.position.copy()
+        previous_heading = np.arctan2(sim.air_velocity[1], sim.air_velocity[0])
+        for _ in range(600):
+            sim.step(.02)
+            self.assertLess(np.linalg.norm(sim.position-previous_position), .41)
+            heading = np.arctan2(sim.air_velocity[1], sim.air_velocity[0])
+            delta = np.arctan2(np.sin(heading-previous_heading), np.cos(heading-previous_heading))
+            self.assertLessEqual(abs(delta), np.radians(6)*.02+1e-8)
+            previous_position, previous_heading = sim.position.copy(), heading
+
     def test_wind_changes_along_route_progress(self):
         calm = CellularSimulation(ROUTE)
         tailwind = CellularSimulation(ROUTE, wind=lambda *args: (3, 0, 0))
