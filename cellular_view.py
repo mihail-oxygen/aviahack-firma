@@ -10,7 +10,7 @@ from archived_wind import ArchivedWind
 from coverage_field import PointCoverage
 
 
-def attach_cellular_simulation(plotter, points):
+def attach_cellular_simulation(plotter, points, forecast_profile=None):
     plotter.render_window.SetMultiSamples(4)
     plotter.window_size = (1360, 900)
     plotter.set_background('#EAF1F4', top='#F8FAFC')
@@ -33,12 +33,14 @@ def attach_cellular_simulation(plotter, points):
         if magnitude < 1e-9:
             return base
         return base*((1+.6*strength)+2*strength/magnitude)
-    control_mode = os.environ.get('AVIAHACK_CONTROL_MODE', 'autopilot')
+    from ml_wind.forecast import simulation_profile
+    profile_name, profile_options = simulation_profile(forecast_profile)
     sim = CellularSimulation(points, wind=actual_wind, forecast_wind=forecast,
                              signal_quality=signal_quality, gnss_available=gnss_available,
                              measurement_noise_m=.8,
-                             wind_measurement_noise_mps=.6, control_mode=control_mode,
+                             wind_measurement_noise_mps=.6, **profile_options,
                              goal_tolerance_m=10.)
+    sim.forecast_profile = profile_name
     sim.signal_level = coverage(*sim.position[:2])
     ink, orange, teal = '#203648', '#F46B32', '#087EA4'
     font_file = 'C:/Windows/Fonts/segoeui.ttf' if os.path.exists('C:/Windows/Fonts/segoeui.ttf') else None
@@ -167,6 +169,7 @@ def attach_cellular_simulation(plotter, points):
         if force_hud or sim.time-state['hud_time'] >= .2:
             state['hud_time'] = sim.time
             saturated = abs(sim.command) >= sim.max_correction-.01
+            history_label = f'{len(sim.wind_predictor.samples)}/60' if sim.wind_predictor else '—'
             text = (
                 'ПОЛЁТ\n'
                 f'Время                         {sim.time:.1f} с\n'
@@ -187,7 +190,8 @@ def attach_cellular_simulation(plotter, points):
                 f'GNSS                             {"Доступен" if sim.gnss_up else "Нет (ИНС)"}\n'
                 f'Боковая команда            {sim.command:+.1f} м/с\n'
                 f'Пакетов телеметрии       {sim.sent}\n'
-                f'Метод                            {sim.control_mode.upper()}\n'
+                f'Метод                            {profile_name.upper()}\n'
+                f'История ветра                 {history_label}\n'
                 f'План получен                 {"Да" if sim.instruction_delivered_time is not None else "Нет"}\n'
                 f'Шагов плана                   {sim.onboard_commands}')
             import re
@@ -195,6 +199,8 @@ def attach_cellular_simulation(plotter, points):
             hud.SetInput('\n'.join(row[0] for row in rows))
             hud_values.SetInput('\n'.join(row[1] if len(row) > 1 else '' for row in rows))
             status_badge.SetInput(('ПАУЗА' if not state['playing'] else 'ПОЛЁТ') +
+                                  ('  /  НАКОПЛЕНИЕ ИСТОРИИ' if sim.wind_predictor is not None and
+                                   len(sim.wind_predictor.samples) < 60 else '') +
                                   ('  /  ПРЕДЕЛ КОРРЕКЦИИ' if saturated else '') +
                                   ('  /  ПОКРЫТИЕ НЕИЗВЕСТНО' if coverage.quality(*sim.position[:2]) is None else
                                    '  /  НЕТ СОТОВОЙ СВЯЗИ' if sim.signal_level <= 0 else ''))

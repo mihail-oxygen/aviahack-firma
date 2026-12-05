@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -52,10 +53,10 @@ def calculate(start, goal, limits, stride=20, algorithm='astar'):
         source.close()
 
 
-def display(path, preview=False):
+def display(path, preview=False, profile=None):
     from scripts.visualize_terrain import create_interactive_plotter
     plotter = create_interactive_plotter(DEM, trajectory_csv=path, off_screen=preview,
-                                        cellular_sim=True)
+                                        cellular_sim=True, forecast_profile=profile)
     if preview:
         result = OUTPUT / 'route_3d.png'
         plotter.show(screenshot=str(result), auto_close=True)
@@ -64,14 +65,14 @@ def display(path, preview=False):
         plotter.show(title='Wind and offline correction — Copernicus terrain')
 
 
-def gui():
+def gui(profile=None):
     import threading
     import tkinter as tk
     from tkinter import messagebox, ttk
     window = tk.Tk()
     window.title('ФиРМа — планирование полёта')
-    window.geometry('720x810')
-    window.minsize(660, 780)
+    window.geometry('720x870')
+    window.minsize(660, 840)
     window.configure(bg='#EDF2F6')
     style = ttk.Style(window)
     style.theme_use('clam')
@@ -114,9 +115,18 @@ def gui():
         entry.insert(0, value)
         entry.pack(side='right')
         fields[key] = entry
-    status = tk.StringVar(value='Выберите координаты и нажмите «Построить».')
+    ttk.Label(frame, text='03  Профиль прогнозирования', style='Section.TLabel').pack(anchor='w', pady=(12,8))
+    profile_labels = {'Ridge — основной': 'ridge', 'EMA — альтернативный': 'ema'}
+    selected_profile = profile or os.environ.get('AVIAHACK_FORECAST_PROFILE', 'ridge')
+    if selected_profile not in profile_labels.values():
+        raise ValueError('AVIAHACK_FORECAST_PROFILE must be ridge or ema')
+    profile_choice = tk.StringVar(value=next(label for label, name in profile_labels.items() if name == selected_profile))
+    ttk.Combobox(frame, textvariable=profile_choice, values=list(profile_labels),
+                 state='readonly').pack(fill='x')
+    status = tk.StringVar(value='Выберите координаты, профиль и нажмите «Построить».')
     ttk.Label(frame, textvariable=status, wraplength=590, foreground='#637B8D').pack(anchor='w', pady=(18,10))
     def build():
+        requested_profile = profile_labels[profile_choice.get()]
         try:
             v = {k: float(e.get().replace(',', '.')) for k, e in fields.items()}
             limits = Limits(v['min'], v['max'], v['ceiling'], 50, 200000,
@@ -145,7 +155,8 @@ def gui():
             else:
                 path, report = result
                 status.set(f"Готово: {report['length_m']/1000:.2f} км, {report['calculation_seconds']:.1f} с. Открыта 3D-карта.")
-                subprocess.Popen([sys.executable, '-B', str(Path(__file__)), '--show', str(path)])
+                subprocess.Popen([sys.executable, '-B', str(Path(__file__)), '--show', str(path),
+                                  '--profile', requested_profile])
         threading.Thread(target=worker, daemon=True).start()
         window.after(100, poll)
     button = ttk.Button(frame, text='Построить маршрут и открыть 3D-карту', style='Accent.TButton', command=build)
@@ -162,15 +173,16 @@ def main():
     p.add_argument('--preview', action='store_true', help='Calculate and render a PNG without an interactive window')
     p.add_argument('--calculate', action='store_true')
     p.add_argument('--show', type=Path)
+    p.add_argument('--profile', choices=('ridge', 'ema'), help='Ridge primary or EMA alternative forecast profile')
     args = p.parse_args()
     if args.show:
-        display(args.show)
+        display(args.show, profile=args.profile)
     elif args.preview or args.calculate:
         path, report = calculate(args.start, args.goal, Limits(100, 500, 2000, 50, 200000, .15, .15))
         print(json.dumps(report, indent=2))
-        display(path, preview=args.preview)
+        display(path, preview=args.preview, profile=args.profile)
     else:
-        gui()
+        gui(profile=args.profile)
 
 
 if __name__ == '__main__':

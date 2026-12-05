@@ -17,6 +17,28 @@ METHODS = ('persistence', 'ema', 'kalman', 'ridge', 'catboost')
 ARTIFACTS = Path(__file__).with_name('long_horizon_artifacts')
 
 
+def simulation_profile(profile=None, environ=None):
+    """Explicit/app profile > profile environment > legacy mode > Ridge default.
+
+    Map ENU is treated as the sensor frame in this synthetic demonstration.
+    This is an assumption, not recovered orientation of the source sensor.
+    """
+    import os
+    environ = os.environ if environ is None else environ
+    selected = profile or environ.get('AVIAHACK_FORECAST_PROFILE')
+    if not selected:
+        legacy = environ.get('AVIAHACK_CONTROL_MODE')
+        if legacy:
+            if legacy not in ('legacy', 'autopilot', 'persistence', 'ema', 'kalman'):
+                raise ValueError(f'Unknown AVIAHACK_CONTROL_MODE: {legacy}')
+            return f'archive:{legacy}', dict(control_mode=legacy)
+        selected = 'ridge'
+    if selected not in ('ridge', 'ema'):
+        raise ValueError('Forecast profile must be ridge or ema')
+    adapter = SimulationForecastAdapter(WindForecaster(selected), rotation_deg=0.)
+    return selected, dict(control_mode='persistence', wind_predictor=adapter)
+
+
 def validation_choice(report):
     candidates = report['validation_selection']['candidate_metrics']
     selected = report['validation_selection']['selected_models']

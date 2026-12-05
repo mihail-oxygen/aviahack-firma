@@ -33,6 +33,8 @@ class IntegrationTests(unittest.TestCase):
             self.assertGreater(np.linalg.norm(np.asarray(scene.camera.position)-camera_before), 1000)
             self.assertGreater(scene.renderer.actors['actual_drone'].scale[0], 1)
             sim = scene._cellular_simulation
+            self.assertEqual(sim.forecast_profile,'ridge')
+            self.assertEqual(sim.wind_predictor.forecaster.method,'ridge')
             with patch.object(scene, 'render'), patch('cellular_view.perf_counter', return_value=100.):
                 scene._cellular_play(True)
                 for i in range(1, 16):

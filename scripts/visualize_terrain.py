@@ -248,7 +248,7 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
                                off_screen: bool = False, vertical_exaggeration: float = 1.0,
                                trajectory_csv: Path | None = None, trajectory_crs: str | None = None,
                                comparison_csv: Path | None = None, comparison_crs: str | None = None,
-                               cellular_sim: bool = False):
+                               cellular_sim: bool = False, forecast_profile: str | None = None):
     """Prepare a PyVista window; return it so the caller can show or inspect it."""
     from pyproj import CRS, Transformer
     import pyvista as pv
@@ -479,7 +479,8 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
             if actor is not None:
                 plotter.remove_actor(actor, render=False)
         from cellular_view import attach_cellular_simulation
-        return attach_cellular_simulation(plotter, np.column_stack((route_east, route_north, marker_altitude)))
+        return attach_cellular_simulation(plotter, np.column_stack((route_east, route_north, marker_altitude)),
+                                          forecast_profile=forecast_profile)
     # Route Z is a separate absolute altitude. It never replaces or mutates DEM heights.
     route_points = np.column_stack((route_east, route_north, marker_altitude))
     route_actor = plotter.add_mesh(dashed_polydata(pv, route_points, dash_edges=4, gap_edges=3),
