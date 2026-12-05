@@ -1,0 +1,223 @@
+"""Kinematic flight with horizontal wind and packet-driven lateral control.
+
+Ground velocity = air velocity + wind. Acceleration is bounded. Parameters
+are inputs for simulation, not confirmed aircraft performance figures.
+"""
+from collections import deque
+import math
+import numpy as np
+
+
+class CellularSimulation:
+    def __init__(self, points, *, speed_mps=140/3.6, telemetry_period_s=1.,
+                 uplink_s=.2, downlink_s=.2, gain=.45, max_correction_mps=8.,
+                 wind=None, forecast_wind=None, link_available=None, signal_quality=None,
+                 enter_threshold_m=10., exit_threshold_m=3.,
+                 lateral_accel_mps2=2., measurement_noise_m=0., seed=7):
+        self.points = np.asarray(points, dtype=float)
+        if self.points.ndim != 2 or self.points.shape[1] != 3 or len(self.points) < 2 or not np.isfinite(self.points).all():
+            raise ValueError('Need at least two finite XYZ points')
+        distances = np.linalg.norm(np.diff(self.points[:, :2], axis=0), axis=1)
+        if np.any(distances <= 0):
+            raise ValueError('Route segments must have horizontal length')
+        if any(not math.isfinite(v) or v <= 0 for v in
+               (speed_mps, telemetry_period_s, gain, max_correction_mps,
+                enter_threshold_m, exit_threshold_m, lateral_accel_mps2)):
+            raise ValueError('Simulation parameters must be finite and positive')
+        if exit_threshold_m >= enter_threshold_m or max_correction_mps >= speed_mps:
+            raise ValueError('Require exit < entry threshold and correction < airspeed')
+        if any(not math.isfinite(v) or v < 0 for v in (uplink_s, downlink_s, measurement_noise_m)):
+            raise ValueError('Delays and sensor noise must be finite and non-negative')
+        self.cumulative = np.r_[0., distances.cumsum()]
+        directions = np.diff(self.points[:, :2], axis=0)/distances[:, None]
+        tangents = np.vstack((directions[0], directions[:-1]+directions[1:], directions[-1]))
+        lengths = np.linalg.norm(tangents, axis=1)
+        if np.any(lengths < 1e-8):
+            raise ValueError('Route cannot contain a 180 degree reversal')
+        self.tangents = tangents/lengths[:, None]
+        self.speed, self.period = speed_mps, telemetry_period_s
+        self.uplink, self.downlink = uplink_s, downlink_s
+        self.gain, self.max_correction = gain, max_correction_mps
+        self.enter_threshold, self.exit_threshold = enter_threshold_m, exit_threshold_m
+        self.acceleration, self.noise, self.seed = lateral_accel_mps2, measurement_noise_m, seed
+        self.wind_field = wind
+        self.forecast_wind = forecast_wind
+        self.link_available = link_available or (lambda x, y: True)
+        self.signal_field = signal_quality
+        self.reset()
+
+    def reset(self):
+        self.time = self.distance = self.error = self.command = self.applied_correction = 0.
+        self.next_telemetry = 0.
+        self.sent = self.received = 0
+        self.measured_error = self.estimated_crosswind = 0.
+        self.active = self.controller_active = self.trim_enabled = False
+        self.rng = np.random.default_rng(self.seed)
+        self.uplink_queue, self.downlink_queue = deque(), deque()
+        self.events = []
+        self.wind_vector = np.zeros(3)
+        self.link_up = True
+        self.signal_level = 1.
+        self.weak_signal = False
+        self.prediction_started = False
+        self.instruction_sent_time = None
+        self.instruction_delivered_time = None
+        self.instruction_queue = deque()
+        self.onboard_plan = None
+        self.onboard_bias = 0.
+        self.last_onboard_sample = -1.
+        self.onboard_commands = 0
+        self.offline_buffer = []
+        self.synchronized_packets = 0
+        self.link_transitions = []
+        self.air_velocity = np.r_[self.tangent, 0.]*self.speed
+        self.ground_velocity = self.air_velocity.copy()
+
+    @property
+    def reference(self):
+        return np.array([np.interp(self.distance, self.cumulative, self.points[:, axis]) for axis in range(3)])
+
+    @property
+    def tangent(self):
+        v = np.array([np.interp(self.distance, self.cumulative, self.tangents[:, axis]) for axis in range(2)])
+        return v/np.linalg.norm(v)
+
+    @property
+    def normal(self):
+        tangent = self.tangent
+        return np.array([-tangent[1], tangent[0], 0.])
+
+    @property
+    def position(self):
+        return self.reference + self.normal*self.error
+
+    @property
+    def finished(self):
+        return self.distance >= self.cumulative[-1]
+
+    def _receive_telemetry(self, packet):
+        observed = packet['error']
+        if not self.controller_active and abs(observed) > self.enter_threshold:
+            self.controller_active = True
+            self.trim_enabled = True
+        elif self.controller_active and abs(observed) <= self.exit_threshold:
+            self.controller_active = False
+        # Estimate crosswind using delivered velocity measurements, not live wind.
+        wind_estimate = float(np.dot(packet['ground_velocity']-packet['air_velocity'], packet['normal']))
+        self.estimated_crosswind += .5*(wind_estimate-self.estimated_crosswind)
+        trim = -self.estimated_crosswind if self.trim_enabled else 0.
+        command = trim - (self.gain*observed if self.controller_active else 0.)
+        command = float(np.clip(command, -self.max_correction, self.max_correction))
+        self.downlink_queue.append((self.time+self.downlink/max(self.signal_level,.2), observed, command, self.controller_active))
+
+    def _quality(self, x, y):
+        value = (self.signal_field(x,y) if self.signal_field is not None else
+                 float(bool(self.link_available(x,y))))
+        if not math.isfinite(value) or not 0 <= value <= 1:
+            raise ValueError('Signal quality must be in [0,1]')
+        return value
+
+    def step(self, dt=.02):
+        if not math.isfinite(dt) or dt <= 0:
+            raise ValueError('Time step must be positive and finite')
+        remaining = dt
+        while remaining > 1e-9 and not self.finished:
+            h = min(.02, self.period, remaining)
+            self.time += h
+            normal = self.normal
+            tangent = np.r_[self.tangent, 0.]
+            vector = np.zeros(3) if self.wind_field is None else np.asarray(self.wind_field(*self.position, self.time), dtype=float)
+            if vector.shape != (3,) or not np.isfinite(vector).all():
+                raise ValueError('Wind function must return a finite ENU vector')
+            if abs(vector[2]) > 1e-9:
+                raise ValueError('Vertical wind requires a vertical flight model')
+            self.wind_vector = vector
+            self.signal_level = self._quality(*self.position[:2])
+            link_up = self.signal_level > 0
+            weak = 0 < self.signal_level < .8
+            if weak and not self.weak_signal:
+                self.weak_signal = True
+                self.prediction_started = True
+                self.events.append(dict(t=self.time, event='signal_weakening', quality=self.signal_level))
+                # Last ground estimate and a 60-second error projection are
+                # transmitted before signal loss, then refined on board.
+                forecast = (np.zeros(3) if self.forecast_wind is None else
+                            np.asarray(self.forecast_wind(*self.position, self.time), dtype=float))
+                expected_crosswind = float(np.dot(forecast, normal))
+                plan = dict(bias=self.estimated_crosswind-expected_crosswind, gain=self.gain,
+                            enter_m=self.enter_threshold, exit_m=self.exit_threshold,
+                            predicted_error_60s=self.measured_error+60*(self.estimated_crosswind+self.command))
+                self.instruction_sent_time = self.time
+                self.instruction_queue.append((self.time+self.downlink/max(self.signal_level,.2), plan))
+                self.events.append(dict(t=self.time, event='instruction_sent', quality=self.signal_level))
+            elif not weak and link_up:
+                self.weak_signal = False
+            if link_up != self.link_up:
+                self.link_up = link_up
+                self.link_transitions.append((self.time, link_up, self.distance))
+                self.events.append(dict(t=self.time, event='link_restored' if link_up else 'link_lost'))
+                if not link_up:
+                    self.uplink_queue.clear()
+                    self.downlink_queue.clear()
+                    self.instruction_queue.clear()
+                else:
+                    self.synchronized_packets += len(self.offline_buffer)
+                    self.offline_buffer.clear()
+            change = np.clip(self.command-self.applied_correction, -self.acceleration*h, self.acceleration*h)
+            self.applied_correction += float(change)
+            forward = math.sqrt(max(0., self.speed**2-self.applied_correction**2))
+            self.air_velocity = tangent*forward+normal*self.applied_correction
+            self.ground_velocity = self.air_velocity+vector
+            self.error += float(np.dot(self.ground_velocity, normal))*h
+            self.distance = min(self.cumulative[-1], self.distance+max(0., float(np.dot(self.ground_velocity, tangent)))*h)
+            if self.time + 1e-9 >= self.next_telemetry:
+                packet = dict(error=self.error+self.rng.normal(0, self.noise),
+                              air_velocity=self.air_velocity.copy(), ground_velocity=self.ground_velocity.copy(),
+                              normal=normal.copy(), timestamp=self.time)
+                if self.link_up:
+                    self.uplink_queue.append((self.time+self.uplink/max(self.signal_level,.2), packet))
+                    self.sent += 1
+                else:
+                    self.offline_buffer.append(packet)
+                    # The on-board model sees only the preflight field and current sensors.
+                    # Future ERA5 hour is read by the simulator's wind function only.
+                    forecast = (np.zeros(3) if self.forecast_wind is None else
+                                np.asarray(self.forecast_wind(*self.position, self.time), dtype=float))
+                    observed_crosswind = float(np.dot(packet['ground_velocity']-packet['air_velocity'], normal))
+                    expected_crosswind = float(np.dot(forecast, normal))
+                    self.onboard_bias += .2*(observed_crosswind-expected_crosswind-self.onboard_bias)
+                    estimate = expected_crosswind+self.onboard_bias
+                    onboard_enter = self.onboard_plan['enter_m'] if self.onboard_plan else self.enter_threshold
+                    onboard_exit = self.onboard_plan['exit_m'] if self.onboard_plan else self.exit_threshold
+                    onboard_gain = self.onboard_plan['gain'] if self.onboard_plan else self.gain
+                    if not self.controller_active and abs(packet['error']) > onboard_enter:
+                        self.controller_active = True
+                    elif self.controller_active and abs(packet['error']) <= onboard_exit:
+                        self.controller_active = False
+                    self.trim_enabled = True
+                    self.command = float(np.clip(-estimate-(onboard_gain*packet['error'] if self.controller_active else 0.),
+                                                  -self.max_correction, self.max_correction))
+                    self.active = self.controller_active
+                    self.measured_error = packet['error']
+                    self.onboard_commands += 1
+                    self.events.append(dict(t=self.time, event='onboard_command',
+                                            measured_error_m=packet['error'], command_mps=self.command))
+                self.next_telemetry += self.period
+            while self.uplink_queue and self.uplink_queue[0][0] <= self.time+1e-9:
+                _, packet = self.uplink_queue.popleft()
+                self._receive_telemetry(packet)
+            while self.instruction_queue and self.instruction_queue[0][0] <= self.time+1e-9:
+                _, plan = self.instruction_queue.popleft()
+                self.onboard_plan = plan
+                self.onboard_bias = plan['bias']
+                self.instruction_delivered_time = self.time
+                self.events.append(dict(t=self.time, event='instruction_delivered',
+                                        predicted_error_60s=plan['predicted_error_60s']))
+            while self.downlink_queue and self.downlink_queue[0][0] <= self.time+1e-9:
+                _, observed, command, active = self.downlink_queue.popleft()
+                self.measured_error, self.command, self.active = observed, command, active
+                self.received += 1
+                self.events.append(dict(t=self.time, event='command_delivered', measured_error_m=observed,
+                                        command_mps=command, correction_active=active))
+            remaining -= h
+        return self.position
