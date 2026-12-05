@@ -61,6 +61,7 @@ class CellularSimulation:
         self.weak_signal = False
         self.prediction_started = False
         self.instruction_sent_time = None
+        self.last_instruction_sent_time = None
         self.instruction_delivered_time = None
         self.instruction_queue = deque()
         self.onboard_plan = None
@@ -139,6 +140,8 @@ class CellularSimulation:
                 self.weak_signal = True
                 self.prediction_started = True
                 self.events.append(dict(t=self.time, event='signal_weakening', quality=self.signal_level))
+            if weak and (self.last_instruction_sent_time is None or
+                         self.time-self.last_instruction_sent_time >= 10.):
                 # Last ground estimate and a 60-second error projection are
                 # transmitted before signal loss, then refined on board.
                 forecast = (np.zeros(3) if self.forecast_wind is None else
@@ -148,9 +151,10 @@ class CellularSimulation:
                             enter_m=self.enter_threshold, exit_m=self.exit_threshold,
                             predicted_error_60s=self.measured_error+60*(self.estimated_crosswind+self.command))
                 self.instruction_sent_time = self.time
+                self.last_instruction_sent_time = self.time
                 self.instruction_queue.append((self.time+self.downlink/max(self.signal_level,.2), plan))
                 self.events.append(dict(t=self.time, event='instruction_sent', quality=self.signal_level))
-            elif not weak and link_up:
+            if not weak and link_up:
                 self.weak_signal = False
             if link_up != self.link_up:
                 self.link_up = link_up
