@@ -116,10 +116,11 @@ def gui(profile=None):
         entry.pack(side='right')
         fields[key] = entry
     ttk.Label(frame, text='03  Профиль прогнозирования', style='Section.TLabel').pack(anchor='w', pady=(12,8))
-    profile_labels = {'Ridge — основной': 'ridge', 'EMA — альтернативный': 'ema'}
+    profile_labels = {'Ridge — основной': 'ridge', 'EMA — альтернативный': 'ema',
+                      'Авто Ridge/EMA — эксперимент': 'auto', 'Ridge + фоновая EMA — диагностика': 'shadow'}
     selected_profile = profile or os.environ.get('AVIAHACK_FORECAST_PROFILE', 'ridge')
     if selected_profile not in profile_labels.values():
-        raise ValueError('AVIAHACK_FORECAST_PROFILE must be ridge or ema')
+        raise ValueError('AVIAHACK_FORECAST_PROFILE must be ridge, ema, auto or shadow')
     profile_choice = tk.StringVar(value=next(label for label, name in profile_labels.items() if name == selected_profile))
     ttk.Combobox(frame, textvariable=profile_choice, values=list(profile_labels),
                  state='readonly').pack(fill='x')
@@ -173,7 +174,7 @@ def main():
     p.add_argument('--preview', action='store_true', help='Calculate and render a PNG without an interactive window')
     p.add_argument('--calculate', action='store_true')
     p.add_argument('--show', type=Path)
-    p.add_argument('--profile', choices=('ridge', 'ema'), help='Ridge primary or EMA alternative forecast profile')
+    p.add_argument('--profile', choices=('ridge', 'ema', 'auto', 'shadow'), help='Flight forecast profile')
     args = p.parse_args()
     if args.show:
         display(args.show, profile=args.profile)

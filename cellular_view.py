@@ -170,6 +170,17 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
             state['hud_time'] = sim.time
             saturated = abs(sim.command) >= sim.max_correction-.01
             history_label = f'{len(sim.wind_predictor.samples)}/60' if sim.wind_predictor else '—'
+            method_label = profile_name.upper()
+            online = getattr(sim.wind_predictor,'forecaster',None)
+            if profile_name in ('auto','shadow'):
+                # Show what is actually on board while offline, not an unsent choice.
+                choices = (sim.onboard_plan or {}).get('forecast_choices',online.active)
+                names=list(dict.fromkeys(choices))
+                method_label = ('АВТО '+(names[0].upper() if len(names)==1 else 'R/E')
+                                if profile_name=='auto' else 'RIDGE (EMA)')
+            online_stats = (f'Оценено прогнозов          {online.mature_pairs}\n'
+                            f'Переключений                 {len(online.switches)}\n'
+                            if profile_name in ('auto','shadow') else '')
             text = (
                 'ПОЛЁТ\n'
                 f'Время                         {sim.time:.1f} с\n'
@@ -190,8 +201,9 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
                 f'GNSS                             {"Доступен" if sim.gnss_up else "Нет (ИНС)"}\n'
                 f'Боковая команда            {sim.command:+.1f} м/с\n'
                 f'Пакетов телеметрии       {sim.sent}\n'
-                f'Метод                            {profile_name.upper()}\n'
+                f'Метод                            {method_label}\n'
                 f'История ветра                 {history_label}\n'
+                f'{online_stats}'
                 f'План получен                 {"Да" if sim.instruction_delivered_time is not None else "Нет"}\n'
                 f'Шагов плана                   {sim.onboard_commands}')
             import re
@@ -199,6 +211,7 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
             hud.SetInput('\n'.join(row[0] for row in rows))
             hud_values.SetInput('\n'.join(row[1] if len(row) > 1 else '' for row in rows))
             status_badge.SetInput(('ПАУЗА' if not state['playing'] else 'ПОЛЁТ') +
+                                  ('  /  ВЫБОР ЗАФИКСИРОВАН' if profile_name=='auto' and not sim.gnss_up else '') +
                                   ('  /  НАКОПЛЕНИЕ ИСТОРИИ' if sim.wind_predictor is not None and
                                    len(sim.wind_predictor.samples) < 60 else '') +
                                   ('  /  ПРЕДЕЛ КОРРЕКЦИИ' if saturated else '') +

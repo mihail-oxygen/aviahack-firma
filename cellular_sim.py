@@ -213,12 +213,14 @@ class CellularSimulation:
         return False
 
     def _receive_telemetry(self, packet):
-        if self.wind_predictor is not None:
-            self.wind_predictor.observe(packet['timestamp'],
-                (packet['ground_velocity']-packet['air_velocity'])[:2])
-        if self.navigation_predictor is not None:
-            self.navigation_predictor.observe(packet['timestamp'],
-                (packet['ground_velocity']-packet['air_velocity'])[:2])
+        for predictor in (self.wind_predictor,self.navigation_predictor):
+            if predictor is not None:
+                wind=(packet['ground_velocity']-packet['air_velocity'])[:2]
+                delivered=getattr(predictor,'observe_delivered',None)
+                if delivered is not None:
+                    delivered(packet['timestamp'],wind,self.time)
+                else:
+                    predictor.observe(packet['timestamp'],wind)
         observed = packet['error']
         if not self.controller_active and abs(observed) > self.enter_threshold:
             self.controller_active = True
@@ -310,6 +312,10 @@ class CellularSimulation:
             gnss_up = bool(self.gnss_available(*self.position[:2]))
             if gnss_up != self.gnss_up:
                 self.gnss_up = gnss_up
+                for predictor in (self.wind_predictor, self.navigation_predictor):
+                    callback = getattr(predictor, 'set_navigation_available', None)
+                    if callback is not None:
+                        callback(gnss_up)
                 self.gnss_transitions.append((self.time, gnss_up))
                 self.events.append(dict(t=self.time, event='gnss_restored' if gnss_up else 'gnss_lost'))
             self.signal_level = self._quality(*self.position[:2])
@@ -365,6 +371,8 @@ class CellularSimulation:
                             predicted_error_60s=predicted_error_60s)
                 if self.navigation_predictor is not None:
                     plan['navigation_wind_schedule'] = navigation_schedule
+                if getattr(self.wind_predictor,'uploaded_choices',None) is not None:
+                    plan['forecast_choices'] = list(self.wind_predictor.uploaded_choices)
                 self.prediction_compute_seconds += perf_counter()-prediction_start
                 self.instruction_sent_time = self.time
                 self.last_instruction_sent_time = self.time

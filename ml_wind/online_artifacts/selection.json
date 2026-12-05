@@ -1,0 +1,9 @@
+{
+  "policy": "auto10",
+  "margin": 0.1,
+  "validation_scores": {
+    "auto10": 0.997888454457296,
+    "auto20": 0.9989640056258962
+  },
+  "rule": "lowest balanced route/nav ratio to paired Ridge; exact tie prefers wider margin"
+}

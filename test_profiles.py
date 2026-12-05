@@ -6,7 +6,7 @@ from ml_wind.forecast import simulation_profile
 
 class ProfileTests(unittest.TestCase):
     def test_default_and_explicit_profiles_use_trained_interface(self):
-        for requested, expected in ((None,'ridge'),('ridge','ridge'),('ema','ema')):
+        for requested, expected in ((None,'ridge'),('ridge','ridge'),('ema','ema'),('auto','auto'),('shadow','shadow')):
             name, options = simulation_profile(requested, environ={})
             self.assertEqual(name, expected)
             self.assertEqual(options['control_mode'], 'persistence')

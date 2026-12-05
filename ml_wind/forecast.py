@@ -33,8 +33,12 @@ def simulation_profile(profile=None, environ=None):
                 raise ValueError(f'Unknown AVIAHACK_CONTROL_MODE: {legacy}')
             return f'archive:{legacy}', dict(control_mode=legacy)
         selected = 'ridge'
+    if selected in ('auto', 'shadow'):
+        from ml_wind.online import OnlineSimulationAdapter, selected_margin
+        return selected, dict(control_mode='persistence', wind_predictor=OnlineSimulationAdapter(
+            shadow=selected=='shadow',margin=selected_margin()))
     if selected not in ('ridge', 'ema'):
-        raise ValueError('Forecast profile must be ridge or ema')
+        raise ValueError('Forecast profile must be ridge, ema, auto or shadow')
     adapter = SimulationForecastAdapter(WindForecaster(selected), rotation_deg=0.)
     return selected, dict(control_mode='persistence', wind_predictor=adapter)
 

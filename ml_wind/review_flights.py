@@ -26,10 +26,11 @@ def route_distance(xy, points):
     return float(np.linalg.norm(feet-xy, axis=1).min())
 
 
-def run_flight(method, record, route_name, rotation, gap, *, navigation_method=None, seed=7):
+def run_flight(method, record, route_name, rotation, gap, *, navigation_method=None, seed=7,
+               connected_s=40, online_margin=.1):
     history, future = record['history'], record['future']
-    duration = 40+gap+25
-    length = 20.*(duration+60)
+    duration = connected_s+gap+25
+    length = 20.*(duration+(400 if connected_s > 40 else 60))
     route = np.array([[0., 0., 500.], [length, 0., 500.]])
     if route_name == 'bend':
         route = np.array([[0., 0., 500.], [length*.5, length*.06, 500.], [length, 0., 500.]])
@@ -49,18 +50,23 @@ def run_flight(method, record, route_name, rotation, gap, *, navigation_method=N
     holder = {}
     def signal(x, y):
         time = holder['sim'].time
-        if time < 25:
+        if time < connected_s-15:
             return 1.
-        if time < 40:
-            return (40-time)/15.
-        return 0. if time < 40+gap else 1.
+        if time < connected_s:
+            return (connected_s-time)/15.
+        return 0. if time < connected_s+gap else 1.
 
     predictor = None
     if method != 'autopilot':
         # Identical pre-flight GNSS-derived wind observations, noise and seed.
         noise = np.random.default_rng(seed).normal(0., .3, history.shape)
-        predictor = SimulationForecastAdapter(WindForecaster(method), rotation,
-            (history+noise)[:-1], np.arange(-59., 0.))
+        if method in ('auto','shadow'):
+            from ml_wind.online import OnlineSimulationAdapter
+            predictor = OnlineSimulationAdapter(shadow=method=='shadow',margin=online_margin,
+                rotation_deg=rotation,history=(history+noise)[:-1],timestamps=np.arange(-59.,0.))
+        else:
+            predictor = SimulationForecastAdapter(WindForecaster(method), rotation,
+                (history+noise)[:-1], np.arange(-59., 0.))
     navigation_predictor = None
     if navigation_method is not None:
         noise = np.random.default_rng(seed).normal(0., .3, history.shape)
@@ -69,7 +75,7 @@ def run_flight(method, record, route_name, rotation, gap, *, navigation_method=N
     sim = CellularSimulation(route, speed_mps=20., wind=hidden_wind,
         control_mode='autopilot' if method == 'autopilot' else 'persistence',
         wind_predictor=predictor, navigation_predictor=navigation_predictor, signal_quality=signal,
-        gnss_available=lambda x,y: not (40 <= holder['sim'].time < 40+gap),
+        gnss_available=lambda x,y: not (connected_s <= holder['sim'].time < connected_s+gap),
         measurement_noise_m=.8, wind_measurement_noise_mps=.3, seed=seed)
     holder['sim'] = sim
     # The baseline receives the same pre-flight measurements as the predictors.
@@ -91,7 +97,7 @@ def run_flight(method, record, route_name, rotation, gap, *, navigation_method=N
         if not sim.gnss_up:
             nav.append(float(np.linalg.norm(sim.estimated_xy-sim.actual_xy)))
             outage_errors.append(error)
-    return dict(method=method, route=route_name, rotation_deg=rotation, outage_s=gap,
+    result = dict(method=method, route=route_name, rotation_deg=rotation, outage_s=gap,
         duration_s=duration, samples=len(errors), mae_m=float(np.mean(errors)),
         rmse_m=float(np.sqrt(np.mean(np.square(errors)))), max_deviation_m=float(np.max(errors)),
         final_deviation_m=float(errors[-1]), outage_mae_m=float(np.mean(outage_errors)),
@@ -101,6 +107,14 @@ def run_flight(method, record, route_name, rotation, gap, *, navigation_method=N
         prediction_compute_s=sim.prediction_compute_seconds, process_peak_rss_bytes=rss_peak,
         delivered_plans=sum(event['event']=='instruction_delivered' for event in sim.events),
         offline_gnss_samples=len(nav))
+    if method in ('auto','shadow'):
+        result.update(online_compute_s=predictor.forecaster.online_compute_s,
+            mature_pairs=predictor.forecaster.mature_pairs,
+            switches=len(predictor.forecaster.switches),
+            issued_shadow_forecasts=predictor.forecaster.issued_forecasts,
+            uploaded_choices=predictor.uploaded_choices,
+            switch_log=predictor.forecaster.switches)
+    return result
 
 
 def main(output=OUTPUT):

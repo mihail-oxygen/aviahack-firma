@@ -15,7 +15,11 @@ def probe(method):
     from ml_wind.forecast import WindForecaster, ARTIFACTS
     import numpy as np
     parts = method.split('+')
-    model = WindForecaster(parts[0])
+    if method in ('auto','shadow'):
+        from ml_wind.online import OnlineWindForecaster
+        model = OnlineWindForecaster(shadow=method=='shadow')
+    else:
+        model = WindForecaster(parts[0])
     secondary = WindForecaster(parts[1]) if len(parts) == 2 else None
     def predict(history):
         value = model.predict(history)
@@ -43,8 +47,9 @@ def probe(method):
         cpu_calls += 100
     cpu_us = (time.process_time()-start_cpu)*1e6/cpu_calls
     report = json.loads((ARTIFACTS/'results.json').read_text(encoding='utf-8'))
+    names = ('ridge','ema') if method in ('auto','shadow') else parts
     filenames = {report['validation_selection']['selected_models'][
-        'ridge_matched' if name == 'ridge' else name].get('file') for name in parts}
+        'ridge_matched' if name == 'ridge' else name].get('file') for name in names}
     return {'method': method, 'load_with_imports_s': load_s, 'python_baseline_rss_bytes': baseline,
         'loaded_process_rss_bytes': loaded_rss, 'final_process_rss_bytes': process.memory_info().rss,
         'model_file_bytes': sum((ARTIFACTS/name).stat().st_size for name in filenames if name),
@@ -58,7 +63,7 @@ def probe(method):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--probe', choices=('persistence', 'ema', 'kalman', 'ridge', 'catboost',
-                                           'ridge+ema', 'ema+ridge'))
+                                           'ridge+ema', 'ema+ridge','auto','shadow'))
     args = parser.parse_args()
     if args.probe:
         print(json.dumps(probe(args.probe)))
