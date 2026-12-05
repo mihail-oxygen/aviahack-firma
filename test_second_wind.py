@@ -1,7 +1,15 @@
 import unittest
 from pathlib import Path
+import json
 import numpy as np
 from ml_wind.second_model import sensor_vectors,features,examples,HORIZONS,SecondWindForecast,source_segments
+
+ROOT=Path(__file__).parent
+MANIFEST=ROOT/'data/raw/high_frequency_wind/manifest.json'
+RAW_FILES_AVAILABLE=(MANIFEST.is_file() and all(
+    (ROOT/item['local_file']).is_file()
+    for item in json.loads(MANIFEST.read_text(encoding='utf-8')).get('selected_raw_files', [])
+))
 
 class SecondWindTests(unittest.TestCase):
  def test_vector_average_wraps_angles(self):
@@ -15,9 +23,9 @@ class SecondWindTests(unittest.TestCase):
   np.testing.assert_equal(x[0],xx[0]);self.assertFalse(np.array_equal(y[0],yy[0]))
   self.assertEqual(origin[0],59);self.assertEqual(len(x),541)
   np.testing.assert_equal(y[0],values[59+np.array(HORIZONS)].ravel())
+ @unittest.skipUnless(RAW_FILES_AVAILABLE,'Optional Zenodo 10 Hz source CSVs are archived outside the repository')
  def test_sessions_chronological_separate(self):
-  root=Path(__file__).parent
-  sessions=source_segments(root)
+  sessions=source_segments(ROOT)
   self.assertEqual(len(sessions),3)
   for (_,a),(_,b) in zip(sessions,sessions[1:]):self.assertLess(a.index[-1],b.index[0])
   self.assertEqual(sum(len(s) for _,s in sessions),3177)

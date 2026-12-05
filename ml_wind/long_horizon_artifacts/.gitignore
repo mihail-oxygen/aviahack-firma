@@ -3,6 +3,3 @@
 !/results.json
 !/test_metrics.csv
 !/ridge_matched.npz
-!/ridge_full.npz
-!/catboost_depth_3.cbm
-!/catboost_depth_5.cbm

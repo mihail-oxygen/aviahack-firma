@@ -15,6 +15,19 @@ class UnifiedForecastTests(unittest.TestCase):
     def setUp(self):
         self.history = np.column_stack((np.linspace(.2, 1., 60), np.linspace(-1., .3, 60)))
 
+    def assert_forecaster_contract(self, method):
+        model = WindForecaster(method)
+        plan = model.predict(self.history)
+        self.assertEqual(plan.vectors.shape, (len(HORIZONS), 2))
+        self.assertTrue(np.isfinite(plan.vectors).all())
+        np.testing.assert_allclose(plan.at(0)[0], self.history[-1])
+        np.testing.assert_allclose(plan.at(400)[0], plan.vectors[-1])
+        for horizon in (-1, 401, float('nan')):
+            with self.assertRaises(ValueError):
+                plan.at(horizon)
+        with self.assertRaises(ValueError):
+            model.predict(self.history[:-1])
+
     def test_angular_denominator_does_not_depend_on_prediction(self):
         target = np.array([[1., 0.], [0., 1.], [0., 0.]])
         for prediction in (target.copy(), np.zeros_like(target)):
@@ -34,17 +47,17 @@ class UnifiedForecastTests(unittest.TestCase):
 
     def test_all_methods_have_same_shape_and_reject_bad_history(self):
         for method in METHODS:
-            model = WindForecaster(method)
-            plan = model.predict(self.history)
-            self.assertEqual(plan.vectors.shape, (len(HORIZONS), 2))
-            self.assertTrue(np.isfinite(plan.vectors).all())
-            np.testing.assert_allclose(plan.at(0)[0], self.history[-1])
-            np.testing.assert_allclose(plan.at(400)[0], plan.vectors[-1])
-            for horizon in (-1, 401, float('nan')):
-                with self.assertRaises(ValueError):
-                    plan.at(horizon)
-            with self.assertRaises(ValueError):
-                model.predict(self.history[:-1])
+            if method == 'catboost' and not (ARTIFACTS/'catboost_depth_5.cbm').is_file():
+                continue
+            with self.subTest(method=method):
+                self.assert_forecaster_contract(method)
+
+    @unittest.skipUnless(
+        (ARTIFACTS/'catboost_depth_5.cbm').is_file(),
+        "Optional CatBoost binary is excluded from the final repository tree",
+    )
+    def test_catboost_method_contract_when_model_is_available(self):
+        self.assert_forecaster_contract('catboost')
 
     def test_plan_is_snapshot_and_sensor_rotation_is_explicit(self):
         history = self.history.copy()

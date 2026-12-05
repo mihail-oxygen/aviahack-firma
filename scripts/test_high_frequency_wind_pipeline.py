@@ -9,6 +9,15 @@ import unittest
 from scripts.high_frequency_wind_pipeline import ROOT, aggregate_rows, window_variability
 
 
+def published_files_available() -> bool:
+    manifest_path = ROOT / "data/raw/high_frequency_wind/manifest.json"
+    output_path = ROOT / "data/processed/high_frequency_wind_1s.csv"
+    if not manifest_path.is_file() or not output_path.is_file():
+        return False
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    return all((ROOT / item["local_file"]).is_file() for item in manifest["selected_raw_files"])
+
+
 def sample(ts: str, speed: str, *, valid: str = "1", direction: str = "90") -> dict[str, str]:
     return {"ts": ts, "valid": valid, "winddir": direction,
             "windspd": speed, "windspd_head": "0.1", "temp": "5"}
@@ -53,6 +62,10 @@ class HighFrequencyWindTests(unittest.TestCase):
         self.assertEqual(window_variability(rows, 2)["complete_windows"], 1)
         self.assertEqual(window_variability(rows, 2)["maximum_range_of_1s_mean_ms"], 2)
 
+    @unittest.skipUnless(
+        published_files_available(),
+        "Optional Zenodo source CSVs and derived output are archived outside the repository",
+    )
     def test_published_raw_and_processed_hashes(self) -> None:
         manifest = json.loads((ROOT / "data/raw/high_frequency_wind/manifest.json").read_text(encoding="utf-8"))
         for item in manifest["selected_raw_files"]:

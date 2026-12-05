@@ -8,8 +8,14 @@ __pycache__/
 
 terrain_tiles.txt
 
-# Rebuilt from data/raw/wind/*.json; publish the compressed copy instead.
+# Rebuilt from data/raw/wind/*.json; keep generated tables local.
 data/processed/wind_dataset.csv
+data/processed/wind_dataset.csv.gz
+# Optional archived 10 Hz samples and their generated 1 s aggregate.
+data/raw/high_frequency_wind/pole_20251207_125156_125400-130959.csv
+data/raw/high_frequency_wind/pole_20251208_063023_063400-065059.csv
+data/raw/high_frequency_wind/pole_20251212_155012_155444-161429.csv
+data/processed/high_frequency_wind_1s.csv
 data/coverage/
 
 # Reproducible transfer archives.
