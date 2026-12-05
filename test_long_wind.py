@@ -94,8 +94,9 @@ class LongWindForecastTests(unittest.TestCase):
         )
         self.assertEqual(metrics["no_forecast"]["1"]["examples"], 11)
         self.assertAlmostEqual(metrics["no_forecast"]["1"]["vector_component_mae_mps"], 1.)
-        self.assertIsNone(metrics["no_forecast"]["1"]["direction_circular_mae_deg"])
-        self.assertEqual(metrics["no_forecast"]["1"]["direction_examples"], 0)
+        self.assertEqual(metrics["no_forecast"]["1"]["direction_circular_mae_deg"], 180.)
+        self.assertEqual(metrics["no_forecast"]["1"]["direction_examples"], 11)
+        self.assertEqual(metrics["no_forecast"]["1"]["undefined_prediction_direction_examples"], 11)
 
     def test_loader_checks_manifest_hash_and_segment_gaps(self):
         with tempfile.TemporaryDirectory() as directory:

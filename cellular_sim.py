@@ -17,7 +17,7 @@ class CellularSimulation:
                  lateral_accel_mps2=2., measurement_noise_m=0., seed=7,
                  control_mode='legacy', wind_measurement_noise_mps=0.,
                  gnss_available=None, ins_velocity_bias_mps=(.03, -.02),
-                 goal_tolerance_m=None, terminal_time_limit_s=900.):
+                 goal_tolerance_m=None, terminal_time_limit_s=900., wind_predictor=None):
         points = np.asarray(points, dtype=float)
         if points.ndim != 2 or points.shape[1] != 3 or len(points) < 2 or not np.isfinite(points).all():
             raise ValueError('Need at least two finite XYZ points')
@@ -47,6 +47,7 @@ class CellularSimulation:
         self.acceleration, self.noise, self.seed = lateral_accel_mps2, measurement_noise_m, seed
         self.wind_field = wind
         self.forecast_wind = forecast_wind
+        self.wind_predictor = wind_predictor
         self.control_mode = control_mode
         self.wind_measurement_noise = wind_measurement_noise_mps
         self.gnss_available = gnss_available or (lambda x, y: True)
@@ -58,6 +59,8 @@ class CellularSimulation:
         self.reset()
 
     def reset(self):
+        if self.wind_predictor is not None:
+            self.wind_predictor.reset()
         if getattr(self, '_planned_points', None) is not None:
             self._bind_route(self._planned_points, planned=True)
         self.time = self.distance = self.error = self.command = self.applied_correction = 0.
@@ -204,6 +207,9 @@ class CellularSimulation:
         return False
 
     def _receive_telemetry(self, packet):
+        if self.wind_predictor is not None:
+            self.wind_predictor.observe(packet['timestamp'],
+                (packet['ground_velocity']-packet['air_velocity'])[:2])
         observed = packet['error']
         if not self.controller_active and abs(observed) > self.enter_threshold:
             self.controller_active = True
@@ -253,6 +259,8 @@ class CellularSimulation:
         return value
 
     def _wind_prediction(self, position, normal, horizon):
+        if self.wind_predictor is not None:
+            return self.wind_predictor.at(self.time+horizon, normal)
         meteo = self._meteo(*position, self.time+horizon)
         bias = {'persistence': self.bias_latest, 'ema': self.bias_ema,
                 'kalman': self.bias_kalman}[self.control_mode]
@@ -305,6 +313,8 @@ class CellularSimulation:
             if weak and self.control_mode != 'autopilot' and (self.last_instruction_sent_time is None or
                          self.time-self.last_instruction_sent_time >= 10.):
                 prediction_start = perf_counter()
+                if self.wind_predictor is not None:
+                    self.wind_predictor.prepare()
                 # Only archived forecast and delivered telemetry inform the plan.
                 schedule = []
                 wind_schedule = []

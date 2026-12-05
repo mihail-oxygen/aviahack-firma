@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from ml_wind.direction_metrics import direction_errors
 
 from ml_wind.long_model import (
     FEATURE_COUNT,
@@ -201,20 +202,19 @@ class MetricAccumulator:
         self.absolute_speed = np.zeros(n)
         self.absolute_direction = np.zeros(n)
         self.direction_count = np.zeros(n, dtype=np.int64)
+        self.undefined_direction_count = np.zeros(n, dtype=np.int64)
 
     def add(self, target, prediction):
         error = prediction - target
         target_speed = np.linalg.norm(target, axis=2)
         predicted_speed = np.linalg.norm(prediction, axis=2)
-        target_direction = np.rad2deg(np.arctan2(-target[:, :, 1], -target[:, :, 0]))
-        predicted_direction = np.rad2deg(np.arctan2(-prediction[:, :, 1], -prediction[:, :, 0]))
-        direction_error = np.abs((predicted_direction - target_direction + 180.) % 360. - 180.)
-        valid_direction = (target_speed > 0.1) & (predicted_speed > 0.1)
+        direction_error, valid_direction, undefined = direction_errors(target, prediction)
         self.absolute_components += np.abs(error).sum(axis=(0, 2))
         self.squared_components += np.square(error).sum(axis=(0, 2))
         self.absolute_speed += np.abs(predicted_speed - target_speed).sum(axis=0)
         self.absolute_direction += (direction_error * valid_direction).sum(axis=0)
         self.direction_count += valid_direction.sum(axis=0)
+        self.undefined_direction_count += undefined.sum(axis=0)
         self.count += len(target)
 
     def report(self):
@@ -224,6 +224,7 @@ class MetricAccumulator:
             direction_count = int(self.direction_count[index])
             result[str(horizon)] = {
                 "examples": self.count,
+                "undefined_prediction_direction_examples": int(self.undefined_direction_count[index]),
                 "vector_component_mae_mps": float(self.absolute_components[index] / denominator),
                 "vector_component_rmse_mps": float(np.sqrt(self.squared_components[index] / denominator)),
                 "speed_mae_mps": float(self.absolute_speed[index] / self.count),

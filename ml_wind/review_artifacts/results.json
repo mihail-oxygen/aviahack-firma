@@ -1,0 +1,2171 @@
+{
+  "protocol_version": 2,
+  "selected_ml_on_validation": "ridge",
+  "validation_component_mae_mps": {
+    "ridge": 0.3648360231455874,
+    "catboost": 0.36485705181523664
+  },
+  "manifest_sha256": "df2030b23fdd7c453e2eb5b8012855da228db530f1fc9422c3b422b970f450df",
+  "angular_metric": "target speed >0.1 m/s; predicted speed <=0.1 gets 180-degree loss",
+  "speed_bins": "current observed speed: [0,2), [2,5), [5,10), [10,infinity) m/s",
+  "metrics": {
+    "persistence": {
+      "all": {
+        "1": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.1422945282254496,
+          "vector_component_rmse_mps": 0.30289052792286786,
+          "speed_mae_mps": 0.11457316545713217,
+          "direction_circular_mae_deg": 11.800966952938719,
+          "direction_examples": 1796037,
+          "undefined_prediction_direction_examples": 7143
+        },
+        "5": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.25774216363111774,
+          "vector_component_rmse_mps": 0.5131897927682807,
+          "speed_mae_mps": 0.22709660884766467,
+          "direction_circular_mae_deg": 21.42117565644148,
+          "direction_examples": 1796296,
+          "undefined_prediction_direction_examples": 17266
+        },
+        "10": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.3200871876354851,
+          "vector_component_rmse_mps": 0.6145129794016588,
+          "speed_mae_mps": 0.2852192934094823,
+          "direction_circular_mae_deg": 27.371796190190633,
+          "direction_examples": 1796498,
+          "undefined_prediction_direction_examples": 23943
+        },
+        "30": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.42573712740160274,
+          "vector_component_rmse_mps": 0.7533334392839152,
+          "speed_mae_mps": 0.37843477346603804,
+          "direction_circular_mae_deg": 39.87599101033342,
+          "direction_examples": 1797095,
+          "undefined_prediction_direction_examples": 36961
+        },
+        "60": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.48571633086325455,
+          "vector_component_rmse_mps": 0.8127254560927999,
+          "speed_mae_mps": 0.4260218599002478,
+          "direction_circular_mae_deg": 48.9266079097432,
+          "direction_examples": 1797727,
+          "undefined_prediction_direction_examples": 44558
+        },
+        "120": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.5383414565841665,
+          "vector_component_rmse_mps": 0.8584866886557047,
+          "speed_mae_mps": 0.4607309302104423,
+          "direction_circular_mae_deg": 58.34438482792583,
+          "direction_examples": 1798131,
+          "undefined_prediction_direction_examples": 50588
+        },
+        "240": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.5830541023111495,
+          "vector_component_rmse_mps": 0.8980511848169286,
+          "speed_mae_mps": 0.4887027598817622,
+          "direction_circular_mae_deg": 66.98452260407052,
+          "direction_examples": 1798363,
+          "undefined_prediction_direction_examples": 54301
+        },
+        "400": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.598867812663644,
+          "vector_component_rmse_mps": 0.9110116101749379,
+          "speed_mae_mps": 0.5000372651206395,
+          "direction_circular_mae_deg": 70.39906954214484,
+          "direction_examples": 1797361,
+          "undefined_prediction_direction_examples": 55060
+        }
+      },
+      "lt2": {
+        "1": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.10702442476966038,
+          "vector_component_rmse_mps": 0.21059990890681127,
+          "speed_mae_mps": 0.08594190918037944,
+          "direction_circular_mae_deg": 11.633570608945742,
+          "direction_examples": 1653633,
+          "undefined_prediction_direction_examples": 7143
+        },
+        "5": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.19836511792720496,
+          "vector_component_rmse_mps": 0.3736338683520117,
+          "speed_mae_mps": 0.1748622418909178,
+          "direction_circular_mae_deg": 21.091750276631885,
+          "direction_examples": 1653893,
+          "undefined_prediction_direction_examples": 17266
+        },
+        "10": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.2504764282937728,
+          "vector_component_rmse_mps": 0.458251018958163,
+          "speed_mae_mps": 0.22316012372569688,
+          "direction_circular_mae_deg": 26.96436033313005,
+          "direction_examples": 1654109,
+          "undefined_prediction_direction_examples": 23943
+        },
+        "30": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.3462672544478444,
+          "vector_component_rmse_mps": 0.5897153428374959,
+          "speed_mae_mps": 0.3045889287305894,
+          "direction_circular_mae_deg": 39.645925881747274,
+          "direction_examples": 1654772,
+          "undefined_prediction_direction_examples": 36961
+        },
+        "60": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.4055056793801858,
+          "vector_component_rmse_mps": 0.6541717038803704,
+          "speed_mae_mps": 0.349082982420457,
+          "direction_circular_mae_deg": 49.101435815732046,
+          "direction_examples": 1655471,
+          "undefined_prediction_direction_examples": 44558
+        },
+        "120": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.4587097039370382,
+          "vector_component_rmse_mps": 0.7057188177345104,
+          "speed_mae_mps": 0.3829606812222537,
+          "direction_circular_mae_deg": 59.043463130856004,
+          "direction_examples": 1655933,
+          "undefined_prediction_direction_examples": 50588
+        },
+        "240": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.5034894881568355,
+          "vector_component_rmse_mps": 0.7473036324386123,
+          "speed_mae_mps": 0.4099262047192966,
+          "direction_circular_mae_deg": 68.17607526866887,
+          "direction_examples": 1656235,
+          "undefined_prediction_direction_examples": 54301
+        },
+        "400": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.5196887244519159,
+          "vector_component_rmse_mps": 0.7624214143807159,
+          "speed_mae_mps": 0.42086103022386057,
+          "direction_circular_mae_deg": 71.79957288762,
+          "direction_examples": 1655235,
+          "undefined_prediction_direction_examples": 55060
+        }
+      },
+      "2to5": {
+        "1": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.5464584884169732,
+          "vector_component_rmse_mps": 0.7755274519093864,
+          "speed_mae_mps": 0.4406154006156783,
+          "direction_circular_mae_deg": 13.774183020649398,
+          "direction_examples": 136367,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9345815280343255,
+          "vector_component_rmse_mps": 1.2566792966521294,
+          "speed_mae_mps": 0.8123072316819583,
+          "direction_circular_mae_deg": 25.239091902942373,
+          "direction_examples": 136366,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.1109966229820216,
+          "vector_component_rmse_mps": 1.4667227716865707,
+          "speed_mae_mps": 0.9733263933006903,
+          "direction_circular_mae_deg": 32.08584403575922,
+          "direction_examples": 136352,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.3296392732659235,
+          "vector_component_rmse_mps": 1.7037034992215077,
+          "speed_mae_mps": 1.190773136107628,
+          "direction_circular_mae_deg": 42.65070514321225,
+          "direction_examples": 136286,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.3976433647196838,
+          "vector_component_rmse_mps": 1.7705058908670017,
+          "speed_mae_mps": 1.2726777025761993,
+          "direction_circular_mae_deg": 47.086104037576,
+          "direction_examples": 136219,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.4438274741351966,
+          "vector_component_rmse_mps": 1.8134304536846935,
+          "speed_mae_mps": 1.316009886780823,
+          "direction_circular_mae_deg": 50.50220324437408,
+          "direction_examples": 136164,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.4846775003009889,
+          "vector_component_rmse_mps": 1.8540695418710083,
+          "speed_mae_mps": 1.350577414247116,
+          "direction_circular_mae_deg": 53.34068599501201,
+          "direction_examples": 136096,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.4977305676485018,
+          "vector_component_rmse_mps": 1.865415537039745,
+          "speed_mae_mps": 1.367752390626989,
+          "direction_circular_mae_deg": 54.446935486685774,
+          "direction_examples": 136089,
+          "undefined_prediction_direction_examples": 0
+        }
+      },
+      "5to10": {
+        "1": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.0823510351463954,
+          "vector_component_rmse_mps": 1.4492199644714454,
+          "speed_mae_mps": 0.9231926955305914,
+          "direction_circular_mae_deg": 13.088206059516455,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.917158631474844,
+          "vector_component_rmse_mps": 2.411156530883602,
+          "speed_mae_mps": 1.9151461819225966,
+          "direction_circular_mae_deg": 25.403488413447512,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 6020,
+          "vector_component_mae_mps": 2.3238161373437936,
+          "vector_component_rmse_mps": 2.84451191025034,
+          "speed_mae_mps": 2.4515232612121314,
+          "direction_circular_mae_deg": 32.491029875260814,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 6020,
+          "vector_component_mae_mps": 2.694985593805566,
+          "vector_component_rmse_mps": 3.2394253995231015,
+          "speed_mae_mps": 3.103500004719637,
+          "direction_circular_mae_deg": 40.31727581113253,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 6020,
+          "vector_component_mae_mps": 2.78365404637023,
+          "vector_component_rmse_mps": 3.3314556725012925,
+          "speed_mae_mps": 3.262877078919454,
+          "direction_circular_mae_deg": 42.49235889112758,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 6020,
+          "vector_component_mae_mps": 2.817980713930377,
+          "vector_component_rmse_mps": 3.356047508724733,
+          "speed_mae_mps": 3.338504993630402,
+          "direction_circular_mae_deg": 43.484460660289,
+          "direction_examples": 6017,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 6020,
+          "vector_component_mae_mps": 2.929184884064215,
+          "vector_component_rmse_mps": 3.4781881870919964,
+          "speed_mae_mps": 3.501149510749101,
+          "direction_circular_mae_deg": 47.643391546430244,
+          "direction_examples": 6015,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 6020,
+          "vector_component_mae_mps": 2.8985615558668574,
+          "vector_component_rmse_mps": 3.4485091050661327,
+          "speed_mae_mps": 3.4971229250678015,
+          "direction_circular_mae_deg": 45.97142844526273,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        }
+      },
+      "ge10": {
+        "1": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.9311229008085586,
+          "vector_component_rmse_mps": 2.46274486014709,
+          "speed_mae_mps": 1.8670587801656564,
+          "direction_circular_mae_deg": 10.705883367736021,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 17,
+          "vector_component_mae_mps": 4.686696024502025,
+          "vector_component_rmse_mps": 5.47043070005801,
+          "speed_mae_mps": 5.1905881420426,
+          "direction_circular_mae_deg": 34.76470635729588,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 17,
+          "vector_component_mae_mps": 5.592452250859317,
+          "vector_component_rmse_mps": 6.389506346990985,
+          "speed_mae_mps": 6.823529451186115,
+          "direction_circular_mae_deg": 48.29411757433992,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 17,
+          "vector_component_mae_mps": 5.097710349980523,
+          "vector_component_rmse_mps": 6.220751469059201,
+          "speed_mae_mps": 7.795882299519586,
+          "direction_circular_mae_deg": 33.64705844857497,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 17,
+          "vector_component_mae_mps": 5.747800813001745,
+          "vector_component_rmse_mps": 6.601148417706391,
+          "speed_mae_mps": 6.638235131584495,
+          "direction_circular_mae_deg": 50.29411964599226,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 17,
+          "vector_component_mae_mps": 5.241691187900655,
+          "vector_component_rmse_mps": 6.224702912574325,
+          "speed_mae_mps": 7.320588151298851,
+          "direction_circular_mae_deg": 35.29411737426188,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 17,
+          "vector_component_mae_mps": 5.916458126376657,
+          "vector_component_rmse_mps": 7.057478591077662,
+          "speed_mae_mps": 8.799411742979938,
+          "direction_circular_mae_deg": 50.352934786418245,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 17,
+          "vector_component_mae_mps": 5.425274413298158,
+          "vector_component_rmse_mps": 6.604396265586241,
+          "speed_mae_mps": 7.931764757785676,
+          "direction_circular_mae_deg": 58.7647065413957,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        }
+      }
+    },
+    "ema": {
+      "all": {
+        "1": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.25666177636010434,
+          "vector_component_rmse_mps": 0.46544058613312245,
+          "speed_mae_mps": 0.24446372974963843,
+          "direction_circular_mae_deg": 24.50006550161319,
+          "direction_examples": 1796037,
+          "undefined_prediction_direction_examples": 31415
+        },
+        "5": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.29224302098929617,
+          "vector_component_rmse_mps": 0.5244010278220286,
+          "speed_mae_mps": 0.2752906558787489,
+          "direction_circular_mae_deg": 28.24572737510465,
+          "direction_examples": 1796296,
+          "undefined_prediction_direction_examples": 34920
+        },
+        "10": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.3225467494653112,
+          "vector_component_rmse_mps": 0.569111819341894,
+          "speed_mae_mps": 0.3016653700547467,
+          "direction_circular_mae_deg": 31.784404088237668,
+          "direction_examples": 1796498,
+          "undefined_prediction_direction_examples": 38299
+        },
+        "30": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.3882882251220719,
+          "vector_component_rmse_mps": 0.6503838679716721,
+          "speed_mae_mps": 0.3560496420965382,
+          "direction_circular_mae_deg": 40.88990343634175,
+          "direction_examples": 1797095,
+          "undefined_prediction_direction_examples": 46393
+        },
+        "60": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.4353477705023609,
+          "vector_component_rmse_mps": 0.6990258441869112,
+          "speed_mae_mps": 0.3910697195558175,
+          "direction_circular_mae_deg": 48.56858843328534,
+          "direction_examples": 1797727,
+          "undefined_prediction_direction_examples": 52045
+        },
+        "120": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.48093377415067523,
+          "vector_component_rmse_mps": 0.7419125812214836,
+          "speed_mae_mps": 0.4196632638782091,
+          "direction_circular_mae_deg": 57.117166500552,
+          "direction_examples": 1798131,
+          "undefined_prediction_direction_examples": 57162
+        },
+        "240": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.5212632718642198,
+          "vector_component_rmse_mps": 0.7794647253691139,
+          "speed_mae_mps": 0.44379069351903033,
+          "direction_circular_mae_deg": 65.13656976817016,
+          "direction_examples": 1798363,
+          "undefined_prediction_direction_examples": 60320
+        },
+        "400": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.5357185163687173,
+          "vector_component_rmse_mps": 0.7934457789253972,
+          "speed_mae_mps": 0.45393457500928736,
+          "direction_circular_mae_deg": 68.23390030527295,
+          "direction_examples": 1797361,
+          "undefined_prediction_direction_examples": 61125
+        }
+      },
+      "lt2": {
+        "1": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.20474081204299152,
+          "vector_component_rmse_mps": 0.34802554919746137,
+          "speed_mae_mps": 0.1861705139026343,
+          "direction_circular_mae_deg": 24.7876870800354,
+          "direction_examples": 1653633,
+          "undefined_prediction_direction_examples": 31391
+        },
+        "5": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.240202054651484,
+          "vector_component_rmse_mps": 0.4141310865562074,
+          "speed_mae_mps": 0.22231206817969915,
+          "direction_circular_mae_deg": 28.414386244570213,
+          "direction_examples": 1653893,
+          "undefined_prediction_direction_examples": 34896
+        },
+        "10": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.2699920034231886,
+          "vector_component_rmse_mps": 0.4633678151992502,
+          "speed_mae_mps": 0.2510949649144563,
+          "direction_circular_mae_deg": 31.89192599862119,
+          "direction_examples": 1654109,
+          "undefined_prediction_direction_examples": 38275
+        },
+        "30": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.3361707901455716,
+          "vector_component_rmse_mps": 0.5549768744070478,
+          "speed_mae_mps": 0.3084132315072059,
+          "direction_circular_mae_deg": 41.12472645440138,
+          "direction_examples": 1654772,
+          "undefined_prediction_direction_examples": 46369
+        },
+        "60": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.383862769948663,
+          "vector_component_rmse_mps": 0.6084813690131985,
+          "speed_mae_mps": 0.3439181262032412,
+          "direction_circular_mae_deg": 49.100589350459195,
+          "direction_examples": 1655471,
+          "undefined_prediction_direction_examples": 52021
+        },
+        "120": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.4305426416352611,
+          "vector_component_rmse_mps": 0.6560055511776509,
+          "speed_mae_mps": 0.37338997187647,
+          "direction_circular_mae_deg": 58.093081640900344,
+          "direction_examples": 1655933,
+          "undefined_prediction_direction_examples": 57138
+        },
+        "240": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.47148750057241534,
+          "vector_component_rmse_mps": 0.6955478801871191,
+          "speed_mae_mps": 0.39784274339554493,
+          "direction_circular_mae_deg": 66.52823079080648,
+          "direction_examples": 1656235,
+          "undefined_prediction_direction_examples": 60296
+        },
+        "400": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.4862095548516175,
+          "vector_component_rmse_mps": 0.7105744318677495,
+          "speed_mae_mps": 0.4085473015660934,
+          "direction_circular_mae_deg": 69.79994917116932,
+          "direction_examples": 1655235,
+          "undefined_prediction_direction_examples": 61101
+        }
+      },
+      "2to5": {
+        "1": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.846616999483566,
+          "vector_component_rmse_mps": 1.1070065199666137,
+          "speed_mae_mps": 0.8923935856818599,
+          "direction_circular_mae_deg": 21.265105184239875,
+          "direction_examples": 136367,
+          "undefined_prediction_direction_examples": 24
+        },
+        "5": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.8974673387650535,
+          "vector_component_rmse_mps": 1.198803724381805,
+          "speed_mae_mps": 0.8898331578622819,
+          "direction_circular_mae_deg": 26.30880984687898,
+          "direction_examples": 136366,
+          "undefined_prediction_direction_examples": 24
+        },
+        "10": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9387769877751587,
+          "vector_component_rmse_mps": 1.2545340176235866,
+          "speed_mae_mps": 0.8961176351130429,
+          "direction_circular_mae_deg": 30.563179825965257,
+          "direction_examples": 136352,
+          "undefined_prediction_direction_examples": 24
+        },
+        "30": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.0026952993214282,
+          "vector_component_rmse_mps": 1.3255936862447286,
+          "speed_mae_mps": 0.9179114832003386,
+          "direction_circular_mae_deg": 38.28695030232862,
+          "direction_examples": 136286,
+          "undefined_prediction_direction_examples": 24
+        },
+        "60": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.0423622386377807,
+          "vector_component_rmse_mps": 1.36534354097641,
+          "speed_mae_mps": 0.948394670323942,
+          "direction_circular_mae_deg": 42.58079952123244,
+          "direction_examples": 136219,
+          "undefined_prediction_direction_examples": 24
+        },
+        "120": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.07517211697732,
+          "vector_component_rmse_mps": 1.3957494826691417,
+          "speed_mae_mps": 0.9637977227295993,
+          "direction_circular_mae_deg": 46.04485506470213,
+          "direction_examples": 136164,
+          "undefined_prediction_direction_examples": 24
+        },
+        "240": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.106857241762763,
+          "vector_component_rmse_mps": 1.4272375152964643,
+          "speed_mae_mps": 0.9814787646252724,
+          "direction_circular_mae_deg": 49.15500122842602,
+          "direction_examples": 136096,
+          "undefined_prediction_direction_examples": 24
+        },
+        "400": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.1196190257904228,
+          "vector_component_rmse_mps": 1.4418053267880035,
+          "speed_mae_mps": 0.9880270931950684,
+          "direction_circular_mae_deg": 50.320355071441774,
+          "direction_examples": 136089,
+          "undefined_prediction_direction_examples": 24
+        }
+      },
+      "5to10": {
+        "1": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.7516429595646303,
+          "vector_component_rmse_mps": 2.1581375680529487,
+          "speed_mae_mps": 2.2462512721730095,
+          "direction_circular_mae_deg": 18.77528216487035,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.479896517462444,
+          "vector_component_rmse_mps": 1.8874796640630502,
+          "speed_mae_mps": 1.5206076630615497,
+          "direction_circular_mae_deg": 25.775218139028812,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.4094137505555928,
+          "vector_component_rmse_mps": 1.8059819179618102,
+          "speed_mae_mps": 1.3146334190022475,
+          "direction_circular_mae_deg": 29.895963578161616,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.3918495705607872,
+          "vector_component_rmse_mps": 1.766509605989203,
+          "speed_mae_mps": 1.2666709350479493,
+          "direction_circular_mae_deg": 35.27017599582146,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.424518820824719,
+          "vector_component_rmse_mps": 1.7941659347687477,
+          "speed_mae_mps": 1.2670878974706454,
+          "direction_circular_mae_deg": 37.791618659840914,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.447841699119103,
+          "vector_component_rmse_mps": 1.8090061662874637,
+          "speed_mae_mps": 1.3418004419456302,
+          "direction_circular_mae_deg": 39.180807577503536,
+          "direction_examples": 6017,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.5072641823766686,
+          "vector_component_rmse_mps": 1.9138488320750233,
+          "speed_mae_mps": 1.417304153698588,
+          "direction_circular_mae_deg": 43.62932461661641,
+          "direction_examples": 6015,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.484156310342684,
+          "vector_component_rmse_mps": 1.866850797234631,
+          "speed_mae_mps": 1.3501572967555806,
+          "direction_circular_mae_deg": 42.658614180724484,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        }
+      },
+      "ge10": {
+        "1": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.747906931233684,
+          "vector_component_rmse_mps": 4.5959178309970055,
+          "speed_mae_mps": 5.423530545714165,
+          "direction_circular_mae_deg": 23.588047582501186,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 17,
+          "vector_component_mae_mps": 2.300575662589743,
+          "vector_component_rmse_mps": 2.993753964604253,
+          "speed_mae_mps": 2.2008401411201213,
+          "direction_circular_mae_deg": 31.683236681626596,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.8382304625480184,
+          "vector_component_rmse_mps": 2.243466015744152,
+          "speed_mae_mps": 1.449596015696126,
+          "direction_circular_mae_deg": 33.65633451995388,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.6812400093557915,
+          "vector_component_rmse_mps": 2.1965761730878377,
+          "speed_mae_mps": 1.6394177241425159,
+          "direction_circular_mae_deg": 40.78841952432907,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.9898704404264553,
+          "vector_component_rmse_mps": 2.303075953943425,
+          "speed_mae_mps": 1.156103865230411,
+          "direction_circular_mae_deg": 37.738323282937756,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.4756528599054026,
+          "vector_component_rmse_mps": 1.8244367990937906,
+          "speed_mae_mps": 1.5939203568661702,
+          "direction_circular_mae_deg": 29.070101127647686,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.6930721093046213,
+          "vector_component_rmse_mps": 2.1394034754808096,
+          "speed_mae_mps": 2.142377526317306,
+          "direction_circular_mae_deg": 34.30937833124932,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.5365415201426331,
+          "vector_component_rmse_mps": 1.958246296292182,
+          "speed_mae_mps": 1.5067544707811162,
+          "direction_circular_mae_deg": 45.927150574765335,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        }
+      }
+    },
+    "kalman": {
+      "all": {
+        "1": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.24460826766969349,
+          "vector_component_rmse_mps": 0.44984664354160125,
+          "speed_mae_mps": 0.23181187430681582,
+          "direction_circular_mae_deg": 22.925919166207997,
+          "direction_examples": 1796037,
+          "undefined_prediction_direction_examples": 28887
+        },
+        "5": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.28504816113135384,
+          "vector_component_rmse_mps": 0.5176779989260356,
+          "speed_mae_mps": 0.2673991727613236,
+          "direction_circular_mae_deg": 27.074181272642672,
+          "direction_examples": 1796296,
+          "undefined_prediction_direction_examples": 32954
+        },
+        "10": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.31858152422535596,
+          "vector_component_rmse_mps": 0.5676519578411136,
+          "speed_mae_mps": 0.2969834705144601,
+          "direction_circular_mae_deg": 30.89390463431984,
+          "direction_examples": 1796498,
+          "undefined_prediction_direction_examples": 36771
+        },
+        "30": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.3893540089093595,
+          "vector_component_rmse_mps": 0.6558015075560373,
+          "speed_mae_mps": 0.3562086784558567,
+          "direction_circular_mae_deg": 40.483157360283975,
+          "direction_examples": 1797095,
+          "undefined_prediction_direction_examples": 45506
+        },
+        "60": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.43857872679653725,
+          "vector_component_rmse_mps": 0.7067175978626324,
+          "speed_mae_mps": 0.39326777609687186,
+          "direction_circular_mae_deg": 48.40659344317865,
+          "direction_examples": 1797727,
+          "undefined_prediction_direction_examples": 51532
+        },
+        "120": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.48534490452785156,
+          "vector_component_rmse_mps": 0.7503358617552262,
+          "speed_mae_mps": 0.422758087610692,
+          "direction_circular_mae_deg": 57.12218575433947,
+          "direction_examples": 1798131,
+          "undefined_prediction_direction_examples": 56798
+        },
+        "240": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.5266993631362297,
+          "vector_component_rmse_mps": 0.7888916229846361,
+          "speed_mae_mps": 0.4476781300245211,
+          "direction_circular_mae_deg": 65.31637617870128,
+          "direction_examples": 1798363,
+          "undefined_prediction_direction_examples": 60116
+        },
+        "400": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.5413481745994881,
+          "vector_component_rmse_mps": 0.8027670864306435,
+          "speed_mae_mps": 0.45777723449095803,
+          "direction_circular_mae_deg": 68.4544529444522,
+          "direction_examples": 1797361,
+          "undefined_prediction_direction_examples": 60893
+        }
+      },
+      "lt2": {
+        "1": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.1941967046465431,
+          "vector_component_rmse_mps": 0.3350527576213062,
+          "speed_mae_mps": 0.1764397095647521,
+          "direction_circular_mae_deg": 23.14605320567615,
+          "direction_examples": 1653633,
+          "undefined_prediction_direction_examples": 28874
+        },
+        "5": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.23314871644391844,
+          "vector_component_rmse_mps": 0.4071140861763723,
+          "speed_mae_mps": 0.21572877571231538,
+          "direction_circular_mae_deg": 27.174466721327796,
+          "direction_examples": 1653893,
+          "undefined_prediction_direction_examples": 32941
+        },
+        "10": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.26535745803776156,
+          "vector_component_rmse_mps": 0.45994690482428996,
+          "speed_mae_mps": 0.24668614610299403,
+          "direction_circular_mae_deg": 30.934241015566393,
+          "direction_examples": 1654109,
+          "undefined_prediction_direction_examples": 36758
+        },
+        "30": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.33558338141183514,
+          "vector_component_rmse_mps": 0.5567652877610599,
+          "speed_mae_mps": 0.30735759337433416,
+          "direction_circular_mae_deg": 40.662581967481586,
+          "direction_examples": 1654772,
+          "undefined_prediction_direction_examples": 45493
+        },
+        "60": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.38524219439219026,
+          "vector_component_rmse_mps": 0.6123452933866979,
+          "speed_mae_mps": 0.344469722712639,
+          "direction_circular_mae_deg": 48.90050598320625,
+          "direction_examples": 1655471,
+          "undefined_prediction_direction_examples": 51519
+        },
+        "120": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.4330678818706132,
+          "vector_component_rmse_mps": 0.6606516350775504,
+          "speed_mae_mps": 0.3746817472172467,
+          "direction_circular_mae_deg": 58.071980925852486,
+          "direction_examples": 1655933,
+          "undefined_prediction_direction_examples": 56785
+        },
+        "240": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.47494221264412134,
+          "vector_component_rmse_mps": 0.7010744034219745,
+          "speed_mae_mps": 0.39973750318570245,
+          "direction_circular_mae_deg": 66.69760958850775,
+          "direction_examples": 1656235,
+          "undefined_prediction_direction_examples": 60103
+        },
+        "400": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.48993611341128657,
+          "vector_component_rmse_mps": 0.716206103900783,
+          "speed_mae_mps": 0.41045197126861127,
+          "direction_circular_mae_deg": 70.0147492398767,
+          "direction_examples": 1655235,
+          "undefined_prediction_direction_examples": 60880
+        }
+      },
+      "2to5": {
+        "1": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.818371458293518,
+          "vector_component_rmse_mps": 1.0760846056871218,
+          "speed_mae_mps": 0.848757540300319,
+          "direction_circular_mae_deg": 20.46708459653619,
+          "direction_examples": 136367,
+          "undefined_prediction_direction_examples": 13
+        },
+        "5": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.889092197904754,
+          "vector_component_rmse_mps": 1.190670426149146,
+          "speed_mae_mps": 0.8681648141134248,
+          "direction_circular_mae_deg": 25.925370821113642,
+          "direction_examples": 136366,
+          "undefined_prediction_direction_examples": 13
+        },
+        "10": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9423568639791662,
+          "vector_component_rmse_mps": 1.2602426181561543,
+          "speed_mae_mps": 0.8882848697692395,
+          "direction_circular_mae_deg": 30.44498601218585,
+          "direction_examples": 136352,
+          "undefined_prediction_direction_examples": 13
+        },
+        "30": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.0223006436718578,
+          "vector_component_rmse_mps": 1.3486870904717279,
+          "speed_mae_mps": 0.9309355020755692,
+          "direction_circular_mae_deg": 38.51925842811786,
+          "direction_examples": 136286,
+          "undefined_prediction_direction_examples": 13
+        },
+        "60": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.0663424924818377,
+          "vector_component_rmse_mps": 1.3930614187468437,
+          "speed_mae_mps": 0.9681847178187915,
+          "direction_circular_mae_deg": 42.856002812728626,
+          "direction_examples": 136219,
+          "undefined_prediction_direction_examples": 13
+        },
+        "120": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.1009113044148329,
+          "vector_component_rmse_mps": 1.4252042896765726,
+          "speed_mae_mps": 0.9865831729779501,
+          "direction_circular_mae_deg": 46.355196343006035,
+          "direction_examples": 136164,
+          "undefined_prediction_direction_examples": 13
+        },
+        "240": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.1345692600514858,
+          "vector_component_rmse_mps": 1.458717206358783,
+          "speed_mae_mps": 1.0068710255398046,
+          "direction_circular_mae_deg": 49.45553654617943,
+          "direction_examples": 136096,
+          "undefined_prediction_direction_examples": 13
+        },
+        "400": {
+          "examples": 136367,
+          "vector_component_mae_mps": 1.1466166647893354,
+          "vector_component_rmse_mps": 1.4722863051172697,
+          "speed_mae_mps": 1.012716471987439,
+          "direction_circular_mae_deg": 50.609007674920186,
+          "direction_examples": 136089,
+          "undefined_prediction_direction_examples": 13
+        }
+      },
+      "5to10": {
+        "1": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.674625370704921,
+          "vector_component_rmse_mps": 2.074868643458318,
+          "speed_mae_mps": 2.099798489190994,
+          "direction_circular_mae_deg": 18.158290189180175,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.4587552253763192,
+          "vector_component_rmse_mps": 1.8658198459476942,
+          "speed_mae_mps": 1.4505890017713134,
+          "direction_circular_mae_deg": 25.530433726189905,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.4258245515044559,
+          "vector_component_rmse_mps": 1.8233704636419508,
+          "speed_mae_mps": 1.3029230135975933,
+          "direction_circular_mae_deg": 29.966338926012835,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.4461730322070065,
+          "vector_component_rmse_mps": 1.8289354290450897,
+          "speed_mae_mps": 1.3227470361681164,
+          "direction_circular_mae_deg": 35.626261924536024,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.4875859978404373,
+          "vector_component_rmse_mps": 1.8671178006456564,
+          "speed_mae_mps": 1.3420131373716346,
+          "direction_circular_mae_deg": 38.20508539955678,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.5088791353425195,
+          "vector_component_rmse_mps": 1.8799053994750465,
+          "speed_mae_mps": 1.414749734320048,
+          "direction_circular_mae_deg": 39.46468233051776,
+          "direction_examples": 6017,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.575109806228472,
+          "vector_component_rmse_mps": 1.9937862837031926,
+          "speed_mae_mps": 1.5039700727333356,
+          "direction_circular_mae_deg": 43.943269379919684,
+          "direction_examples": 6015,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.5503661200266026,
+          "vector_component_rmse_mps": 1.9449650155382332,
+          "speed_mae_mps": 1.4361408219106846,
+          "direction_circular_mae_deg": 42.916088462724524,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        }
+      },
+      "ge10": {
+        "1": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.559278279072198,
+          "vector_component_rmse_mps": 4.370844105332761,
+          "speed_mae_mps": 5.112831183722989,
+          "direction_circular_mae_deg": 21.99110248129969,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 17,
+          "vector_component_mae_mps": 2.348176104028494,
+          "vector_component_rmse_mps": 2.980128256837953,
+          "speed_mae_mps": 2.0428915793486744,
+          "direction_circular_mae_deg": 32.40622130946724,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.970341301022907,
+          "vector_component_rmse_mps": 2.3760387492346666,
+          "speed_mae_mps": 1.5158561884436863,
+          "direction_circular_mae_deg": 35.254274158617854,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.7551879187876238,
+          "vector_component_rmse_mps": 2.282812382131023,
+          "speed_mae_mps": 1.8200477957377124,
+          "direction_circular_mae_deg": 39.519880347087245,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 17,
+          "vector_component_mae_mps": 2.124256599870253,
+          "vector_component_rmse_mps": 2.4743005034782377,
+          "speed_mae_mps": 1.2549648059540088,
+          "direction_circular_mae_deg": 39.64759108380208,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.5895862713165416,
+          "vector_component_rmse_mps": 1.9522710101080099,
+          "speed_mae_mps": 1.7560817662004742,
+          "direction_circular_mae_deg": 29.14433615525771,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.8401433640120444,
+          "vector_component_rmse_mps": 2.3753672962021066,
+          "speed_mae_mps": 2.406036127473185,
+          "direction_circular_mae_deg": 36.4311721506353,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.6765216274770922,
+          "vector_component_rmse_mps": 2.1270355571710584,
+          "speed_mae_mps": 1.7294441945280241,
+          "direction_circular_mae_deg": 48.026035795765424,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        }
+      }
+    },
+    "ridge": {
+      "all": {
+        "1": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.14095944874494773,
+          "vector_component_rmse_mps": 0.28991496064321687,
+          "speed_mae_mps": 0.12265637900736388,
+          "direction_circular_mae_deg": 12.24294522064795,
+          "direction_examples": 1796037,
+          "undefined_prediction_direction_examples": 13518
+        },
+        "5": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.2470008583996577,
+          "vector_component_rmse_mps": 0.4631180780597699,
+          "speed_mae_mps": 0.2458366777500227,
+          "direction_circular_mae_deg": 23.074146374828107,
+          "direction_examples": 1796296,
+          "undefined_prediction_direction_examples": 38944
+        },
+        "10": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.29947061897626365,
+          "vector_component_rmse_mps": 0.5347248178601519,
+          "speed_mae_mps": 0.3101163681994046,
+          "direction_circular_mae_deg": 30.254393621438233,
+          "direction_examples": 1796498,
+          "undefined_prediction_direction_examples": 60068
+        },
+        "30": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.37331321569298964,
+          "vector_component_rmse_mps": 0.6186163763506769,
+          "speed_mae_mps": 0.40332176050933577,
+          "direction_circular_mae_deg": 45.47809499294887,
+          "direction_examples": 1797095,
+          "undefined_prediction_direction_examples": 115384
+        },
+        "60": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.4088196836865916,
+          "vector_component_rmse_mps": 0.6532632083397455,
+          "speed_mae_mps": 0.4460946473420325,
+          "direction_circular_mae_deg": 56.01676286029834,
+          "direction_examples": 1797727,
+          "undefined_prediction_direction_examples": 161495
+        },
+        "120": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.4376828547480865,
+          "vector_component_rmse_mps": 0.6802512611999217,
+          "speed_mae_mps": 0.47875987678324633,
+          "direction_circular_mae_deg": 66.40559390854357,
+          "direction_examples": 1798131,
+          "undefined_prediction_direction_examples": 211252
+        },
+        "240": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.4603028951353844,
+          "vector_component_rmse_mps": 0.7006999354581487,
+          "speed_mae_mps": 0.5052263793347707,
+          "direction_circular_mae_deg": 75.77520613976353,
+          "direction_examples": 1798363,
+          "undefined_prediction_direction_examples": 257298
+        },
+        "400": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.46773023053061974,
+          "vector_component_rmse_mps": 0.7091297340448598,
+          "speed_mae_mps": 0.5168858603827609,
+          "direction_circular_mae_deg": 79.64024498522592,
+          "direction_examples": 1797361,
+          "undefined_prediction_direction_examples": 280560
+        }
+      },
+      "lt2": {
+        "1": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.10786099038784895,
+          "vector_component_rmse_mps": 0.20547775344317185,
+          "speed_mae_mps": 0.09518553700268624,
+          "direction_circular_mae_deg": 12.150590676904248,
+          "direction_examples": 1653633,
+          "undefined_prediction_direction_examples": 13518
+        },
+        "5": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.1989745138999607,
+          "vector_component_rmse_mps": 0.35626329378370947,
+          "speed_mae_mps": 0.20373292118291264,
+          "direction_circular_mae_deg": 23.025837440656534,
+          "direction_examples": 1653893,
+          "undefined_prediction_direction_examples": 38944
+        },
+        "10": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.24902874668582362,
+          "vector_component_rmse_mps": 0.430359148641083,
+          "speed_mae_mps": 0.26581669940932917,
+          "direction_circular_mae_deg": 30.33280058988401,
+          "direction_examples": 1654109,
+          "undefined_prediction_direction_examples": 60068
+        },
+        "30": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.32691562864031165,
+          "vector_component_rmse_mps": 0.5333263801544766,
+          "speed_mae_mps": 0.3614810448111903,
+          "direction_circular_mae_deg": 46.18526228692885,
+          "direction_examples": 1654772,
+          "undefined_prediction_direction_examples": 115374
+        },
+        "60": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.3655918693015669,
+          "vector_component_rmse_mps": 0.5767535247572733,
+          "speed_mae_mps": 0.40619888863554454,
+          "direction_circular_mae_deg": 57.30543860030571,
+          "direction_examples": 1655471,
+          "undefined_prediction_direction_examples": 161449
+        },
+        "120": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.3965645967329475,
+          "vector_component_rmse_mps": 0.609211836399959,
+          "speed_mae_mps": 0.44064991683313937,
+          "direction_circular_mae_deg": 68.32590986317115,
+          "direction_examples": 1655933,
+          "undefined_prediction_direction_examples": 211162
+        },
+        "240": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.4210563720368964,
+          "vector_component_rmse_mps": 0.6337816476499257,
+          "speed_mae_mps": 0.4687114435302816,
+          "direction_circular_mae_deg": 78.23722354805518,
+          "direction_examples": 1656235,
+          "undefined_prediction_direction_examples": 257143
+        },
+        "400": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.42872792403980087,
+          "vector_component_rmse_mps": 0.6424983480628508,
+          "speed_mae_mps": 0.4805730397407347,
+          "direction_circular_mae_deg": 82.33907703009599,
+          "direction_examples": 1655235,
+          "undefined_prediction_direction_examples": 280365
+        }
+      },
+      "2to5": {
+        "1": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.5222065075852237,
+          "vector_component_rmse_mps": 0.7352161709014037,
+          "speed_mae_mps": 0.43995718106659776,
+          "direction_circular_mae_deg": 13.34156661888292,
+          "direction_examples": 136367,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.8040643163789415,
+          "vector_component_rmse_mps": 1.0910125434104558,
+          "speed_mae_mps": 0.7377935608955336,
+          "direction_circular_mae_deg": 23.61784736213786,
+          "direction_examples": 136366,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.8872074846146675,
+          "vector_component_rmse_mps": 1.1938604714198027,
+          "speed_mae_mps": 0.8304500945338679,
+          "direction_circular_mae_deg": 29.320623130566364,
+          "direction_examples": 136352,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9207967139331291,
+          "vector_component_rmse_mps": 1.2351678113535345,
+          "speed_mae_mps": 0.9003585165183358,
+          "direction_circular_mae_deg": 37.37591388796463,
+          "direction_examples": 136286,
+          "undefined_prediction_direction_examples": 10
+        },
+        "60": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9203834439897635,
+          "vector_component_rmse_mps": 1.2367230845018358,
+          "speed_mae_mps": 0.9216772741088806,
+          "direction_circular_mae_deg": 41.25295482437158,
+          "direction_examples": 136219,
+          "undefined_prediction_direction_examples": 46
+        },
+        "120": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9245716784261596,
+          "vector_component_rmse_mps": 1.240103762313314,
+          "speed_mae_mps": 0.9314560415749027,
+          "direction_circular_mae_deg": 44.36153460294504,
+          "direction_examples": 136164,
+          "undefined_prediction_direction_examples": 90
+        },
+        "240": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.92470248483431,
+          "vector_component_rmse_mps": 1.2401038230129624,
+          "speed_mae_mps": 0.9396868032021722,
+          "direction_circular_mae_deg": 47.350988466779164,
+          "direction_examples": 136096,
+          "undefined_prediction_direction_examples": 155
+        },
+        "400": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9307796587564489,
+          "vector_component_rmse_mps": 1.250477958291084,
+          "speed_mae_mps": 0.9501319019022804,
+          "direction_circular_mae_deg": 48.58020559549849,
+          "direction_examples": 136089,
+          "undefined_prediction_direction_examples": 194
+        }
+      },
+      "5to10": {
+        "1": {
+          "examples": 6020,
+          "vector_component_mae_mps": 0.9791274657246658,
+          "vector_component_rmse_mps": 1.307506060671985,
+          "speed_mae_mps": 0.7985640758125604,
+          "direction_circular_mae_deg": 12.727113392916921,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.373857583762996,
+          "vector_component_rmse_mps": 1.7746825201082272,
+          "speed_mae_mps": 1.1531071366647752,
+          "direction_circular_mae_deg": 24.003459850386186,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.4246828976898571,
+          "vector_component_rmse_mps": 1.815186790405781,
+          "speed_mae_mps": 1.2047672010457129,
+          "direction_circular_mae_deg": 29.83042860297082,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.2555108981027057,
+          "vector_component_rmse_mps": 1.6177551915127177,
+          "speed_mae_mps": 1.1230671632681486,
+          "direction_circular_mae_deg": 34.55286826394993,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.1965521121672533,
+          "vector_component_rmse_mps": 1.5453166264775697,
+          "speed_mae_mps": 1.0954379210230194,
+          "direction_circular_mae_deg": 35.77913753054891,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.1813755583754466,
+          "vector_component_rmse_mps": 1.5277354079196628,
+          "speed_mae_mps": 1.1356302343808808,
+          "direction_circular_mae_deg": 36.881759403268624,
+          "direction_examples": 6017,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.177724607622321,
+          "vector_component_rmse_mps": 1.5317298505100818,
+          "speed_mae_mps": 1.1183486313188131,
+          "direction_circular_mae_deg": 41.12656773910929,
+          "direction_examples": 6015,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.145490084001981,
+          "vector_component_rmse_mps": 1.5021300063860503,
+          "speed_mae_mps": 1.099886508939683,
+          "direction_circular_mae_deg": 39.82056589179339,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 1
+        }
+      },
+      "ge10": {
+        "1": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.6152498780165083,
+          "vector_component_rmse_mps": 2.1387393126322376,
+          "speed_mae_mps": 1.3141288214266251,
+          "direction_circular_mae_deg": 11.662040771857681,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 17,
+          "vector_component_mae_mps": 2.99116262665736,
+          "vector_component_rmse_mps": 3.46959689800806,
+          "speed_mae_mps": 2.4020435807903353,
+          "direction_circular_mae_deg": 32.54544669819352,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 17,
+          "vector_component_mae_mps": 2.533482131590547,
+          "vector_component_rmse_mps": 3.0480983141246574,
+          "speed_mae_mps": 1.9937125572680425,
+          "direction_circular_mae_deg": 40.84681795440197,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.4309089533281674,
+          "vector_component_rmse_mps": 2.0510101809211045,
+          "speed_mae_mps": 1.542023069792445,
+          "direction_circular_mae_deg": 32.71818843948435,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.6071673814408394,
+          "vector_component_rmse_mps": 1.9243552693103168,
+          "speed_mae_mps": 1.3749073676287271,
+          "direction_circular_mae_deg": 31.09648905229664,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.2348332617106204,
+          "vector_component_rmse_mps": 1.7488171745348262,
+          "speed_mae_mps": 1.2312821582138138,
+          "direction_circular_mae_deg": 27.443465166585703,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.1485329056561486,
+          "vector_component_rmse_mps": 1.372320764601486,
+          "speed_mae_mps": 1.2790570360988418,
+          "direction_circular_mae_deg": 26.039099113328284,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.265530026433319,
+          "vector_component_rmse_mps": 1.735501293144676,
+          "speed_mae_mps": 1.2022270474993566,
+          "direction_circular_mae_deg": 46.87017795775161,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        }
+      }
+    },
+    "catboost": {
+      "all": {
+        "1": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.1395377116851321,
+          "vector_component_rmse_mps": 0.29065554011248573,
+          "speed_mae_mps": 0.11692393172663022,
+          "direction_circular_mae_deg": 11.956038067143432,
+          "direction_examples": 1796037,
+          "undefined_prediction_direction_examples": 9876
+        },
+        "5": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.24030230069010813,
+          "vector_component_rmse_mps": 0.46097452457011845,
+          "speed_mae_mps": 0.22793585237771846,
+          "direction_circular_mae_deg": 21.34609800649912,
+          "direction_examples": 1796296,
+          "undefined_prediction_direction_examples": 22845
+        },
+        "10": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.28930597988050255,
+          "vector_component_rmse_mps": 0.5305312103844705,
+          "speed_mae_mps": 0.28617759411267363,
+          "direction_circular_mae_deg": 27.229106720559614,
+          "direction_examples": 1796498,
+          "undefined_prediction_direction_examples": 34103
+        },
+        "30": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.3645569630334021,
+          "vector_component_rmse_mps": 0.6176348209687731,
+          "speed_mae_mps": 0.3845186408057128,
+          "direction_circular_mae_deg": 40.26307211807388,
+          "direction_examples": 1797095,
+          "undefined_prediction_direction_examples": 67145
+        },
+        "60": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.4042959341951078,
+          "vector_component_rmse_mps": 0.6551783558479162,
+          "speed_mae_mps": 0.437281976836325,
+          "direction_circular_mae_deg": 50.59184463188701,
+          "direction_examples": 1797727,
+          "undefined_prediction_direction_examples": 103272
+        },
+        "120": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.4371256654646954,
+          "vector_component_rmse_mps": 0.6850661437650497,
+          "speed_mae_mps": 0.47793666078039326,
+          "direction_circular_mae_deg": 61.913091591116014,
+          "direction_examples": 1798131,
+          "undefined_prediction_direction_examples": 152199
+        },
+        "240": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.461843488383276,
+          "vector_component_rmse_mps": 0.7071447912489057,
+          "speed_mae_mps": 0.5107967193163235,
+          "direction_circular_mae_deg": 72.96645796175045,
+          "direction_examples": 1798363,
+          "undefined_prediction_direction_examples": 216370
+        },
+        "400": {
+          "examples": 1866362,
+          "vector_component_mae_mps": 0.4696476269307703,
+          "vector_component_rmse_mps": 0.7156930587950434,
+          "speed_mae_mps": 0.5248634724938934,
+          "direction_circular_mae_deg": 77.53962350849265,
+          "direction_examples": 1797361,
+          "undefined_prediction_direction_examples": 250928
+        }
+      },
+      "lt2": {
+        "1": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.10614807644181971,
+          "vector_component_rmse_mps": 0.20559345159755377,
+          "speed_mae_mps": 0.08931468289535002,
+          "direction_circular_mae_deg": 11.825163803016663,
+          "direction_examples": 1653633,
+          "undefined_prediction_direction_examples": 9876
+        },
+        "5": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.19164777230111177,
+          "vector_component_rmse_mps": 0.3529939384812574,
+          "speed_mae_mps": 0.18465531406402985,
+          "direction_circular_mae_deg": 21.134775359190286,
+          "direction_examples": 1653893,
+          "undefined_prediction_direction_examples": 22845
+        },
+        "10": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.23805559744886343,
+          "vector_component_rmse_mps": 0.4247421655264315,
+          "speed_mae_mps": 0.24032775208996524,
+          "direction_circular_mae_deg": 27.03760345124307,
+          "direction_examples": 1654109,
+          "undefined_prediction_direction_examples": 34100
+        },
+        "30": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.3164957267925737,
+          "vector_component_rmse_mps": 0.5291196906191808,
+          "speed_mae_mps": 0.34180235863507646,
+          "direction_circular_mae_deg": 40.48426283291732,
+          "direction_examples": 1654772,
+          "undefined_prediction_direction_examples": 67130
+        },
+        "60": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.35931169423628934,
+          "vector_component_rmse_mps": 0.5754256251261479,
+          "speed_mae_mps": 0.39777882169047135,
+          "direction_circular_mae_deg": 51.361258569060105,
+          "direction_examples": 1655471,
+          "undefined_prediction_direction_examples": 103234
+        },
+        "120": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.3942322589311393,
+          "vector_component_rmse_mps": 0.6109997407256698,
+          "speed_mae_mps": 0.4411971976329459,
+          "direction_circular_mae_deg": 63.38432934688397,
+          "direction_examples": 1655933,
+          "undefined_prediction_direction_examples": 152146
+        },
+        "240": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.42061482132750055,
+          "vector_component_rmse_mps": 0.6368436924960109,
+          "speed_mae_mps": 0.47683362809662416,
+          "direction_circular_mae_deg": 75.12690803609856,
+          "direction_examples": 1656235,
+          "undefined_prediction_direction_examples": 216310
+        },
+        "400": {
+          "examples": 1723958,
+          "vector_component_mae_mps": 0.4286846143155231,
+          "vector_component_rmse_mps": 0.6456920794377523,
+          "speed_mae_mps": 0.4915868124312973,
+          "direction_circular_mae_deg": 79.99235214311578,
+          "direction_examples": 1655235,
+          "undefined_prediction_direction_examples": 250868
+        }
+      },
+      "2to5": {
+        "1": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.523991776765255,
+          "vector_component_rmse_mps": 0.7381632054742651,
+          "speed_mae_mps": 0.4352900820350379,
+          "direction_circular_mae_deg": 13.503322055645834,
+          "direction_examples": 136367,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.8041739195132415,
+          "vector_component_rmse_mps": 1.0905389315468377,
+          "speed_mae_mps": 0.7322860394596477,
+          "direction_circular_mae_deg": 23.77801498194315,
+          "direction_examples": 136366,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.8858599317818542,
+          "vector_component_rmse_mps": 1.1906747368231403,
+          "speed_mae_mps": 0.822648999899598,
+          "direction_circular_mae_deg": 29.428765326975196,
+          "direction_examples": 136352,
+          "undefined_prediction_direction_examples": 3
+        },
+        "30": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9275503003480471,
+          "vector_component_rmse_mps": 1.24201888631,
+          "speed_mae_mps": 0.8873357667747107,
+          "direction_circular_mae_deg": 37.76901631547927,
+          "direction_examples": 136286,
+          "undefined_prediction_direction_examples": 15
+        },
+        "60": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9315555149257798,
+          "vector_component_rmse_mps": 1.2474946968523908,
+          "speed_mae_mps": 0.9029794917768814,
+          "direction_circular_mae_deg": 41.80273224392331,
+          "direction_examples": 136219,
+          "undefined_prediction_direction_examples": 38
+        },
+        "120": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9396235379238895,
+          "vector_component_rmse_mps": 1.2545556342189788,
+          "speed_mae_mps": 0.90961312051068,
+          "direction_circular_mae_deg": 45.03904732886088,
+          "direction_examples": 136164,
+          "undefined_prediction_direction_examples": 53
+        },
+        "240": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9439014967966246,
+          "vector_component_rmse_mps": 1.2579336136943489,
+          "speed_mae_mps": 0.9089821141980691,
+          "direction_circular_mae_deg": 47.98500964649911,
+          "direction_examples": 136096,
+          "undefined_prediction_direction_examples": 60
+        },
+        "400": {
+          "examples": 136367,
+          "vector_component_mae_mps": 0.9502117354786374,
+          "vector_component_rmse_mps": 1.2690132303793873,
+          "speed_mae_mps": 0.9160161379296629,
+          "direction_circular_mae_deg": 49.285693159312224,
+          "direction_examples": 136089,
+          "undefined_prediction_direction_examples": 60
+        }
+      },
+      "5to10": {
+        "1": {
+          "examples": 6020,
+          "vector_component_mae_mps": 0.9884532028935848,
+          "vector_component_rmse_mps": 1.315632173922388,
+          "speed_mae_mps": 0.8085394363561701,
+          "direction_circular_mae_deg": 12.858032123000916,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.3913556980050161,
+          "vector_component_rmse_mps": 1.791511334579218,
+          "speed_mae_mps": 1.1887286949212268,
+          "direction_circular_mae_deg": 24.28373797816523,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.4430793178483956,
+          "vector_component_rmse_mps": 1.8519987938109463,
+          "speed_mae_mps": 1.253546842177592,
+          "direction_circular_mae_deg": 29.981335037702934,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.3663283802468869,
+          "vector_component_rmse_mps": 1.7608545128783468,
+          "speed_mae_mps": 1.2154329180361916,
+          "direction_circular_mae_deg": 35.922977182052065,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.3347328423895317,
+          "vector_component_rmse_mps": 1.7213991026560713,
+          "speed_mae_mps": 1.193618792348476,
+          "direction_circular_mae_deg": 37.905572719926404,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.3309065940623035,
+          "vector_component_rmse_mps": 1.703477318276489,
+          "speed_mae_mps": 1.210627672807463,
+          "direction_circular_mae_deg": 38.96025708553777,
+          "direction_examples": 6017,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.3404896484190332,
+          "vector_component_rmse_mps": 1.7283141590361526,
+          "speed_mae_mps": 1.2048893016269278,
+          "direction_circular_mae_deg": 43.39603570340641,
+          "direction_examples": 6015,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 6020,
+          "vector_component_mae_mps": 1.3070584748906455,
+          "vector_component_rmse_mps": 1.6979722840373517,
+          "speed_mae_mps": 1.1838476840701742,
+          "direction_circular_mae_deg": 41.92596490134848,
+          "direction_examples": 6020,
+          "undefined_prediction_direction_examples": 0
+        }
+      },
+      "ge10": {
+        "1": {
+          "examples": 17,
+          "vector_component_mae_mps": 1.610716825461202,
+          "vector_component_rmse_mps": 2.139092073042367,
+          "speed_mae_mps": 1.2359380317113917,
+          "direction_circular_mae_deg": 11.33969302973386,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "5": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.5074173916916918,
+          "vector_component_rmse_mps": 4.093206663954221,
+          "speed_mae_mps": 3.3535473980500874,
+          "direction_circular_mae_deg": 32.5028169912478,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "10": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.6727496613862702,
+          "vector_component_rmse_mps": 4.365426496282477,
+          "speed_mae_mps": 3.9710533286711476,
+          "direction_circular_mae_deg": 43.171255821039,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "30": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.3749302603771527,
+          "vector_component_rmse_mps": 4.108346420835534,
+          "speed_mae_mps": 4.579189957517843,
+          "direction_circular_mae_deg": 40.97242766931316,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "60": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.280938175077935,
+          "vector_component_rmse_mps": 3.9525837682438074,
+          "speed_mae_mps": 2.958440191742131,
+          "direction_circular_mae_deg": 43.12109758424867,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "120": {
+          "examples": 17,
+          "vector_component_mae_mps": 2.892583134593657,
+          "vector_component_rmse_mps": 3.640085213053182,
+          "speed_mae_mps": 4.011332678637296,
+          "direction_circular_mae_deg": 30.937651805431393,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "240": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.4169072191129057,
+          "vector_component_rmse_mps": 4.3857037107985715,
+          "speed_mae_mps": 4.814192224145631,
+          "direction_circular_mae_deg": 45.216511400088585,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        },
+        "400": {
+          "examples": 17,
+          "vector_component_mae_mps": 3.0704833381825445,
+          "vector_component_rmse_mps": 3.9922111437508008,
+          "speed_mae_mps": 4.063913297368678,
+          "direction_circular_mae_deg": 54.07318670884859,
+          "direction_examples": 17,
+          "undefined_prediction_direction_examples": 0
+        }
+      }
+    }
+  },
+  "paired_day_bootstrap": {
+    "catboost_minus_ridge": {
+      "1": {
+        "difference_mps": -0.0035830169564433833,
+        "ci95_mps": [
+          -0.004928240953384234,
+          -0.0021652718017517196
+        ],
+        "calendar_block_days": 1,
+        "bootstrap_repeats": 2000,
+        "seed": 7
+      },
+      "4": {
+        "difference_mps": -0.0035830169564433833,
+        "ci95_mps": [
+          -0.004743256315181989,
+          -0.002393033163799783
+        ],
+        "calendar_block_days": 4,
+        "bootstrap_repeats": 2000,
+        "seed": 7
+      }
+    },
+    "ridge_minus_kalman": {
+      "1": {
+        "difference_mps": -0.049285415635166085,
+        "ci95_mps": [
+          -0.058275680731174964,
+          -0.0410934857065204
+        ],
+        "calendar_block_days": 1,
+        "bootstrap_repeats": 2000,
+        "seed": 7
+      },
+      "4": {
+        "difference_mps": -0.049285415635166085,
+        "ci95_mps": [
+          -0.05740017256486748,
+          -0.04066524648143164
+        ],
+        "calendar_block_days": 4,
+        "bootstrap_repeats": 2000,
+        "seed": 7
+      }
+    },
+    "catboost_minus_kalman": {
+      "1": {
+        "difference_mps": -0.05286843259160948,
+        "ci95_mps": [
+          -0.06090820007232949,
+          -0.045364130503710014
+        ],
+        "calendar_block_days": 1,
+        "bootstrap_repeats": 2000,
+        "seed": 7
+      },
+      "4": {
+        "difference_mps": -0.05286843259160948,
+        "ci95_mps": [
+          -0.06057683329099382,
+          -0.04469569588350146
+        ],
+        "calendar_block_days": 4,
+        "bootstrap_repeats": 2000,
+        "seed": 7
+      }
+    }
+  },
+  "calendar_days": 31,
+  "nonempty_days": 30,
+  "daily_component_mae_mps": {
+    "persistence": [
+      0.44766130009164307,
+      0.28638364113139325,
+      0.35042935339303344,
+      0.8383430054522728,
+      0.529091316131892,
+      0.24529003777561556,
+      0.28347892126052593,
+      0.42949776432444003,
+      0.3856302025539966,
+      0.26078440726558977,
+      0.5891847245779837,
+      0.5899189468482966,
+      0.4910234000322653,
+      0.2522675866657344,
+      0.4505237690687588,
+      0.44478246928907766,
+      0.23763768738407257,
+      0.26864703707857757,
+      0.25810652830618974,
+      0.5472800815581799,
+      0.3255251789919248,
+      0.8731609811785983,
+      0.4574699714475578,
+      0.22320048791851677,
+      0.40743603623663477,
+      0.31015118097154487,
+      0.6009354057860552,
+      0.38884163673283234,
+      0.475276998880733,
+      0.38698408155868474,
+      0.0
+    ],
+    "ema": [
+      0.45242349122296927,
+      0.28257059669639034,
+      0.3393882314058557,
+      0.7585829369525676,
+      0.5031722259437431,
+      0.24431975114390025,
+      0.30043670795956623,
+      0.4092422945836025,
+      0.36635132422865885,
+      0.26256932999043675,
+      0.5696199116144445,
+      0.5597218097138008,
+      0.45347307523633285,
+      0.25823628532721254,
+      0.452445554381263,
+      0.4063520553128162,
+      0.23685602502950248,
+      0.2623598374373804,
+      0.26342528559870004,
+      0.5109391111606568,
+      0.32421283671548956,
+      0.7941798575807172,
+      0.4348103245436396,
+      0.2285215935771321,
+      0.4003960639627287,
+      0.30542319388298805,
+      0.573054563776007,
+      0.38571561728878545,
+      0.47448903659716407,
+      0.3911539463410332,
+      0.0
+    ],
+    "kalman": [
+      0.45106065600130263,
+      0.2818438471240602,
+      0.3393936549036788,
+      0.7622556923274401,
+      0.5028031825172262,
+      0.24346815457093937,
+      0.2971842836814666,
+      0.409656965704587,
+      0.3666048090796019,
+      0.26172653622117437,
+      0.5694226674735269,
+      0.5602727599609462,
+      0.4546964958747401,
+      0.2562179431639462,
+      0.4508133798366803,
+      0.4075052848921651,
+      0.23584472291712053,
+      0.26149538075038425,
+      0.2615420228212183,
+      0.5120571501261701,
+      0.3229004560621919,
+      0.7972868772615279,
+      0.4356182755004218,
+      0.2268881621551343,
+      0.3995749685703851,
+      0.30467999646927196,
+      0.5731433325716345,
+      0.3837851110319556,
+      0.4718717492774966,
+      0.3893330116986848,
+      0.0
+    ],
+    "ridge": [
+      0.37703959113877533,
+      0.24727811906045472,
+      0.2886706472819406,
+      0.6638196673491021,
+      0.43636177601729526,
+      0.21481014358334824,
+      0.24985294576248102,
+      0.3586271257885064,
+      0.32381323482154645,
+      0.220959171418609,
+      0.48848790613273685,
+      0.48156818132280477,
+      0.4028595793799199,
+      0.22617708394273717,
+      0.3857038752499336,
+      0.365929196459603,
+      0.21639188831513287,
+      0.23964307829305398,
+      0.22921541678412458,
+      0.4528037785041753,
+      0.28023169285812616,
+      0.700976414298715,
+      0.424115651678732,
+      0.2109902751655954,
+      0.35553271179545226,
+      0.27664581426924967,
+      0.5157102832385208,
+      0.3355265823959636,
+      0.40772185221227253,
+      0.3382410941910676,
+      0.0
+    ],
+    "catboost": [
+      0.36914006201103977,
+      0.2444328615540754,
+      0.2879486699727041,
+      0.6693727462072872,
+      0.433183815146182,
+      0.20849543766866252,
+      0.240134312776287,
+      0.35875920369385855,
+      0.3234545351502527,
+      0.21547330428275652,
+      0.48480229452225754,
+      0.47931215236971364,
+      0.4020525326642768,
+      0.21730593473044765,
+      0.3781785427040285,
+      0.3680250960551429,
+      0.2107847203191577,
+      0.2343624451550475,
+      0.22223112033352194,
+      0.4516920135942226,
+      0.27676319769701835,
+      0.7053502640281503,
+      0.4215296049447844,
+      0.20193283729691872,
+      0.3524251048752556,
+      0.27314726156838937,
+      0.5136185902201573,
+      0.33093110749792026,
+      0.4018693423963357,
+      0.3297009142202635,
+      0.0
+    ]
+  },
+  "daily_examples": [
+    21905,
+    63602,
+    66109,
+    72695,
+    70949,
+    66695,
+    41785,
+    34969,
+    66750,
+    69510,
+    71605,
+    68655,
+    66262,
+    64560,
+    67580,
+    68638,
+    71460,
+    70728,
+    68388,
+    69132,
+    62846,
+    71159,
+    35260,
+    67593,
+    64843,
+    71356,
+    14396,
+    65606,
+    69890,
+    81436,
+    0
+  ],
+  "first_day_utc": "2025-11-07",
+  "flight_episodes": {
+    "lt2": {
+      "file": "episode_lt2.npz",
+      "origin_utc": "2025-11-07T06:49:46",
+      "current_speed_mps": 1.0800000429153442,
+      "future_max_speed_mps": 6.090000152587891
+    },
+    "2to5": {
+      "file": "episode_2to5.npz",
+      "origin_utc": "2025-11-08T07:29:12",
+      "current_speed_mps": 2.0,
+      "future_max_speed_mps": 2.8299999237060547
+    },
+    "5to10": {
+      "file": "episode_5to10.npz",
+      "origin_utc": "2025-11-09T16:55:14",
+      "current_speed_mps": 5.429999828338623,
+      "future_max_speed_mps": 4.03000020980835
+    }
+  },
+  "episode_selection": "first eligible origin per current-speed bin, at least 24h from earlier selections",
+  "warnings": [
+    "one station, overlapping windows, bootstrap is conditional on this series",
+    "1/4-day blocks are a sensitivity check, not proof of independence",
+    "absolute-speed bins are diagnostic, not model routing rules",
+    "forecast interpolation is model output, not measured 1 Hz targets"
+  ]
+}

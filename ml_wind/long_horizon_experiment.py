@@ -17,6 +17,7 @@ import psutil
 
 from ml_wind.long_model import FEATURE_COUNT, HISTORY, _feature_rows, features
 from ml_wind.long_train import load_split, sha256
+from ml_wind.direction_metrics import direction_errors
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -223,6 +224,7 @@ class ScalarMetrics:
         self.speed_abs = 0.0
         self.direction_abs = 0.0
         self.direction_count = 0
+        self.undefined_direction_count = 0
 
     def add(self, target, prediction):
         if not len(target):
@@ -234,12 +236,10 @@ class ScalarMetrics:
         target_speed = np.linalg.norm(target, axis=1)
         predicted_speed = np.linalg.norm(prediction, axis=1)
         self.speed_abs += float(np.abs(predicted_speed - target_speed).sum())
-        valid = (target_speed > 0.1) & (predicted_speed > 0.1)
+        direction_error, valid, undefined = direction_errors(target, prediction)
+        self.undefined_direction_count += int(undefined.sum())
         if np.any(valid):
-            target_direction = np.rad2deg(np.arctan2(-target[valid, 1], -target[valid, 0]))
-            predicted_direction = np.rad2deg(np.arctan2(-prediction[valid, 1], -prediction[valid, 0]))
-            direction_error = np.abs((predicted_direction - target_direction + 180.0) % 360.0 - 180.0)
-            self.direction_abs += float(direction_error.sum())
+            self.direction_abs += float(direction_error[valid].sum())
             self.direction_count += int(valid.sum())
 
     def report(self):
@@ -251,6 +251,7 @@ class ScalarMetrics:
                 "speed_mae_mps": None,
                 "direction_circular_mae_deg": None,
                 "direction_examples": 0,
+                "undefined_prediction_direction_examples": 0,
             }
         return {
             "examples": self.count,
@@ -260,6 +261,7 @@ class ScalarMetrics:
             "direction_circular_mae_deg": (
                 self.direction_abs / self.direction_count if self.direction_count else None),
             "direction_examples": self.direction_count,
+            "undefined_prediction_direction_examples": self.undefined_direction_count,
         }
 
 
@@ -451,6 +453,7 @@ def flatten_test_csv(path, test_metrics):
         "method", "stratum", "horizon_seconds", "examples",
         "vector_component_mae_mps", "vector_component_rmse_mps",
         "speed_mae_mps", "direction_circular_mae_deg", "direction_examples",
+        "undefined_prediction_direction_examples",
     )
     with Path(path).open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)
@@ -650,6 +653,7 @@ def run(data_dir=DEFAULT_DATA, output_dir=DEFAULT_OUTPUT):
     manifest_hash = sha256(manifest_path)
     startup_memory = psutil.virtual_memory()
     config = {
+        "angular_metric_version": 2,
         "manifest_sha256": manifest_hash,
         "horizons_seconds": list(HORIZONS),
         "history_seconds": HISTORY,
@@ -902,6 +906,7 @@ def run(data_dir=DEFAULT_DATA, output_dir=DEFAULT_OUTPUT):
     model_resources["catboost"].update(catboost_training[str(selected_depth)])
 
     report = {
+        "angular_metric_version": 2,
         "environment": {
             "python": platform.python_version(),
             "platform": platform.platform(),

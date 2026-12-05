@@ -1,5 +1,7 @@
 # ML прогноз ветра: протокол эксперимента
 
+**Актуальная проверка секундных моделей:** [REVIEW_RESULTS.md](REVIEW_RESULTS.md) — исправленные метрики, временные блоки, абсолютные скорости, 96 полётов с потерей GNSS и связи и полная стоимость автономного вызова. Веса Copilot сохранены; выбор ML по validation — Ridge. Общий интерфейс: `WindForecaster('selected'|'ridge'|'catboost'|'persistence'|'ema'|'kalman').predict(history).at(seconds)`, история `(60,2)` в координатах датчика, горизонты 0–400 с. Это дополнение к прежним интерфейсам: их форматы и сохранённые модели не меняются.
+
 Первая версия Ridge на секундной серии (горизонты 1/5/10/30 с) описана в [LONG_SERIES_RESULTS.md](LONG_SERIES_RESULTS.md). Последующее расширенное сравнение Ridge/CatBoost с Persistence, EMA и Калманом на горизонтах 1–400 с: [EXPANDED_HORIZON_RESULTS.md](EXPANDED_HORIZON_RESULTS.md), код — [long_horizon_experiment.py](long_horizon_experiment.py), test-метрики — [CSV](long_horizon_artifacts/test_metrics.csv) и [JSON](long_horizon_artifacts/results.json). Оба эксперимента используют прогноз ветра в системе координат датчика; они не определяют аномалии и не являются проверенным средством навигации.
 
 **Отдельный эксперимент на секундных агрегатах из измерений 10 Гц:** [SECOND_SCALE_RESULTS.md](SECOND_SCALE_RESULTS.md), модуль `second_model.py`, модели в `second_artifacts/`. Ниже сохранён отдельный исторический эксперимент на часовом ERA5; его результаты не относятся к секундным измерениям.
