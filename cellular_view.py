@@ -12,7 +12,7 @@ def attach_cellular_simulation(plotter, points):
     plotter.render_window.SetMultiSamples(4)
     plotter.window_size = (960, 600)
     forecast = ArchivedWind()
-    actual_wind = ArchivedWind(truth=True)
+    archived_actual_wind = ArchivedWind(truth=True)
     distances = np.r_[0., np.linalg.norm(np.diff(points[:, :2], axis=0), axis=1).cumsum()]
     zone_center = np.array([np.interp(distances[-1]*.45, distances, points[:, axis]) for axis in range(3)])
     zone_radius = 7000.
@@ -20,6 +20,15 @@ def attach_cellular_simulation(plotter, points):
     def signal_quality(x, y):
         distance = np.hypot(x-zone_center[0], y-zone_center[1])
         return float(np.clip((distance-zone_radius)/fade_width, 0., 1.))
+    def actual_wind(x, y, z, t):
+        base = archived_actual_wind(x, y, z, t)
+        distance = np.hypot(x-zone_center[0], y-zone_center[1])
+        u = float(np.clip((zone_radius+fade_width+3000-distance)/(fade_width+3000), 0., 1.))
+        strength = u*u*(3-2*u)
+        magnitude = np.linalg.norm(base)
+        if magnitude < 1e-9:
+            return base
+        return base*((1+.6*strength)+2*strength/magnitude)
     sim = CellularSimulation(points, wind=actual_wind, forecast_wind=forecast,
                              signal_quality=signal_quality, measurement_noise_m=.8)
     ink, orange, teal = '#213841', '#FF910F', '#007E96'
@@ -91,7 +100,7 @@ def attach_cellular_simulation(plotter, points):
             state['camera_ref'] = reference.copy()
         if force_hud or sim.time-state['hud_time'] >= .2:
             state['hud_time'] = sim.time
-            mode = ('ONBOARD MODEL' if not sim.link_up else
+            mode = ('ONBOARD TIMED PLAN' if not sim.link_up else
                     'CELLULAR CORRECTION' if sim.active else 'CELLULAR MONITORING')
             saturated = abs(sim.command) >= sim.max_correction-.01
             if not sim.link_up:
@@ -104,6 +113,15 @@ def attach_cellular_simulation(plotter, points):
                            'SENDING' if sim.instruction_sent_time is not None else 'WAITING FOR WEAK SIGNAL')
             prediction = (f'{sim.onboard_plan["predicted_error_60s"]:+.1f} m'
                           if sim.onboard_plan else 'waiting')
+            next_turn = 'waiting for plan'
+            if sim.onboard_plan:
+                for offset, lateral in sim.onboard_plan['turn_schedule']:
+                    turn_time = sim.onboard_plan['issued_at']+offset
+                    if turn_time > sim.time:
+                        angle = math.degrees(math.asin(min(1., abs(lateral)/sim.speed)))
+                        side = 'left' if lateral > 0 else 'right' if lateral < 0 else 'straight'
+                        next_turn = f't={turn_time:.0f} s, {side} {angle:.1f} deg'
+                        break
             text = (
                 f'Signal status: {signal_status}\n'
                 f'Signal quality: {sim.signal_level*100:.0f} %\n'
@@ -121,7 +139,8 @@ def attach_cellular_simulation(plotter, points):
                 f'Last measured error: {sim.measured_error:+.2f} m\n'
                 f'Packets sent: {sim.sent}\n'
                 f'Commands received: {sim.received}\n'
-                f'Onboard corrections: {sim.onboard_commands}\n'
+                f'Scheduled turns executed: {sim.onboard_commands}\n'
+                f'Next planned turn: {next_turn}\n'
                 f'Offline instructions: {preparation}\n'
                 f'Predicted error after 60 s: {prediction}\n'
                 f'Control mode: {mode}'+(' (LIMIT REACHED)' if saturated else ''))
@@ -253,6 +272,8 @@ def attach_cellular_simulation(plotter, points):
     plotter.add_key_event('f', lambda: follow(True))
     plotter.add_key_event('h', lambda: follow(False))
     plotter._cellular_simulation = sim
+    plotter._zone_wind = actual_wind
+    plotter._zone_center = zone_center
     plotter._cellular_tick = tick
     plotter._cellular_refresh = refresh
     plotter._cellular_play = play
