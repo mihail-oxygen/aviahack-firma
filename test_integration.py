@@ -17,6 +17,10 @@ class IntegrationTests(unittest.TestCase):
             self.assertFalse(any('synthetic' in name for name in scene.renderer.actors))
             self.assertIn('weak_signal_area', scene.renderer.actors)
             self.assertIn('no_signal_area', scene.renderer.actors)
+            center = scene._zone_center
+            outer = scene._zone_wind(center[0]+15000, center[1], center[2], 60)
+            inner = scene._zone_wind(*center, 60)
+            self.assertGreater(np.linalg.norm(inner), np.linalg.norm(outer)+5)
             self.assertFalse(scene._cellular_clock['follow'])
             self.assertGreater(scene.renderer.actors['actual_drone'].scale[0], 1)
             camera_before = np.asarray(scene.camera.position).copy()
