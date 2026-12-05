@@ -16,13 +16,11 @@ class CellularSimulation:
                  enter_threshold_m=10., exit_threshold_m=3.,
                  lateral_accel_mps2=2., measurement_noise_m=0., seed=7,
                  control_mode='legacy', wind_measurement_noise_mps=0.,
-                 gnss_available=None, ins_velocity_bias_mps=(.03, -.02)):
-        self.points = np.asarray(points, dtype=float)
-        if self.points.ndim != 2 or self.points.shape[1] != 3 or len(self.points) < 2 or not np.isfinite(self.points).all():
+                 gnss_available=None, ins_velocity_bias_mps=(.03, -.02),
+                 goal_tolerance_m=None, terminal_time_limit_s=900.):
+        points = np.asarray(points, dtype=float)
+        if points.ndim != 2 or points.shape[1] != 3 or len(points) < 2 or not np.isfinite(points).all():
             raise ValueError('Need at least two finite XYZ points')
-        distances = np.linalg.norm(np.diff(self.points[:, :2], axis=0), axis=1)
-        if np.any(distances <= 0):
-            raise ValueError('Route segments must have horizontal length')
         if any(not math.isfinite(v) or v <= 0 for v in
                (speed_mps, telemetry_period_s, gain, max_correction_mps,
                 enter_threshold_m, exit_threshold_m, lateral_accel_mps2)):
@@ -35,13 +33,13 @@ class CellularSimulation:
             raise ValueError('Unknown control mode')
         if not math.isfinite(wind_measurement_noise_mps) or wind_measurement_noise_mps < 0:
             raise ValueError('Wind measurement noise must be non-negative')
-        self.cumulative = np.r_[0., distances.cumsum()]
-        directions = np.diff(self.points[:, :2], axis=0)/distances[:, None]
-        tangents = np.vstack((directions[0], directions[:-1]+directions[1:], directions[-1]))
-        lengths = np.linalg.norm(tangents, axis=1)
-        if np.any(lengths < 1e-8):
-            raise ValueError('Route cannot contain a 180 degree reversal')
-        self.tangents = tangents/lengths[:, None]
+        if goal_tolerance_m is not None and (not math.isfinite(goal_tolerance_m) or goal_tolerance_m <= 0):
+            raise ValueError('Goal tolerance must be positive')
+        if not math.isfinite(terminal_time_limit_s) or terminal_time_limit_s <= 0:
+            raise ValueError('Terminal time limit must be positive')
+        self.goal_tolerance = goal_tolerance_m
+        self.terminal_time_limit = terminal_time_limit_s
+        self._bind_route(points, planned=True)
         self.speed, self.period = speed_mps, telemetry_period_s
         self.uplink, self.downlink = uplink_s, downlink_s
         self.gain, self.max_correction = gain, max_correction_mps
@@ -60,6 +58,8 @@ class CellularSimulation:
         self.reset()
 
     def reset(self):
+        if getattr(self, '_planned_points', None) is not None:
+            self._bind_route(self._planned_points, planned=True)
         self.time = self.distance = self.error = self.command = self.applied_correction = 0.
         self.next_telemetry = 0.
         self.sent = self.received = 0
@@ -104,6 +104,57 @@ class CellularSimulation:
         self.gnss_up = True
         self.gnss_transitions = []
         self.onboard_wind_vector = np.zeros(2)
+        self.route_completed = False
+        self.route_completed_time = None
+        self.terminal_leg = False
+        self.terminal_leg_started_time = None
+        self.goal_reached = False
+        self.goal_missed = False
+
+    def _bind_route(self, points, *, planned=False):
+        self.points = np.asarray(points, dtype=float)
+        distances = np.linalg.norm(np.diff(self.points[:, :2], axis=0), axis=1)
+        if np.any(distances <= 0):
+            raise ValueError('Route segments must have horizontal length')
+        self.cumulative = np.r_[0., distances.cumsum()]
+        directions = np.diff(self.points[:, :2], axis=0)/distances[:, None]
+        tangents = np.vstack((directions[0], directions[:-1]+directions[1:], directions[-1]))
+        lengths = np.linalg.norm(tangents, axis=1)
+        if np.any(lengths < 1e-8):
+            raise ValueError('Route cannot contain a 180 degree reversal')
+        self.tangents = tangents/lengths[:, None]
+        if planned:
+            self._planned_points = self.points.copy()
+            self.planned_length = float(self.cumulative[-1])
+            self.planned_goal = self.points[-1].copy()
+
+    def _begin_terminal_leg(self):
+        """Reuse the current controller on a straight leg from the present position to the planned goal."""
+        goal = self.planned_goal
+        dist = float(np.linalg.norm(self.actual_xy-goal[:2]))
+        if dist <= self.goal_tolerance:
+            self.goal_reached = True
+            return
+        # The controller may start this leg only after GNSS returns; use its
+        # measured position, never the environment's hidden true position.
+        start_xy = self.actual_xy if self.control_mode == 'legacy' else self.estimated_xy
+        start = np.array([start_xy[0], start_xy[1], self.position[2]])
+        self._bind_route(np.vstack((start, goal)))
+        self.distance = 0.
+        self.estimated_distance = self._project_nav_distance(self.estimated_xy)
+        estimated_ref = np.array([np.interp(self.estimated_distance, self.cumulative, self.points[:, axis])
+                                  for axis in range(2)])
+        self.onboard_error = float(np.dot(self.estimated_xy-estimated_ref, self.nav_normal))
+        self.terminal_leg = True
+        self.terminal_leg_started_time = self.time
+
+    @property
+    def flight_phase(self):
+        if self.terminal_leg:
+            return 'to_goal'
+        if self.route_completed:
+            return 'await_navigation'
+        return 'route'
 
     @property
     def reference(self):
@@ -146,7 +197,11 @@ class CellularSimulation:
 
     @property
     def finished(self):
-        return self.distance >= self.cumulative[-1]
+        if self.goal_reached or self.goal_missed:
+            return True
+        if self.goal_tolerance is None:
+            return self.distance >= self.planned_length
+        return False
 
     def _receive_telemetry(self, packet):
         observed = packet['error']
@@ -220,6 +275,11 @@ class CellularSimulation:
             raise ValueError('Time step must be positive and finite')
         remaining = dt
         while remaining > 1e-9 and not self.finished:
+            if (self.goal_tolerance is not None and self.route_completed
+                    and not self.terminal_leg and self.gnss_up):
+                self._begin_terminal_leg()
+                if self.finished:
+                    break
             h = min(.02, self.period, remaining)
             self.time += h
             normal = self.normal
@@ -411,5 +471,26 @@ class CellularSimulation:
                 self.received += 1
                 self.events.append(dict(t=self.time, event='command_delivered', measured_error_m=observed,
                                         command_mps=command, correction_active=active))
+            if self.goal_tolerance is not None:
+                dist = float(np.linalg.norm(self.actual_xy-self.planned_goal[:2]))
+                if not self.terminal_leg and self.distance >= self.planned_length-1e-8:
+                    self.route_completed = True
+                    if self.route_completed_time is None:
+                        self.route_completed_time = self.time
+                if self.route_completed and dist <= self.goal_tolerance:
+                    self.goal_reached = True
+                elif (self.terminal_leg and self.distance >= self.cumulative[-1]-1e-8
+                      and dist > self.goal_tolerance
+                      and float(np.dot(self.actual_xy-self.planned_goal[:2], self.tangent)) > 0.):
+                    self.goal_missed = True
+                if (self.terminal_leg and self.terminal_leg_started_time is not None
+                        and self.time-self.terminal_leg_started_time > self.terminal_time_limit):
+                    self.goal_missed = True
+                if (self.route_completed and not self.terminal_leg and not self.goal_reached
+                        and not self.gnss_up and self.route_completed_time is not None
+                        and self.time-self.route_completed_time > self.terminal_time_limit):
+                    self.goal_missed = True
             remaining -= h
+            if self.finished:
+                break
         return self.position
