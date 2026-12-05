@@ -1,0 +1,31 @@
+{
+  "snapshot": "OSM structures: Kobyaysky district",
+  "source_sha256": "05b64541f6c418f4029af3fc7b8379e972c2ec52a57e1e261960b3ee5eddadb2",
+  "osm_data_timestamp": "2026-12-03T23:00:51Z",
+  "source_download": "https://download.geofabrik.de/russia/far-eastern-fed-district-latest.osm.pbf",
+  "imported_at": "2026-12-04T23:56:38.179475+00:00",
+  "bbox": [
+    123.5590075,
+    63.1087904,
+    132.9652977,
+    66.6684492
+  ],
+  "region": "Kobyaysky district",
+  "osm_relation_id": 1399832,
+  "area_kind": "osm_administrative_boundary",
+  "counts": {
+    "cellular_tagged": 0,
+    "telecom_candidates": 5
+  },
+  "attribution": {
+    "source": "https://www.openstreetmap.org",
+    "mirror": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+    "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "text": "© OpenStreetMap contributors, ODbL 1.0; filtered by tags and district boundary"
+  },
+  "warnings": [
+    "OSM mapping is incomplete and not a survey",
+    "Candidates are not confirmed cellular sites",
+    "No RF range has been calculated"
+  ]
+}

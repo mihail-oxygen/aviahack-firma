@@ -1,0 +1,7 @@
+{
+  "region": "Кобяйский район (Кобяйский улус), Республика Саха (Якутия)",
+  "osm_relation_id": 1399832,
+  "boundary_file": "coverage/data/kobyaysky_boundary.geojson",
+  "customer": "Газпромнефть-Снабжение",
+  "terrain": "external_3d_map"
+}
