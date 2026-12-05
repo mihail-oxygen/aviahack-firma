@@ -8,6 +8,8 @@ from shapely.geometry import shape, Point
 
 
 def validate():
+    if not __debug__:
+        raise RuntimeError('Run validation without -O: assertions must remain enabled')
     ds = SyntheticCoverage(verify_all=True)
     ids = set()
     shapely.prepare(ds.boundary)

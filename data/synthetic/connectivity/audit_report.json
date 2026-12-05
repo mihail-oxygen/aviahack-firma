@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-05",
+  "source_main_commit": "4154bce",
+  "scenario_id": "kobyaysky-synthetic-terrain-v1",
+  "status": "ready_for_handoff",
+  "clean_environment_install": {
+    "Windows_Python_3_12": "passed_without_vendor",
+    "Windows_Python_3_14": "passed_without_vendor"
+  },
+  "full_payload_validation": {
+    "cells": 109117,
+    "height_records": 545585,
+    "geometry": "passed",
+    "all_hashes": "passed",
+    "area_partition": "passed",
+    "runtime": "clean Python 3.12"
+  },
+  "tests": {
+    "total": 20,
+    "passed": 20,
+    "runtime": "clean Python 3.14",
+    "state_height_combinations": 15,
+    "point_recalculations": 95
+  },
+  "handoff_improvements": [
+    "full_payload_hash_verification_by_default",
+    "explicit_schema_and_scenario_checks",
+    "station_count_and_unique_ID_checks",
+    "portable_export_with_per_file_hashes_and_CRC"
+  ],
+  "limitations": [
+    "synthetic data, not actual coverage",
+    "only five exported AGL layers; no altitude interpolation",
+    "cell values are samples; exact query uses analytic synthetic terrain",
+    "flight simulation integration is separate"
+  ],
+  "optimized_validation_mode": "explicitly_rejected",
+  "archive_roundtrip": {
+    "files_verified": 26,
+    "crc": "passed",
+    "per_file_sha256": "passed",
+    "receiver_tests_passed": 20,
+    "runtime": "clean Python 3.14",
+    "source_vendor_used": false
+  }
+}

@@ -8,11 +8,17 @@ from shapely.geometry import Point
 
 
 class SyntheticCoverage:
-    def __init__(self, config='config/connectivity_demo.json', root=ROOT, verify_all=False):
+    def __init__(self, config='config/connectivity_demo.json', root=ROOT, verify_all=True):
         self.root = Path(root)
         self.cfg, self.boundary, self.district, self.forward, self.inverse = load_scene(config, self.root)
         self.directory = self.root / self.cfg['outputs']['directory']
         self.manifest = json.loads((self.directory / self.cfg['outputs']['manifest']).read_text(encoding='utf-8'))
+        if self.manifest.get('schema_version') != 1:
+            raise ValueError('Unsupported manifest schema_version')
+        if self.manifest.get('data_kind') != 'synthetic':
+            raise ValueError('Manifest must identify synthetic data')
+        if self.manifest.get('scenario_id') != self.cfg['scenario_id']:
+            raise ValueError('Manifest scenario does not match configuration')
         if self.manifest['config_sha256'] != sha256(self.root / config):
             raise ValueError('Configuration changed: regenerate dataset before reading')
         if self.manifest['boundary_sha256'] != sha256(self.root / self.cfg['scope']['boundary_file']):
@@ -22,7 +28,16 @@ class SyntheticCoverage:
             entry = self.manifest['files'][key]
             if sha256(self.directory / entry['path']) != entry['sha256']:
                 raise ValueError(f'Checksum mismatch: {key}')
-        stations = json.loads((self.directory / self.cfg['outputs']['stations']).read_text(encoding='utf-8'))['features']
+        station_doc = json.loads((self.directory / self.cfg['outputs']['stations']).read_text(encoding='utf-8'))
+        if (station_doc.get('schema_version') != 1 or station_doc.get('data_kind') != 'synthetic'
+                or station_doc.get('scenario_id') != self.cfg['scenario_id']):
+            raise ValueError('Station schema/scenario does not match configuration')
+        stations = station_doc['features']
+        if len(stations) != self.manifest['station_count']:
+            raise ValueError('Station count does not match manifest')
+        station_ids = [f['properties']['station_id'] for f in stations]
+        if len(set(station_ids)) != len(station_ids):
+            raise ValueError('Duplicate station IDs')
         self.radio = RadioScene(self.cfg, stations)
 
     def iter_cells(self):
