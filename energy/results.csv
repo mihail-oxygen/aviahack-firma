@@ -1,0 +1,3 @@
+status,scenario,cruise_duration_min,cruise_energy_wh,auxiliary_energy_wh,fixed_extra_energy_wh,total_energy_wh,total_energy_kwh,available_energy_wh_hypothetical,energy_minus_available_wh_hypothetical
+synthetic_assumption_not_flight_prediction,without_firma,70,14000,583.33,1000,15583.33,15.58,10080,5503.33
+synthetic_assumption_not_flight_prediction,with_firma,60,12000,500,1500,14000,14,10080,3920

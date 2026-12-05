@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="260" viewBox="0 0 650 260">
+<rect width="650" height="260" fill="#FAFEE8"/>
+<text x="20" y="24" font-size="17">Сценарная доступная энергия при батарее -10 °C</text>
+<text x="20" y="78" font-size="13">k=0 1/°C</text>
+<rect x="170" y="60" width="360.0" height="25" fill="#FF910F"/>
+<text x="545" y="78" font-size="13">14400 Wh</text>
+<text x="20" y="136" font-size="13">k=0.01 1/°C</text>
+<rect x="170" y="118" width="252.0" height="25" fill="#FF910F"/>
+<text x="545" y="136" font-size="13">10080 Wh</text>
+<text x="20" y="194" font-size="13">k=0.02 1/°C</text>
+<rect x="170" y="176" width="144.0" height="25" fill="#FF910F"/>
+<text x="545" y="194" font-size="13">5760 Wh</text>
+</svg>

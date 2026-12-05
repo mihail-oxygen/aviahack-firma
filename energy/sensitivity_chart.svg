@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500">
+<rect width="900" height="100%" fill="#FAFEE8"/>
+<text x="20" y="22" font-size="17">Сценарная чувствительность: без ФиРМа − с ФиРМа, Вт·ч</text>
+<line x1="590" y1="35" x2="590" y2="490" stroke="#444"/>
+<text x="20" y="64" font-size="12">nominal_energy_wh = 15000 Wh</text>
+<rect x="590.00" y="52" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="64" font-size="12">1583</text>
+<text x="20" y="89" font-size="12">nominal_energy_wh = 20000 Wh</text>
+<rect x="590.00" y="77" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="89" font-size="12">1583</text>
+<text x="20" y="114" font-size="12">nominal_energy_wh = 30000 Wh</text>
+<rect x="590.00" y="102" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="114" font-size="12">1583</text>
+<text x="20" y="139" font-size="12">battery_temperature_c = -20 degC</text>
+<rect x="590.00" y="127" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="139" font-size="12">1583</text>
+<text x="20" y="164" font-size="12">battery_temperature_c = -10 degC</text>
+<rect x="590.00" y="152" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="164" font-size="12">1583</text>
+<text x="20" y="189" font-size="12">battery_temperature_c = 20 degC</text>
+<rect x="590.00" y="177" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="189" font-size="12">1583</text>
+<text x="20" y="214" font-size="12">temperature_derate_per_c = 0 1/degC</text>
+<rect x="590.00" y="202" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="214" font-size="12">1583</text>
+<text x="20" y="239" font-size="12">temperature_derate_per_c = 0.01 1/degC</text>
+<rect x="590.00" y="227" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="239" font-size="12">1583</text>
+<text x="20" y="264" font-size="12">temperature_derate_per_c = 0.02 1/degC</text>
+<rect x="590.00" y="252" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="264" font-size="12">1583</text>
+<text x="20" y="289" font-size="12">cruise_power_w = 10000 W</text>
+<rect x="590.00" y="277" width="125.81" height="15" fill="#FF910F"/>
+<text x="610" y="289" font-size="12">1250</text>
+<text x="20" y="314" font-size="12">cruise_power_w = 12000 W</text>
+<rect x="590.00" y="302" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="314" font-size="12">1583</text>
+<text x="20" y="339" font-size="12">cruise_power_w = 16000 W</text>
+<rect x="590.00" y="327" width="226.45" height="15" fill="#FF910F"/>
+<text x="610" y="339" font-size="12">2250</text>
+<text x="20" y="364" font-size="12">weather_power_multiplier = 0.9 fraction</text>
+<rect x="590.00" y="352" width="139.23" height="15" fill="#FF910F"/>
+<text x="610" y="364" font-size="12">1383</text>
+<text x="20" y="389" font-size="12">weather_power_multiplier = 1.0 fraction</text>
+<rect x="590.00" y="377" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="389" font-size="12">1583</text>
+<text x="20" y="414" font-size="12">weather_power_multiplier = 1.2 fraction</text>
+<rect x="590.00" y="402" width="199.61" height="15" fill="#FF910F"/>
+<text x="610" y="414" font-size="12">1983</text>
+<text x="20" y="439" font-size="12">with_firma_extra_energy_wh = 500 Wh</text>
+<rect x="590.00" y="427" width="260.00" height="15" fill="#FF910F"/>
+<text x="610" y="439" font-size="12">2583</text>
+<text x="20" y="464" font-size="12">with_firma_extra_energy_wh = 1500 Wh</text>
+<rect x="590.00" y="452" width="159.35" height="15" fill="#FF910F"/>
+<text x="610" y="464" font-size="12">1583</text>
+<text x="20" y="489" font-size="12">with_firma_extra_energy_wh = 4000 Wh</text>
+<rect x="497.74" y="477" width="92.26" height="15" fill="#485660"/>
+<text x="600" y="489" font-size="12">-917</text>
+</svg>

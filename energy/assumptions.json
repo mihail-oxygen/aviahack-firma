@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_kind": "synthetic_research_scenario_not_aircraft_specification",
+  "aircraft_context": "T-300-8E; all numerical energy parameters below are hypothetical and are not DEX AERO specifications",
+  "settings": {
+    "nominal_energy_wh": {"value": 20000, "unit": "Wh", "source": "illustrative assumption; manufacturer value unknown", "status": "synthetic_assumption"},
+    "usable_share": {"value": 0.8, "unit": "fraction", "source": "illustrative assumption; not a certified reserve", "status": "synthetic_assumption"},
+    "initial_soc_share": {"value": 0.9, "unit": "fraction", "source": "illustrative starting charge", "status": "synthetic_assumption"},
+    "battery_temperature_c": {"value": -10, "unit": "degC", "source": "illustrative battery temperature; not ambient ERA5 temperature", "status": "synthetic_assumption"},
+    "reference_battery_temperature_c": {"value": 20, "unit": "degC", "source": "illustrative reference temperature", "status": "synthetic_assumption"},
+    "temperature_derate_per_c": {"value": 0.01, "unit": "1/degC", "source": "illustrative linear sensitivity; not a measured DEX AERO curve", "status": "synthetic_assumption"},
+    "cruise_power_w": {"value": 12000, "unit": "W", "source": "illustrative common aircraft-mode power; not measured", "status": "synthetic_assumption"},
+    "auxiliary_power_w": {"value": 500, "unit": "W", "source": "illustrative avionics/auxiliary load; excludes fixed extras", "status": "synthetic_assumption"},
+    "weather_power_multiplier": {"value": 1.0, "unit": "fraction", "source": "neutral illustrative weather case; not calibrated from ERA5", "status": "synthetic_assumption"}
+  },
+  "scenarios": {
+    "without_firma": {
+      "cruise_intervals_min": [
+        {"value": 40, "unit": "min", "source": "synthetic cruise interval A, not simulation output", "status": "synthetic_assumption"},
+        {"value": 30, "unit": "min", "source": "synthetic cruise interval B, not simulation output", "status": "synthetic_assumption"}
+      ],
+      "fixed_extra_energy_wh": {"value": 1000, "unit": "Wh", "source": "synthetic non-cruise allowance; not measured", "status": "synthetic_assumption"}
+    },
+    "with_firma": {
+      "cruise_intervals_min": [
+        {"value": 35, "unit": "min", "source": "synthetic cruise interval A, not simulation output", "status": "synthetic_assumption"},
+        {"value": 25, "unit": "min", "source": "synthetic cruise interval B, not simulation output", "status": "synthetic_assumption"}
+      ],
+      "fixed_extra_energy_wh": {"value": 1500, "unit": "Wh", "source": "synthetic non-cruise allowance; includes possible product overhead", "status": "synthetic_assumption"}
+    }
+  },
+  "sensitivity_variants": {
+    "nominal_energy_wh": [
+      {"value": 15000, "unit": "Wh", "source": "illustrative capacity case", "status": "synthetic_assumption"},
+      {"value": 20000, "unit": "Wh", "source": "illustrative capacity case", "status": "synthetic_assumption"},
+      {"value": 30000, "unit": "Wh", "source": "illustrative capacity case", "status": "synthetic_assumption"}
+    ],
+    "battery_temperature_c": [
+      {"value": -20, "unit": "degC", "source": "illustrative battery temperature case", "status": "synthetic_assumption"},
+      {"value": -10, "unit": "degC", "source": "illustrative battery temperature case", "status": "synthetic_assumption"},
+      {"value": 20, "unit": "degC", "source": "illustrative battery temperature case", "status": "synthetic_assumption"}
+    ],
+    "temperature_derate_per_c": [
+      {"value": 0, "unit": "1/degC", "source": "illustrative derating case", "status": "synthetic_assumption"},
+      {"value": 0.01, "unit": "1/degC", "source": "illustrative derating case", "status": "synthetic_assumption"},
+      {"value": 0.02, "unit": "1/degC", "source": "illustrative derating case", "status": "synthetic_assumption"}
+    ],
+    "cruise_power_w": [
+      {"value": 10000, "unit": "W", "source": "illustrative power case", "status": "synthetic_assumption"},
+      {"value": 12000, "unit": "W", "source": "illustrative power case", "status": "synthetic_assumption"},
+      {"value": 16000, "unit": "W", "source": "illustrative power case", "status": "synthetic_assumption"}
+    ],
+    "weather_power_multiplier": [
+      {"value": 0.9, "unit": "fraction", "source": "illustrative weather case; not calibrated", "status": "synthetic_assumption"},
+      {"value": 1.0, "unit": "fraction", "source": "neutral illustrative weather case", "status": "synthetic_assumption"},
+      {"value": 1.2, "unit": "fraction", "source": "illustrative weather case; not calibrated", "status": "synthetic_assumption"}
+    ],
+    "with_firma_extra_energy_wh": [
+      {"value": 500, "unit": "Wh", "source": "illustrative product scenario extra cost", "status": "synthetic_assumption"},
+      {"value": 1500, "unit": "Wh", "source": "illustrative product scenario extra cost", "status": "synthetic_assumption"},
+      {"value": 4000, "unit": "Wh", "source": "illustrative product scenario extra cost; adverse case", "status": "synthetic_assumption"}
+    ]
+  }
+}

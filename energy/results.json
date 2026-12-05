@@ -1,0 +1,79 @@
+{
+  "case_status": "synthetic_assumption_not_flight_prediction",
+  "battery_temperature_c_assumed": -10,
+  "temperature_factor_hypothetical": 0.7,
+  "available_energy_wh_hypothetical": 10080,
+  "scenarios": {
+    "without_firma": {
+      "cruise_duration_min": 70,
+      "cruise_energy_wh": 14000,
+      "auxiliary_energy_wh": 583.33,
+      "fixed_extra_energy_wh": 1000,
+      "total_energy_wh": 15583.33,
+      "total_energy_kwh": 15.58,
+      "available_energy_wh_hypothetical": 10080,
+      "energy_minus_available_wh_hypothetical": 5503.33
+    },
+    "with_firma": {
+      "cruise_duration_min": 60,
+      "cruise_energy_wh": 12000,
+      "auxiliary_energy_wh": 500,
+      "fixed_extra_energy_wh": 1500,
+      "total_energy_wh": 14000,
+      "total_energy_kwh": 14,
+      "available_energy_wh_hypothetical": 10080,
+      "energy_minus_available_wh_hypothetical": 3920
+    }
+  },
+  "comparison": {
+    "difference_without_minus_with_wh": 1583.33,
+    "difference_without_minus_with_kwh": 1.58,
+    "relative_reduction_percent": 10.16
+  },
+  "source_context": {
+    "aircraft_model_context_only": "T-300-8E",
+    "operator_claims": {
+      "source_id": "S1",
+      "range_km": 200,
+      "cruise_speed_kmh": 155,
+      "max_payload_kg": 100
+    },
+    "manufacturer_claims": {
+      "source_id": "S2",
+      "aircraft_operating_temperature_c": {
+        "min": -40,
+        "max": 50
+      },
+      "cruise_speed_kmh": 170,
+      "range_km": 200,
+      "generator_version_advertised_range_km": 1000,
+      "applies_to_DexAero_specific_configuration": null
+    },
+    "supplier_listing_claims": {
+      "source_id": "S4",
+      "motor_type": "electric",
+      "motor_count": 9,
+      "max_takeoff_mass_kg": 430,
+      "max_flight_time_with_payload_h": 1.5,
+      "max_range_with_typical_payload_km": 140
+    },
+    "published_battery_nominal_energy_wh": null,
+    "published_cruise_power_w": null,
+    "source_disagreement": "cruise speed 155 vs 170 km/h; range 200 vs 140 km under different undisclosed conditions",
+    "wind_dataset": {
+      "source": "Open-Meteo ERA5 hourly reanalysis, not flight telemetry",
+      "rows": 657600,
+      "requested_points": 25,
+      "first_timestamp_utc": "2023-01-01T00:00:00+00:00",
+      "last_timestamp_utc": "2025-12-31T23:00:00+00:00",
+      "gzip_sha256_verified": true,
+      "sample_actual_era5_not_used_to_calibrate_power": {
+        "timestamp_utc": "2023-01-01T00:00:00Z",
+        "point_id": "r00c00",
+        "wind_speed_100m": "2.08",
+        "temperature_2m": "-33.8"
+      }
+    }
+  },
+  "simulation_input_status": "No paired route durations or aircraft power logs published in main; colleague forecast branch reports lateral errors, not energy or extra path length"
+}
