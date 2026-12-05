@@ -139,8 +139,9 @@ def attach_cellular_simulation(plotter, points):
                 f'Last measured error: {sim.measured_error:+.2f} m\n'
                 f'Packets sent: {sim.sent}\n'
                 f'Commands received: {sim.received}\n'
-                f'Scheduled turns executed: {sim.onboard_commands}\n'
-                f'Next planned turn: {next_turn}\n'
+                f'Plan steps executed: {sim.onboard_commands}\n'
+                f'Current lateral command: {sim.command:+.1f} m/s\n'
+                f'Next planned command: {next_turn}\n'
                 f'Offline instructions: {preparation}\n'
                 f'Predicted error after 60 s: {prediction}\n'
                 f'Control mode: {mode}'+(' (LIMIT REACHED)' if saturated else ''))
