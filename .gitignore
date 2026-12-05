@@ -14,3 +14,6 @@ handoff/
 
 # Isolated environment for the coverage/terrain viewer.
 .venv-coverage/
+
+# External training datasets.
+data/external/

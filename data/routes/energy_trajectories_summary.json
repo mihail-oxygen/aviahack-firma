@@ -1,0 +1,108 @@
+{
+  "experiment": {
+    "route_csv": "data/routes/route.csv",
+    "planned_length_m": 94760.60574888278,
+    "zone_center_xyz_m": [
+      -10709.384076320144,
+      -2336.886513173319,
+      1400.0
+    ],
+    "cellular_radius_m": 7000.0,
+    "cellular_fade_width_m": 4000.0,
+    "gnss_center_offset_east_m": 1000.0,
+    "gnss_radius_m": 4500.0,
+    "wind": "ArchivedWind(truth=True) with the cellular_view spatial amplification; forecast is ArchivedWind(truth=False)",
+    "goal_tolerance_m": 10.0,
+    "sample_dt_s": 0.02,
+    "forecast_method": "persistence",
+    "comparison_scenario": "two 9 km routes; two overlapping cellular/GNSS gaps; two wind phases"
+  },
+  "flights": [
+    {
+      "method": "autopilot",
+      "success": false,
+      "unsuccessful": true,
+      "goal_reached": false,
+      "goal_missed": true,
+      "final_horizontal_error_m": 634.7967118050191,
+      "final_3d_error_m": 634.7967118050191,
+      "flight_time_s": 2349.619999998153,
+      "route_completed_time_s": 2301.0799999981973,
+      "extra_motion_s": 48.53999999995585,
+      "terminal_leg_s": 48.53999999995585,
+      "samples": 117482,
+      "gnss_transitions": [
+        {
+          "t_s": 942.7999999994325,
+          "up": false
+        },
+        {
+          "t_s": 1136.8999999992561,
+          "up": true
+        }
+      ],
+      "cellular_transitions": [
+        {
+          "t_s": 855.0999999995123,
+          "up": false,
+          "distance_m": 34910.861540930935
+        },
+        {
+          "t_s": 1184.419999999213,
+          "up": true,
+          "distance_m": 49295.14735723005
+        }
+      ],
+      "path_length_3d_m": 97049.03849633032,
+      "path_length_horizontal_m": 97006.34165542068,
+      "max_horizontal_step_mismatch_m": 4.048799122461174e-12,
+      "max_abs_acceleration_mps2": 100.59083718032639,
+      "max_abs_track_heading_change_rad": 0.046873630967704465,
+      "csv": "data/routes/energy_autopilot.csv"
+    },
+    {
+      "method": "persistence",
+      "success": false,
+      "unsuccessful": true,
+      "goal_reached": false,
+      "goal_missed": true,
+      "final_horizontal_error_m": 636.914927590344,
+      "final_3d_error_m": 636.914927590344,
+      "flight_time_s": 2349.3599999981534,
+      "route_completed_time_s": 2301.0999999981973,
+      "extra_motion_s": 48.25999999995611,
+      "terminal_leg_s": 48.25999999995611,
+      "samples": 117469,
+      "gnss_transitions": [
+        {
+          "t_s": 942.9599999994324,
+          "up": false
+        },
+        {
+          "t_s": 1136.7799999992562,
+          "up": true
+        }
+      ],
+      "cellular_transitions": [
+        {
+          "t_s": 855.0999999995123,
+          "up": false,
+          "distance_m": 34910.861540930935
+        },
+        {
+          "t_s": 1184.8199999992125,
+          "up": true,
+          "distance_m": 49296.61716555116
+        }
+      ],
+      "path_length_3d_m": 97011.759827166,
+      "path_length_horizontal_m": 96969.06047000265,
+      "max_horizontal_step_mismatch_m": 4.048799122461174e-12,
+      "max_abs_acceleration_mps2": 100.59083718032639,
+      "max_abs_track_heading_change_rad": 0.046873630967704465,
+      "csv": "data/routes/energy_persistence.csv"
+    }
+  ],
+  "thrust_exported": false,
+  "reason_no_thrust": "CellularSimulation has constant airspeed and no thrust or motor-load state"
+}

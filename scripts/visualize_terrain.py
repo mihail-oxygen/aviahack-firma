@@ -219,7 +219,8 @@ def resample_local_path(points: np.ndarray, count: int = 121) -> tuple[np.ndarra
     if np.any(segment_m <= 0):
         raise ValueError("Consecutive trajectory positions need different X/Y coordinates")
     cumulative = np.r_[0.0, np.cumsum(segment_m)]
-    distance_m = np.linspace(0.0, cumulative[-1], count)
+    # Keep every corner of the validated polyline when animating a model CSV.
+    distance_m = np.unique(np.r_[cumulative, np.linspace(0.0, cumulative[-1], count)])
     sampled = np.column_stack([np.interp(distance_m, cumulative, points[:, axis])
                                for axis in range(points.shape[1])])
     return distance_m, sampled
@@ -246,7 +247,8 @@ def distance_inside_zone(east_m: np.ndarray, north_m: np.ndarray,
 def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, float]] | None = None,
                                off_screen: bool = False, vertical_exaggeration: float = 1.0,
                                trajectory_csv: Path | None = None, trajectory_crs: str | None = None,
-                               comparison_csv: Path | None = None, comparison_crs: str | None = None):
+                               comparison_csv: Path | None = None, comparison_crs: str | None = None,
+                               cellular_sim: bool = False, forecast_profile: str | None = None):
     """Prepare a PyVista window; return it so the caller can show or inspect it."""
     from pyproj import CRS, Transformer
     import pyvista as pv
@@ -287,7 +289,9 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
         if any(abs(axis.unit_conversion_factor - 1.0) > 1e-12 for axis in local_crs.axis_info[:2]):
             raise ValueError("The local X/Y projection must use metres")
 
-        scale = max(dataset.height / 600, dataset.width / 600, 1)
+        # Display LOD only; route planning/validation still uses the original DEM.
+        display_resolution = 220 if cellular_sim else 600
+        scale = max(dataset.height / display_resolution, dataset.width / display_resolution, 1)
         rows = max(2, round(dataset.height / scale))
         cols = max(2, round(dataset.width / scale))
         raster = dataset.read(1, out_shape=(rows, cols), masked=True, resampling=Resampling.bilinear)
@@ -376,13 +380,13 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
         if comparison_csv is not None:
             comparison_distance, comparison_path = model_path(comparison_csv, comparison_crs)
             comparison_label = "B: model CSV"
-        elif dem_path.resolve() == DEFAULT_DEM.resolve():
+        elif trajectory_csv is None and dem_path.resolve() == DEFAULT_DEM.resolve():
             control_lonlat = np.asarray([(lon, lat) for lat, lon in DEMO_COMPARISON_WAYPOINTS])
             control_east, control_north = geo_to_local.transform(control_lonlat[:, 0], control_lonlat[:, 1])
             comparison_distance, comparison_path = resample_local_path(
                 np.column_stack((control_east, control_north)))
             comparison_label = "B: synthetic around zone"
-        if comparison_csv is not None or dem_path.resolve() == DEFAULT_DEM.resolve():
+        if comparison_csv is not None or (trajectory_csv is None and dem_path.resolve() == DEFAULT_DEM.resolve()):
             comparison_east, comparison_north = comparison_path[:, :2].T
             comparison_ground = sample_local(comparison_east, comparison_north)
             if not np.all(np.isfinite(comparison_ground)):
@@ -411,8 +415,14 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
         if not np.all(valid):
             cells_valid = valid[:-1, :-1] & valid[1:, :-1] & valid[:-1, 1:] & valid[1:, 1:]
             grid = grid.hide_cells(np.flatnonzero(~cells_valid.ravel(order="F")))
-        plotter.add_mesh(grid, color=IVORY, show_scalar_bar=False, ambient=0.35,
-                         diffuse=0.6, specular=0.08, pickable=True, name="terrain")
+        elevation_cmap = LinearSegmentedColormap.from_list(
+            "geographic_height", ["#39775b", "#77a66b", "#b5c383", "#e2cc95",
+                                   "#c4a17a", "#997e6c", "#ded6ca", "#f5f2eb"])
+        plotter.add_mesh(grid, scalars="Elevation (m)", cmap=elevation_cmap,
+                         show_scalar_bar=not cellular_sim, ambient=0.3,
+                         diffuse=0.7, specular=0., pickable=True, name="terrain",
+                         scalar_bar_args=dict(title="Elevation / m", color=INK,
+                                              fmt="%.0f", n_labels=4))
 
         # Latitude and longitude lines follow the actual terrain surface.
         grid_offset = max(6.0, float(np.ptp(values[valid])) * 0.006)
@@ -463,6 +473,14 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
                                             pickable=False, name="synthetic_zone_boundary")
         else:
             zone_outline = None
+    if cellular_sim:
+        # The cellular scenario has coverage everywhere. No zone layer or zone events.
+        for actor in (zone_actor, zone_outline):
+            if actor is not None:
+                plotter.remove_actor(actor, render=False)
+        from cellular_view import attach_cellular_simulation
+        return attach_cellular_simulation(plotter, np.column_stack((route_east, route_north, marker_altitude)),
+                                          forecast_profile=forecast_profile)
     # Route Z is a separate absolute altitude. It never replaces or mutates DEM heights.
     route_points = np.column_stack((route_east, route_north, marker_altitude))
     route_actor = plotter.add_mesh(dashed_polydata(pv, route_points, dash_edges=4, gap_edges=3),

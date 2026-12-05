@@ -1,0 +1,213 @@
+{
+  "cost": {
+    "no_forecast": {
+      "method": "no_forecast",
+      "median_forecast_s": 4.1780000174185263e-07,
+      "min_forecast_s": 4.149999949731864e-07,
+      "max_forecast_s": 4.3029999505961314e-07,
+      "median_process_cpu_s": 0.0,
+      "cold_import_load_s": 2.1000014385208488e-06,
+      "rss_bytes": 36556800,
+      "assumed_energy_j": {
+        "5": 2.0890000087092633e-06,
+        "15": 6.2670000261277895e-06,
+        "45": 1.8801000078383367e-05
+      },
+      "measured_energy_j": null
+    },
+    "persistence": {
+      "method": "persistence",
+      "median_forecast_s": 3.953400002501439e-06,
+      "min_forecast_s": 3.921099996659905e-06,
+      "max_forecast_s": 5.210800001805182e-06,
+      "median_process_cpu_s": 0.0,
+      "cold_import_load_s": 2.2000021999701858e-06,
+      "rss_bytes": 36167680,
+      "assumed_energy_j": {
+        "5": 1.9767000012507196e-05,
+        "15": 5.930100003752159e-05,
+        "45": 0.00017790300011256478
+      },
+      "measured_energy_j": null
+    },
+    "ema": {
+      "method": "ema",
+      "median_forecast_s": 5.4110800003400075e-05,
+      "min_forecast_s": 5.367690000275616e-05,
+      "max_forecast_s": 5.675350000092294e-05,
+      "median_process_cpu_s": 4.6875e-05,
+      "cold_import_load_s": 2.3000029614195228e-06,
+      "rss_bytes": 36270080,
+      "assumed_energy_j": {
+        "5": 0.0002705540000170004,
+        "15": 0.0008116620000510011,
+        "45": 0.0024349860001530036
+      },
+      "measured_energy_j": null
+    },
+    "kalman": {
+      "method": "kalman",
+      "median_forecast_s": 0.00015248659999633673,
+      "min_forecast_s": 0.00015136730000085664,
+      "max_forecast_s": 0.00015563539999857313,
+      "median_process_cpu_s": 0.00015625,
+      "cold_import_load_s": 1.8999999156221747e-06,
+      "rss_bytes": 36163584,
+      "assumed_energy_j": {
+        "5": 0.0007624329999816837,
+        "15": 0.002287298999945051,
+        "45": 0.006861896999835153
+      },
+      "measured_energy_j": null
+    },
+    "ridge": {
+      "method": "ridge",
+      "median_forecast_s": 0.001004174999994575,
+      "min_forecast_s": 0.000288403799997468,
+      "max_forecast_s": 0.0011231704999954673,
+      "median_process_cpu_s": 0.000921875,
+      "cold_import_load_s": 6.522031000000425,
+      "rss_bytes": 153935872,
+      "assumed_energy_j": {
+        "5": 0.005020874999972875,
+        "15": 0.015062624999918625,
+        "45": 0.04518787499975588
+      },
+      "measured_energy_j": null
+    },
+    "catboost": {
+      "method": "catboost",
+      "median_forecast_s": 0.0004661009999981616,
+      "min_forecast_s": 0.00045301740000286373,
+      "max_forecast_s": 0.0004709720999962883,
+      "median_process_cpu_s": 0.001453125,
+      "cold_import_load_s": 1.8124960000059218,
+      "rss_bytes": 97787904,
+      "assumed_energy_j": {
+        "5": 0.0023305049999908078,
+        "15": 0.006991514999972424,
+        "45": 0.02097454499991727
+      },
+      "measured_energy_j": null
+    }
+  },
+  "accuracy": {
+    "ridge": {
+      "mae": 0.5593585968017578,
+      "rmse": 0.8899417519569397,
+      "by_horizon": {
+        "1": {
+          "mae": 0.20494334399700165,
+          "rmse": 0.3043741285800934
+        },
+        "3": {
+          "mae": 0.5582954287528992,
+          "rmse": 0.7949123382568359
+        },
+        "6": {
+          "mae": 0.9148370623588562,
+          "rmse": 1.2850914001464844
+        }
+      },
+      "inference_us": 492.5209999928484,
+      "model_bytes": 2249,
+      "selected_parameter": 100.0
+    },
+    "catboost": {
+      "mae": 0.5689871647746825,
+      "rmse": 0.8863789639564884,
+      "by_horizon": {
+        "1": {
+          "mae": 0.23810428194930616,
+          "rmse": 0.3428509787936003
+        },
+        "3": {
+          "mae": 0.5633185319723922,
+          "rmse": 0.7954458374137201
+        },
+        "6": {
+          "mae": 0.9055386804023489,
+          "rmse": 1.2675654339382993
+        }
+      },
+      "inference_us": 536.6445999970892,
+      "model_bytes": 670464,
+      "selected_parameter": 6
+    },
+    "persistence": {
+      "mae": 0.6362752914428711,
+      "rmse": 1.0024429559707642,
+      "by_horizon": {
+        "1": {
+          "mae": 0.26285815238952637,
+          "rmse": 0.3776761591434479
+        },
+        "3": {
+          "mae": 0.6345106363296509,
+          "rmse": 0.9026593565940857
+        },
+        "6": {
+          "mae": 1.011457085609436,
+          "rmse": 1.4343091249465942
+        }
+      }
+    },
+    "ema": {
+      "mae": 0.8821486234664917,
+      "rmse": 1.279039740562439,
+      "by_horizon": {
+        "1": {
+          "mae": 0.6043097376823425,
+          "rmse": 0.8483647108078003
+        },
+        "3": {
+          "mae": 0.8688210844993591,
+          "rmse": 1.2198491096496582
+        },
+        "6": {
+          "mae": 1.173315167427063,
+          "rmse": 1.643189787864685
+        }
+      }
+    },
+    "kalman": {
+      "mae": 0.8453521132469177,
+      "rmse": 1.2365176677703857,
+      "by_horizon": {
+        "1": {
+          "mae": 0.5540361404418945,
+          "rmse": 0.7801443934440613
+        },
+        "3": {
+          "mae": 0.8327755928039551,
+          "rmse": 1.1726393699645996
+        },
+        "6": {
+          "mae": 1.1492446660995483,
+          "rmse": 1.6134496927261353
+        }
+      }
+    },
+    "no_forecast": {
+      "mae": 2.2338383588005484,
+      "rmse": 2.844114091372979,
+      "by_horizon": {
+        "1": {
+          "mae": 2.2328373314256336,
+          "rmse": 2.8429946070601706
+        },
+        "3": {
+          "mae": 2.2336409559949737,
+          "rmse": 2.843875404907633
+        },
+        "6": {
+          "mae": 2.235036788981037,
+          "rmse": 2.845471707788934
+        }
+      }
+    }
+  },
+  "target_rows": 218850,
+  "energy_note": "No power meter. E=P*t scenario using assumed total active platform power 5/15/45 W; not measured CPU energy or aircraft energy.",
+  "timing_note": "7 blocks x 1000 predictions, median; 50 warmup calls; feature extraction included; cold import/load separate. EMA/Kalman rebuild 25-hour history for parity with training. Incremental implementations could be faster."
+}

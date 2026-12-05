@@ -1,0 +1,93 @@
+{
+  "flight_count": 64,
+  "summary": {
+    "autopilot": {
+      "mae_m": 42.83853157477847,
+      "rmse_m": 58.46538120524349,
+      "max_cross_track_m": 117.10937608955277,
+      "endpoint_error_m": 57.97811195411724,
+      "nav_mae_m": 61.34566804683159,
+      "nav_max_m": 180.40481348943507,
+      "nav_final_m": 180.40481348943507,
+      "runtime_s": 2.274708875002034
+    },
+    "persistence": {
+      "mae_m": 44.604916469413446,
+      "rmse_m": 61.104692493015506,
+      "max_cross_track_m": 121.43229644491308,
+      "endpoint_error_m": 59.60410526631717,
+      "nav_mae_m": 64.33608876859833,
+      "nav_max_m": 180.7747593844687,
+      "nav_final_m": 180.7747593844687,
+      "runtime_s": 2.3921842624995406
+    },
+    "ema": {
+      "mae_m": 45.72616891447633,
+      "rmse_m": 62.81980641158867,
+      "max_cross_track_m": 124.88885726269316,
+      "endpoint_error_m": 61.781984779159956,
+      "nav_mae_m": 65.24268057697782,
+      "nav_max_m": 182.2478366999939,
+      "nav_final_m": 182.2478366999939,
+      "runtime_s": 2.4056122624997442
+    },
+    "kalman": {
+      "mae_m": 45.77487248278727,
+      "rmse_m": 62.896995979808395,
+      "max_cross_track_m": 125.06836285910124,
+      "endpoint_error_m": 61.84057211978867,
+      "nav_mae_m": 65.31534200585526,
+      "nav_max_m": 182.3104087594976,
+      "nav_final_m": 182.3104087594976,
+      "runtime_s": 2.9318528874982803
+    },
+    "ridge_hold": {
+      "mae_m": 44.76378188747377,
+      "rmse_m": 61.349917892557336,
+      "max_cross_track_m": 121.98167610063726,
+      "endpoint_error_m": 59.919489403645564,
+      "nav_mae_m": 64.45517790032508,
+      "nav_max_m": 180.93982583956466,
+      "nav_final_m": 180.93982583956466,
+      "runtime_s": 2.5135535125009483
+    },
+    "catboost_hold": {
+      "mae_m": 44.76378188747377,
+      "rmse_m": 61.349917892557336,
+      "max_cross_track_m": 121.98167610063726,
+      "endpoint_error_m": 59.919489403645564,
+      "nav_mae_m": 64.45517790032508,
+      "nav_max_m": 180.93982583956466,
+      "nav_final_m": 180.93982583956466,
+      "runtime_s": 2.966394612498334
+    },
+    "ridge_linear": {
+      "mae_m": 44.80788180048236,
+      "rmse_m": 61.41904265540211,
+      "max_cross_track_m": 122.13321295987748,
+      "endpoint_error_m": 60.00548972315448,
+      "nav_mae_m": 64.4908286026707,
+      "nav_max_m": 180.98776140592776,
+      "nav_final_m": 180.98776140592776,
+      "runtime_s": 2.645942687498973
+    },
+    "catboost_linear": {
+      "mae_m": 44.79861925905734,
+      "rmse_m": 61.4045738362709,
+      "max_cross_track_m": 122.10140057731847,
+      "endpoint_error_m": 59.98752405984682,
+      "nav_mae_m": 64.48335753598283,
+      "nav_max_m": 180.9777220402345,
+      "nav_final_m": 180.9777220402345,
+      "runtime_s": 2.36873178750011
+    }
+  },
+  "history_end_utc": "2025-09-25T23:00:00+00:00",
+  "history_cell": [
+    65.5,
+    130.5
+  ],
+  "truth": "Existing synthetic sinusoidal speed and spatial strengthening with ERA5 direction; not observed subhourly weather",
+  "policies": "hold is deployed hourly adapter; linear is sensitivity only, not validated minute-scale ML",
+  "arrival": "All flights stop at planned along-track length; endpoint distance reported. Endpoint within 10m is environment metric, not guaranteed mission success."
+}

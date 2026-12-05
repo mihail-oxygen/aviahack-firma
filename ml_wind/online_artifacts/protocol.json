@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "manifest_sha256": "df2030b23fdd7c453e2eb5b8012855da228db530f1fc9422c3b422b970f450df",
+  "connected_s": 360,
+  "outages_s": [
+    60,
+    240
+  ],
+  "routes": [
+    "straight",
+    "bend"
+  ],
+  "rotations": [
+    0,
+    90
+  ],
+  "seed": 7,
+  "policy_margins": {
+    "auto10": 0.1,
+    "auto20": 0.2
+  },
+  "absolute_gain_floor_mps": 0.02,
+  "streak": 3,
+  "min_pairs": 3,
+  "cooldown_s": 60,
+  "window_pairs_per_horizon": 20,
+  "issue_period_s": 10,
+  "target_rule": "target strictly after delivery/computation; maturity at acquisition; switching at delivery",
+  "episode_calendar_fractions": [
+    0.35,
+    0.65,
+    0.9
+  ],
+  "future_seconds": 625,
+  "models": {
+    "ridge_matched.npz": "a5afd98c0e3bbedec054ed7c66617e187e809ce7c59465fe6a45388f341fca8b",
+    "results.json": "57b3a32d8a75e268c476b8f5b5b90c891d474bdf79756d4e74a7af7abaa9442e"
+  },
+  "promotion_gate": "auto improves balanced score >=2% vs best fixed method on both splits, and does not increase mean nav_max_m >5% vs best fixed on either split"
+}

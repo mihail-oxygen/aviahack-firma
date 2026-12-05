@@ -1,0 +1,608 @@
+{
+  "scenario": "Same routes, wind, noise, and control settings as the baseline test; larger overlapping cellular and GNSS outages",
+  "flight_count": 32,
+  "routes": [
+    "straight",
+    "dogleg"
+  ],
+  "wind_phases_s": [
+    0,
+    120
+  ],
+  "baseline_gap_widths_m": [
+    1500,
+    3500
+  ],
+  "tested_cellular_no_link_widths_m": [
+    5000,
+    6500
+  ],
+  "methods": [
+    "autopilot",
+    "persistence",
+    "ema",
+    "kalman"
+  ],
+  "selected_by": "lowest mean cross-track MAE; RMSE and endpoint error tie-breakers",
+  "selected": "persistence",
+  "summary": {
+    "autopilot": {
+      "mae_m": 100.28070050593831,
+      "rmse_m": 154.33550291481163,
+      "mean_cross_track_m": 36.460314293362686,
+      "max_abs_cross_track_m": 369.3673194243327,
+      "endpoint_error_m": 320.2471136278667,
+      "nav_mae_m": 292.0859145776609,
+      "nav_rmse_m": 398.9877927808324,
+      "nav_max_m": 845.4939595932008,
+      "nav_final_m": 845.4939595932008,
+      "total_compute_s": 17.849323425000875,
+      "prediction_compute_s": 0.0,
+      "peak_python_memory_kib": 56.776611328125,
+      "median_total_compute_s": 12.408211400001164,
+      "median_prediction_compute_s": 0.0,
+      "median_peak_python_memory_kib": 59.0908203125
+    },
+    "persistence": {
+      "mae_m": 99.7547485073144,
+      "rmse_m": 151.93683988013188,
+      "mean_cross_track_m": 46.62652369180641,
+      "max_abs_cross_track_m": 358.4688114940982,
+      "endpoint_error_m": 313.2103072581912,
+      "nav_mae_m": 290.41782837868993,
+      "nav_rmse_m": 393.3266580658818,
+      "nav_max_m": 831.9023645437342,
+      "nav_final_m": 831.9023645437342,
+      "total_compute_s": 15.646661162499186,
+      "prediction_compute_s": 0.06213138749899372,
+      "peak_python_memory_kib": 77.15673828125,
+      "median_total_compute_s": 13.496668599997065,
+      "median_prediction_compute_s": 0.05502419999538688,
+      "median_peak_python_memory_kib": 74.5869140625
+    },
+    "ema": {
+      "mae_m": 101.90548928351505,
+      "rmse_m": 155.1137715141056,
+      "mean_cross_track_m": 49.5997381942196,
+      "max_abs_cross_track_m": 364.81220220732996,
+      "endpoint_error_m": 319.67193828314566,
+      "nav_mae_m": 292.01120886020254,
+      "nav_rmse_m": 394.9370358535175,
+      "nav_max_m": 834.5982694903821,
+      "nav_final_m": 834.5982694903821,
+      "total_compute_s": 17.400982024997575,
+      "prediction_compute_s": 0.07517781250044209,
+      "peak_python_memory_kib": 74.1644287109375,
+      "median_total_compute_s": 13.614274749998003,
+      "median_prediction_compute_s": 0.05407445000309963,
+      "median_peak_python_memory_kib": 73.9765625
+    },
+    "kalman": {
+      "mae_m": 101.97175097796975,
+      "rmse_m": 155.19903655318632,
+      "mean_cross_track_m": 49.75023533374744,
+      "max_abs_cross_track_m": 364.9691293518201,
+      "endpoint_error_m": 319.79278522699366,
+      "nav_mae_m": 292.0438180236031,
+      "nav_rmse_m": 394.90670473827015,
+      "nav_max_m": 834.4783347643938,
+      "nav_final_m": 834.4783347643938,
+      "total_compute_s": 18.629383712500385,
+      "prediction_compute_s": 0.0730221374951725,
+      "peak_python_memory_kib": 74.0216064453125,
+      "median_total_compute_s": 13.8032988499981,
+      "median_prediction_compute_s": 0.055206249991897494,
+      "median_peak_python_memory_kib": 73.712890625
+    }
+  },
+  "scenario_summary": [
+    {
+      "route": "straight",
+      "cellular_no_link_width_m": 5000,
+      "wind_phase_s": 0,
+      "methods": {
+        "autopilot": {
+          "mae_m": 62.46017308795038,
+          "rmse_m": 103.71634200614463,
+          "mean_cross_track_m": -53.455145893086765,
+          "max_abs_cross_track_m": 267.716606986267,
+          "endpoint_error_m": 79.31172365155246,
+          "nav_mae_m": 148.04610612123318,
+          "nav_rmse_m": 226.92229410822907,
+          "nav_max_m": 585.8586385367897,
+          "nav_final_m": 585.8586385367897,
+          "total_compute_s": 12.376039499999024,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 63.33203125
+        },
+        "persistence": {
+          "mae_m": 51.063968813545074,
+          "rmse_m": 82.49404768985734,
+          "mean_cross_track_m": -35.34376074282866,
+          "max_abs_cross_track_m": 223.9635486924012,
+          "endpoint_error_m": 50.04249762578787,
+          "nav_mae_m": 146.31893061072927,
+          "nav_rmse_m": 219.3640733384943,
+          "nav_max_m": 569.0730904603298,
+          "nav_final_m": 569.0730904603298,
+          "total_compute_s": 13.5558538999976,
+          "prediction_compute_s": 0.07155500000953907,
+          "peak_python_memory_kib": 97.8291015625
+        },
+        "ema": {
+          "mae_m": 50.34387609348707,
+          "rmse_m": 81.04579269839579,
+          "mean_cross_track_m": -34.05873473529786,
+          "max_abs_cross_track_m": 220.78036035285962,
+          "endpoint_error_m": 48.32882174571515,
+          "nav_mae_m": 146.35507081458616,
+          "nav_rmse_m": 218.92167826399057,
+          "nav_max_m": 567.9575526022633,
+          "nav_final_m": 567.9575526022633,
+          "total_compute_s": 13.125919999998587,
+          "prediction_compute_s": 0.0667570000005071,
+          "peak_python_memory_kib": 73.1435546875
+        },
+        "kalman": {
+          "mae_m": 50.304535421523724,
+          "rmse_m": 80.95419997066071,
+          "mean_cross_track_m": -33.96052319291945,
+          "max_abs_cross_track_m": 220.58250450282952,
+          "endpoint_error_m": 48.220204265144545,
+          "nav_mae_m": 146.36924024736555,
+          "nav_rmse_m": 218.89256409052805,
+          "nav_max_m": 567.8863073571578,
+          "nav_final_m": 567.8863073571578,
+          "total_compute_s": 13.131761800003005,
+          "prediction_compute_s": 0.06672489998891251,
+          "peak_python_memory_kib": 72.66015625
+        }
+      }
+    },
+    {
+      "route": "straight",
+      "cellular_no_link_width_m": 5000,
+      "wind_phase_s": 120,
+      "methods": {
+        "autopilot": {
+          "mae_m": 95.46236871989618,
+          "rmse_m": 150.71740313226275,
+          "mean_cross_track_m": 95.20094232059628,
+          "max_abs_cross_track_m": 323.6776477621396,
+          "endpoint_error_m": 248.97820227563594,
+          "nav_mae_m": 297.0427615964332,
+          "nav_rmse_m": 388.5317466330478,
+          "nav_max_m": 765.8105673234126,
+          "nav_final_m": 765.8105673234126,
+          "total_compute_s": 12.440383300003305,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 50.2470703125
+        },
+        "persistence": {
+          "mae_m": 100.34253803172818,
+          "rmse_m": 157.42123157855406,
+          "mean_cross_track_m": 100.08111163242829,
+          "max_abs_cross_track_m": 336.03434213240917,
+          "endpoint_error_m": 261.46281609176964,
+          "nav_mae_m": 299.81776584978223,
+          "nav_rmse_m": 391.5754082991358,
+          "nav_max_m": 770.9074608529838,
+          "nav_final_m": 770.9074608529838,
+          "total_compute_s": 13.391026099998271,
+          "prediction_compute_s": 0.06943080000201007,
+          "peak_python_memory_kib": 73.0908203125
+        },
+        "ema": {
+          "mae_m": 105.54174852917426,
+          "rmse_m": 164.72882885112634,
+          "mean_cross_track_m": 105.28032212987438,
+          "max_abs_cross_track_m": 349.813535035317,
+          "endpoint_error_m": 275.4350706660305,
+          "nav_mae_m": 302.8802141535725,
+          "nav_rmse_m": 394.9535525340596,
+          "nav_max_m": 776.7434494004215,
+          "nav_final_m": 776.7434494004215,
+          "total_compute_s": 13.134506499998679,
+          "prediction_compute_s": 0.06430730000283802,
+          "peak_python_memory_kib": 73.0908203125
+        },
+        "kalman": {
+          "mae_m": 105.71176543221789,
+          "rmse_m": 164.96144425666387,
+          "mean_cross_track_m": 105.450339032918,
+          "max_abs_cross_track_m": 350.2381508097067,
+          "endpoint_error_m": 275.86399555649,
+          "nav_mae_m": 302.98630722057095,
+          "nav_rmse_m": 395.06603948413976,
+          "nav_max_m": 776.9276153603191,
+          "nav_final_m": 776.9276153603191,
+          "total_compute_s": 13.163081800004875,
+          "prediction_compute_s": 0.0687639999887324,
+          "peak_python_memory_kib": 73.0908203125
+        }
+      }
+    },
+    {
+      "route": "straight",
+      "cellular_no_link_width_m": 6500,
+      "wind_phase_s": 0,
+      "methods": {
+        "autopilot": {
+          "mae_m": 86.41885133831802,
+          "rmse_m": 152.89620178677612,
+          "mean_cross_track_m": -77.4138241434544,
+          "max_abs_cross_track_m": 431.34246757731586,
+          "endpoint_error_m": 431.3428024512742,
+          "nav_mae_m": 294.362360778772,
+          "nav_rmse_m": 432.4772518685509,
+          "nav_max_m": 994.21286975139,
+          "nav_final_m": 994.21286975139,
+          "total_compute_s": 12.023426599997038,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 60.1142578125
+        },
+        "persistence": {
+          "mae_m": 74.30590609738032,
+          "rmse_m": 130.13922085288795,
+          "mean_cross_track_m": -58.585698026663906,
+          "max_abs_cross_track_m": 377.79677559834556,
+          "endpoint_error_m": 377.79677835496886,
+          "nav_mae_m": 288.6867025036531,
+          "nav_rmse_m": 421.2749345962232,
+          "nav_max_m": 969.9028684052046,
+          "nav_final_m": 969.9028684052046,
+          "total_compute_s": 13.366100200000801,
+          "prediction_compute_s": 0.021166200000152458,
+          "peak_python_memory_kib": 74.9970703125
+        },
+        "ema": {
+          "mae_m": 73.51400783050315,
+          "rmse_m": 128.52768650946075,
+          "mean_cross_track_m": -57.22886647231391,
+          "max_abs_cross_track_m": 373.94396964256384,
+          "endpoint_error_m": 373.94448386232096,
+          "nav_mae_m": 288.42043217550923,
+          "nav_rmse_m": 420.5428990547656,
+          "nav_max_m": 968.420414587197,
+          "nav_final_m": 968.420414587197,
+          "total_compute_s": 13.29148229999555,
+          "prediction_compute_s": 0.02110069999616826,
+          "peak_python_memory_kib": 74.9970703125
+        },
+        "kalman": {
+          "mae_m": 73.47309006204509,
+          "rmse_m": 128.43494572794665,
+          "mean_cross_track_m": -57.12907783344082,
+          "max_abs_cross_track_m": 373.7574460988401,
+          "endpoint_error_m": 373.75800768493565,
+          "nav_mae_m": 288.4152206424531,
+          "nav_rmse_m": 420.5010451013266,
+          "nav_max_m": 968.3490864188359,
+          "nav_final_m": 968.3490864188359,
+          "total_compute_s": 20.229114300003857,
+          "prediction_compute_s": 0.021495900000445545,
+          "peak_python_memory_kib": 74.9970703125
+        }
+      }
+    },
+    {
+      "route": "straight",
+      "cellular_no_link_width_m": 6500,
+      "wind_phase_s": 120,
+      "methods": {
+        "autopilot": {
+          "mae_m": 104.13399487712589,
+          "rmse_m": 168.5651145313498,
+          "mean_cross_track_m": 103.87256847782598,
+          "max_abs_cross_track_m": 406.31007785790274,
+          "endpoint_error_m": 406.31019282233325,
+          "nav_mae_m": 406.4589962789078,
+          "nav_rmse_m": 518.43615884791,
+          "nav_max_m": 977.4270475892649,
+          "nav_final_m": 977.4270475892649,
+          "total_compute_s": 28.479233300000487,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 58.6142578125
+        },
+        "persistence": {
+          "mae_m": 109.08809590284818,
+          "rmse_m": 175.3723513626926,
+          "mean_cross_track_m": 108.82666950354827,
+          "max_abs_cross_track_m": 420.2296714963002,
+          "endpoint_error_m": 420.2299278964791,
+          "nav_mae_m": 409.7522851161243,
+          "nav_rmse_m": 522.059112245882,
+          "nav_max_m": 983.3351018503996,
+          "nav_final_m": 983.3351018503996,
+          "total_compute_s": 13.43748329999653,
+          "prediction_compute_s": 0.03871649999200599,
+          "peak_python_memory_kib": 74.1767578125
+        },
+        "ema": {
+          "mae_m": 114.3965846345365,
+          "rmse_m": 182.8785992037006,
+          "mean_cross_track_m": 114.1351582352366,
+          "max_abs_cross_track_m": 436.35391634155525,
+          "endpoint_error_m": 436.35432855579336,
+          "nav_mae_m": 413.45614799782976,
+          "nav_rmse_m": 526.1893024545479,
+          "nav_max_m": 990.3796524663352,
+          "nav_final_m": 990.3796524663352,
+          "total_compute_s": 13.453060799998639,
+          "prediction_compute_s": 0.04304550000233576,
+          "peak_python_memory_kib": 74.1767578125
+        },
+        "kalman": {
+          "mae_m": 114.56895846303995,
+          "rmse_m": 183.11425266939767,
+          "mean_cross_track_m": 114.30753206374006,
+          "max_abs_cross_track_m": 436.82873049302464,
+          "endpoint_error_m": 436.8291468462093,
+          "nav_mae_m": 413.57960893264794,
+          "nav_rmse_m": 526.3212861383957,
+          "nav_max_m": 990.5904845985606,
+          "nav_final_m": 990.5904845985606,
+          "total_compute_s": 13.605843699995603,
+          "prediction_compute_s": 0.042632199998479337,
+          "peak_python_memory_kib": 74.1767578125
+        }
+      }
+    },
+    {
+      "route": "dogleg",
+      "cellular_no_link_width_m": 5000,
+      "wind_phase_s": 0,
+      "methods": {
+        "autopilot": {
+          "mae_m": 46.57759580627041,
+          "rmse_m": 56.872764872725135,
+          "mean_cross_track_m": -13.511906305617021,
+          "max_abs_cross_track_m": 132.50748487611776,
+          "endpoint_error_m": 43.10453874455086,
+          "nav_mae_m": 157.85218150332912,
+          "nav_rmse_m": 241.51095433849022,
+          "nav_max_m": 617.2023613925669,
+          "nav_final_m": 617.2023613925669,
+          "total_compute_s": 12.061478700001317,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 50.4814453125
+        },
+        "persistence": {
+          "mae_m": 47.781909893507965,
+          "rmse_m": 58.79015256376372,
+          "mean_cross_track_m": -1.949916814047662,
+          "max_abs_cross_track_m": 111.37129997251547,
+          "endpoint_error_m": 38.53286156782985,
+          "nav_mae_m": 153.25625737321047,
+          "nav_rmse_m": 226.50047375658468,
+          "nav_max_m": 580.9981358896262,
+          "nav_final_m": 580.9981358896262,
+          "total_compute_s": 13.61940599999798,
+          "prediction_compute_s": 0.06701619999512332,
+          "peak_python_memory_kib": 72.6455078125
+        },
+        "ema": {
+          "mae_m": 47.83073337451845,
+          "rmse_m": 58.904623318877675,
+          "mean_cross_track_m": -1.6026414516942789,
+          "max_abs_cross_track_m": 112.04227063875732,
+          "endpoint_error_m": 38.481019171657245,
+          "nav_mae_m": 153.32173459318966,
+          "nav_rmse_m": 226.30450530193426,
+          "nav_max_m": 580.4340412343475,
+          "nav_final_m": 580.4340412343475,
+          "total_compute_s": 27.510056299994176,
+          "prediction_compute_s": 0.19309939999948256,
+          "peak_python_memory_kib": 72.77734375
+        },
+        "kalman": {
+          "mae_m": 47.86094523230335,
+          "rmse_m": 58.97049355542121,
+          "mean_cross_track_m": -1.4236521666259119,
+          "max_abs_cross_track_m": 112.39976424245567,
+          "endpoint_error_m": 38.45834331198224,
+          "nav_mae_m": 153.326105957475,
+          "nav_rmse_m": 226.0972715122018,
+          "nav_max_m": 579.8354682501391,
+          "nav_final_m": 579.8354682501391,
+          "total_compute_s": 30.01625509999576,
+          "prediction_compute_s": 0.163860399989062,
+          "peak_python_memory_kib": 72.6455078125
+        }
+      }
+    },
+    {
+      "route": "dogleg",
+      "cellular_no_link_width_m": 5000,
+      "wind_phase_s": 120,
+      "methods": {
+        "autopilot": {
+          "mae_m": 164.39252903984496,
+          "rmse_m": 240.41561528244503,
+          "mean_cross_track_m": 133.8093774754403,
+          "max_abs_cross_track_m": 472.17025233042375,
+          "endpoint_error_m": 428.47030282409963,
+          "nav_mae_m": 303.3813517949046,
+          "nav_rmse_m": 396.7606333474142,
+          "nav_max_m": 780.9694197685999,
+          "nav_final_m": 780.9694197685999,
+          "total_compute_s": 28.06440680000378,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 50.3642578125
+        },
+        "persistence": {
+          "mae_m": 168.50597167205552,
+          "rmse_m": 247.22149328704768,
+          "mean_cross_track_m": 138.87087553748196,
+          "max_abs_cross_track_m": 484.91477873065816,
+          "endpoint_error_m": 441.1860401296575,
+          "nav_mae_m": 306.1657459368582,
+          "nav_rmse_m": 399.9214561892068,
+          "nav_max_m": 786.4769162536547,
+          "nav_final_m": 786.4769162536547,
+          "total_compute_s": 30.91631849999976,
+          "prediction_compute_s": 0.1687377999915043,
+          "peak_python_memory_kib": 73.1611328125
+        },
+        "ema": {
+          "mae_m": 172.53272472661817,
+          "rmse_m": 253.92489069684916,
+          "mean_cross_track_m": 143.7714564739866,
+          "max_abs_cross_track_m": 497.6744813630565,
+          "endpoint_error_m": 453.9291339919385,
+          "nav_mae_m": 308.93232519816917,
+          "nav_rmse_m": 403.0514432180588,
+          "nav_max_m": 792.0634885244956,
+          "nav_final_m": 792.0634885244956,
+          "total_compute_s": 30.90685549999762,
+          "prediction_compute_s": 0.14716179999959422,
+          "peak_python_memory_kib": 73.7763671875
+        },
+        "kalman": {
+          "mae_m": 172.64609766335943,
+          "rmse_m": 254.11330014893005,
+          "mean_cross_track_m": 143.91320995059084,
+          "max_abs_cross_track_m": 498.02153812499813,
+          "endpoint_error_m": 454.27580937661406,
+          "nav_mae_m": 309.01766395639874,
+          "nav_rmse_m": 403.14434398143663,
+          "nav_max_m": 792.2194809549663,
+          "nav_final_m": 792.2194809549663,
+          "total_compute_s": 31.282415300003777,
+          "prediction_compute_s": 0.155544799999916,
+          "peak_python_memory_kib": 73.2490234375
+        }
+      }
+    },
+    {
+      "route": "dogleg",
+      "cellular_no_link_width_m": 6500,
+      "wind_phase_s": 0,
+      "methods": {
+        "autopilot": {
+          "mae_m": 70.97754615831559,
+          "rmse_m": 104.92262258286344,
+          "mean_cross_track_m": -37.911856657662184,
+          "max_abs_cross_track_m": 345.12069319822024,
+          "endpoint_error_m": 348.2615698847055,
+          "nav_mae_m": 306.907067067968,
+          "nav_rmse_m": 449.3535549689615,
+          "nav_max_m": 1032.3192071412552,
+          "nav_final_m": 1032.3192071412552,
+          "total_compute_s": 25.045651000000362,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 61.4921875
+        },
+        "persistence": {
+          "mae_m": 70.94555486203988,
+          "rmse_m": 100.5079902010253,
+          "mean_cross_track_m": -25.113561782579584,
+          "max_abs_cross_track_m": 322.816076477445,
+          "endpoint_error_m": 325.6748380105357,
+          "nav_mae_m": 293.2597530928321,
+          "nav_rmse_m": 424.0851857465665,
+          "nav_max_m": 977.6992918873415,
+          "nav_final_m": 977.6992918873415,
+          "total_compute_s": 12.995782899997721,
+          "prediction_compute_s": 0.017396400005964097,
+          "peak_python_memory_kib": 76.2705078125
+        },
+        "ema": {
+          "mae_m": 70.95578802368627,
+          "rmse_m": 100.41260712187587,
+          "mean_cross_track_m": -24.7276961008621,
+          "max_abs_cross_track_m": 322.15593975515674,
+          "endpoint_error_m": 325.008399166855,
+          "nav_mae_m": 293.15849673100854,
+          "nav_rmse_m": 423.7165621465357,
+          "nav_max_m": 976.8971538351747,
+          "nav_final_m": 976.8971538351747,
+          "total_compute_s": 13.775488699997368,
+          "prediction_compute_s": 0.02210919999924954,
+          "peak_python_memory_kib": 76.2705078125
+        },
+        "kalman": {
+          "mae_m": 70.96541360161312,
+          "rmse_m": 100.36481169759143,
+          "mean_cross_track_m": -24.52812053593568,
+          "max_abs_cross_track_m": 321.80425432931077,
+          "endpoint_error_m": 324.6540291548295,
+          "nav_mae_m": 292.9888801506,
+          "nav_rmse_m": 423.3026824231007,
+          "nav_max_m": 975.944715480287,
+          "nav_final_m": 975.944715480287,
+          "total_compute_s": 13.662385799994809,
+          "prediction_compute_s": 0.021467300000949763,
+          "peak_python_memory_kib": 76.2705078125
+        }
+      }
+    },
+    {
+      "route": "dogleg",
+      "cellular_no_link_width_m": 6500,
+      "wind_phase_s": 120,
+      "methods": {
+        "autopilot": {
+          "mae_m": 171.82254501978517,
+          "rmse_m": 256.577959123926,
+          "mean_cross_track_m": 141.0923590728593,
+          "max_abs_cross_track_m": 576.0933248062747,
+          "endpoint_error_m": 576.1975763687817,
+          "nav_mae_m": 422.6364914797394,
+          "nav_rmse_m": 537.9097481340555,
+          "nav_max_m": 1010.1515652423266,
+          "nav_final_m": 1010.1515652423266,
+          "total_compute_s": 12.303968200001691,
+          "prediction_compute_s": 0.0,
+          "peak_python_memory_kib": 59.5673828125
+        },
+        "persistence": {
+          "mae_m": 176.0040427854101,
+          "rmse_m": 263.54823150522657,
+          "mean_cross_track_m": 146.22647022711257,
+          "max_abs_cross_track_m": 590.6239988527107,
+          "endpoint_error_m": 590.7566983885011,
+          "nav_mae_m": 426.0851865463297,
+          "nav_rmse_m": 541.8326203549609,
+          "nav_max_m": 1016.8260507503329,
+          "nav_final_m": 1016.8260507503329,
+          "total_compute_s": 13.89131840000482,
+          "prediction_compute_s": 0.043032199995650444,
+          "peak_python_memory_kib": 75.0830078125
+        },
+        "ema": {
+          "mae_m": 180.12845105559654,
+          "rmse_m": 270.48714371255875,
+          "mean_cross_track_m": 151.22890747482737,
+          "max_abs_cross_track_m": 605.7331445293735,
+          "endpoint_error_m": 605.8942491048546,
+          "nav_mae_m": 429.56524921775537,
+          "nav_rmse_m": 545.8163438542474,
+          "nav_max_m": 1023.8904032728221,
+          "nav_final_m": 1023.8904032728221,
+          "total_compute_s": 14.01048609999998,
+          "prediction_compute_s": 0.043841600003361236,
+          "peak_python_memory_kib": 75.0830078125
+        },
+        "kalman": {
+          "mae_m": 180.2432019476555,
+          "rmse_m": 270.6788443988789,
+          "mean_cross_track_m": 151.37217535165246,
+          "max_abs_cross_track_m": 606.1206462133953,
+          "endpoint_error_m": 606.2827456197441,
+          "nav_mae_m": 429.6675170813137,
+          "nav_rmse_m": 545.9284051750318,
+          "nav_max_m": 1024.073519694884,
+          "nav_final_m": 1024.073519694884,
+          "total_compute_s": 13.944211900001392,
+          "prediction_compute_s": 0.043687599994882476,
+          "peak_python_memory_kib": 75.0830078125
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "The tested cellular no-link interval is gap_m wide; the GNSS blackout uses the baseline callback and is 200 m shorter.",
+    "The new 1 Hz Ridge model is not included: its sensor-frame wind vectors are not calibrated to the simulator's ENU wind field."
+  ]
+}

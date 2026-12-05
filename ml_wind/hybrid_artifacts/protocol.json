@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "manifest_sha256": "df2030b23fdd7c453e2eb5b8012855da228db530f1fc9422c3b422b970f450df",
+  "seed": 7,
+  "configs": {
+    "autopilot": [
+      "autopilot",
+      null
+    ],
+    "persistence": [
+      "persistence",
+      null
+    ],
+    "ema": [
+      "ema",
+      null
+    ],
+    "kalman": [
+      "kalman",
+      null
+    ],
+    "ridge": [
+      "ridge",
+      null
+    ],
+    "catboost": [
+      "catboost",
+      null
+    ],
+    "ridge+ema": [
+      "ridge",
+      "ema"
+    ],
+    "ema+ridge": [
+      "ema",
+      "ridge"
+    ]
+  },
+  "calendar_fractions": [
+    0.2,
+    0.5,
+    0.7
+  ],
+  "third_episode_preference": "current speed [5,10) m/s; otherwise first eligible",
+  "minimum_episode_separation_s": 86400,
+  "routes": [
+    "straight",
+    "bend"
+  ],
+  "rotations": [
+    0,
+    90
+  ],
+  "outages_s": [
+    60,
+    240
+  ],
+  "models": {
+    "results.json": "57b3a32d8a75e268c476b8f5b5b90c891d474bdf79756d4e74a7af7abaa9442e",
+    "ridge_matched.npz": "a5afd98c0e3bbedec054ed7c66617e187e809ce7c59465fe6a45388f341fca8b",
+    "catboost_depth_5.cbm": "5a6f666d2caeb7e1cf285b9e873572c0ee986515386b98028efb42c550c24ed6"
+  },
+  "selection_rule": "equal route/nav ratios to paired baseline; within 1% choose faster inference",
+  "selection_uses": "validation flights only; test never changes selection"
+}

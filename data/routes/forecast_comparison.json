@@ -1,0 +1,73 @@
+{
+  "scenario": "two 9 km routes; two overlapping cellular/GNSS gaps; two wind phases",
+  "methods": [
+    "autopilot",
+    "persistence",
+    "ema",
+    "kalman"
+  ],
+  "phases_s": [
+    0,
+    120
+  ],
+  "gap_lengths_m": [
+    1500,
+    3500
+  ],
+  "routes": [
+    "straight",
+    "dogleg"
+  ],
+  "selected_by": "lowest mean MAE; RMSE and endpoint tie-breakers",
+  "selected": "autopilot",
+  "summary": {
+    "autopilot": {
+      "mae_m": 42.83853157477847,
+      "rmse_m": 58.46538120524349,
+      "mean_cross_track_m": 25.920722982426323,
+      "max_abs_cross_track_m": 117.10937608955277,
+      "endpoint_error_m": 57.97811195411724,
+      "nav_mae_m": 61.34566804683159,
+      "nav_max_m": 180.40481348943507,
+      "total_compute_s": 17.24190476250169,
+      "prediction_compute_s": 0.0,
+      "peak_python_memory_kib": 29.2918701171875
+    },
+    "persistence": {
+      "mae_m": 44.604916469413446,
+      "rmse_m": 61.104692493015506,
+      "mean_cross_track_m": 29.57695622393438,
+      "max_abs_cross_track_m": 121.43229644491308,
+      "endpoint_error_m": 59.60410526631717,
+      "nav_mae_m": 64.33608876859833,
+      "nav_max_m": 180.7747593844687,
+      "total_compute_s": 16.45969897500163,
+      "prediction_compute_s": 0.08162183750027907,
+      "peak_python_memory_kib": 49.5809326171875
+    },
+    "ema": {
+      "mae_m": 45.72616891447633,
+      "rmse_m": 62.81980641158867,
+      "mean_cross_track_m": 30.99630922781845,
+      "max_abs_cross_track_m": 124.88885726269316,
+      "endpoint_error_m": 61.781984779159956,
+      "nav_mae_m": 65.24268057697782,
+      "nav_max_m": 182.2478366999939,
+      "total_compute_s": 18.73702811250132,
+      "prediction_compute_s": 0.08377512500101147,
+      "peak_python_memory_kib": 47.93017578125
+    },
+    "kalman": {
+      "mae_m": 45.77487248278727,
+      "rmse_m": 62.896995979808395,
+      "mean_cross_track_m": 31.0652093449189,
+      "max_abs_cross_track_m": 125.06836285910124,
+      "endpoint_error_m": 61.84057211978867,
+      "nav_mae_m": 65.31534200585526,
+      "nav_max_m": 182.3104087594976,
+      "total_compute_s": 19.125323087499964,
+      "prediction_compute_s": 0.08659761249782605,
+      "peak_python_memory_kib": 47.97412109375
+    }
+  }
+}

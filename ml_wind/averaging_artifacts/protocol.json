@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "weights": {
+    "blend25": 0.25,
+    "blend50": 0.5,
+    "blend75": 0.75
+  },
+  "source_protocol_sha256": "22d1e677c2b9e0e69255345fae83f8133b4df64842dfdec8e1f5180ea384266c",
+  "manifest_sha256": "df2030b23fdd7c453e2eb5b8012855da228db530f1fc9422c3b422b970f450df",
+  "models": {
+    "ridge_matched.npz": "a5afd98c0e3bbedec054ed7c66617e187e809ce7c59465fe6a45388f341fca8b",
+    "catboost_depth_5.cbm": "5a6f666d2caeb7e1cf285b9e873572c0ee986515386b98028efb42c550c24ed6",
+    "results.json": "57b3a32d8a75e268c476b8f5b5b90c891d474bdf79756d4e74a7af7abaa9442e"
+  },
+  "auto_margin": 0.1,
+  "connected_s": 360,
+  "outages_s": [
+    60,
+    240
+  ],
+  "routes": [
+    "straight",
+    "bend"
+  ],
+  "rotations": [
+    0,
+    90
+  ],
+  "seed": 7,
+  "sigma_rule": "convex sum of validation RMSE; no independence assumption",
+  "selection": "validation balanced route/nav ratios to Ridge, no test retuning",
+  "promotion_gate": ">=2% score gain vs best Ridge/EMA on both splits, nav_max_m deterioration <=5%"
+}
