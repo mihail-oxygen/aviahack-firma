@@ -36,7 +36,8 @@ def attach_cellular_simulation(plotter, points):
     sim = CellularSimulation(points, wind=actual_wind, forecast_wind=forecast,
                              signal_quality=signal_quality, gnss_available=gnss_available,
                              measurement_noise_m=.8,
-                             wind_measurement_noise_mps=.6, control_mode=control_mode)
+                             wind_measurement_noise_mps=.6, control_mode=control_mode,
+                             goal_tolerance_m=10.)
     ink, orange, teal = '#213841', '#FF910F', '#007E96'
     plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=2,
                      name='planned_route', pickable=False)
@@ -156,6 +157,8 @@ def attach_cellular_simulation(plotter, points):
                 f'Wind east: {sim.wind_vector[0]:+.1f} m/s\n'
                 f'Wind north: {sim.wind_vector[1]:+.1f} m/s\n'
                 f'Route error: {sim.error:+.2f} m\n'
+                f'Goal distance: {np.linalg.norm(sim.actual_xy-sim.planned_goal[:2]):.1f} m\n'
+                f'Goal reached: {"YES" if sim.goal_reached else "NO"}\n'
                 f'Correction starts above: {sim.enter_threshold:g} m\n'
                 f'Correction ends inside: {sim.exit_threshold:g} m\n'
                 f'Last measured error: {sim.measured_error:+.2f} m\n'
