@@ -37,6 +37,14 @@ class IntegrationTests(unittest.TestCase):
                 with patch('cellular_view.perf_counter', return_value=110.):
                     scene._cellular_tick()
                 self.assertEqual(sim.time, before)
+                with patch('cellular_view.perf_counter', return_value=200.):
+                    scene._set_time_scale(10)
+                    scene._cellular_play(True)
+                for i in range(1, 16):
+                    with patch('cellular_view.perf_counter', return_value=200+i/30):
+                        scene._cellular_tick()
+                self.assertAlmostEqual(sim.time, before+5, delta=.021)
+                self.assertGreater(sim.sent, 1)
         finally:
             scene.close()
 
