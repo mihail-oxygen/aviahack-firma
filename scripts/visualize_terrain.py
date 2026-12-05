@@ -29,7 +29,7 @@ DEFAULT_OUTPUT = PROJECT_ROOT / "data/terrain/visualizations"
 DEMO_WAYPOINTS = ((65.12, 130.12), (65.86, 130.86))
 DEMO_COMPARISON_WAYPOINTS = ((65.12, 130.12), (65.48, 130.10),
                              (65.82, 130.18), (65.86, 130.86))
-COLORS = ("#355f45", "#65834f", "#a4a46d", "#c5ad84", "#a7927c", "#e4ddd0")
+COLORS = ("#355f45", "#65834f", "#a4a46d", "#c5ad84", "#a7927c", "#4b3022")
 IVORY = "#FAFEE8"
 ORANGE = "#FF910F"
 VERTICAL_EXAGGERATION = 1.0
@@ -417,7 +417,7 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
             grid = grid.hide_cells(np.flatnonzero(~cells_valid.ravel(order="F")))
         elevation_cmap = LinearSegmentedColormap.from_list(
             "geographic_height", ["#39775b", "#77a66b", "#b5c383", "#e2cc95",
-                                   "#c4a17a", "#997e6c", "#ded6ca", "#f5f2eb"])
+                                   "#c4a17a", "#997e6c", "#705037", "#422b1f"])
         plotter.add_mesh(grid, scalars="Elevation (m)", cmap=elevation_cmap,
                          show_scalar_bar=not cellular_sim, ambient=0.3,
                          diffuse=0.7, specular=0., pickable=True, name="terrain",

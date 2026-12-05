@@ -8,6 +8,17 @@ from scripts.visualize_terrain import resample_local_path
 
 
 class IntegrationTests(unittest.TestCase):
+    def test_coverage_fog_is_white_signal_weighted_and_transparent_without_signal(self):
+        from cellular_view import coverage_rgba
+        rgba = coverage_rgba(np.array([0., .5, 1., np.nan]), np.ones(4))
+        np.testing.assert_array_equal(rgba[0, :3], [255, 255, 255])
+        np.testing.assert_array_equal(rgba[1, :3], [255, 255, 255])
+        np.testing.assert_array_equal(rgba[2, :3], [255, 255, 255])
+        self.assertEqual(rgba[0, 3], 0)
+        self.assertGreater(rgba[1, 3], 0)
+        self.assertLess(rgba[1, 3], rgba[2, 3])
+        self.assertEqual(rgba[3, 3], 0)
+
     def test_frame_clock_does_not_drive_telemetry_at_frame_rate(self):
         from scripts.visualize_terrain import create_interactive_plotter
         from app import OUTPUT
@@ -20,7 +31,7 @@ class IntegrationTests(unittest.TestCase):
             self.assertNotIn('simulated_signal_gap', scene.renderer.actors)
             self.assertNotIn('simulated_gnss_gap_boundary', scene.renderer.actors)
             self.assertNotIn('no_signal_boundary', scene.renderer.actors)
-            self.assertLessEqual(scene.renderer.actors['coverage_area'].prop.opacity, .15)
+            self.assertGreaterEqual(scene.renderer.actors['coverage_area'].prop.opacity, .85)
             self.assertIn('Coverage RGBA',scene._coverage_overlay.array_names)
             center = scene._zone_center
             outer = scene._zone_wind(center[0]+15000, center[1], center[2], 60)

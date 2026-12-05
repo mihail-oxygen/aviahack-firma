@@ -9,6 +9,24 @@ from cellular_sim import CellularSimulation
 from archived_wind import ArchivedWind
 from coverage_field import PointCoverage
 
+COVERAGE_DISPLAY_OFFSET_M = 80.
+
+
+def coverage_rgba(signal_quality, support):
+    signal_quality = np.asarray(signal_quality, dtype=float)
+    support = np.asarray(support, dtype=float)
+    if signal_quality.ndim != 1 or support.shape != signal_quality.shape:
+        raise ValueError('Coverage quality and support must be matching 1D arrays')
+    known = np.isfinite(signal_quality)
+    quality = np.clip(np.nan_to_num(signal_quality, nan=0., posinf=0., neginf=0.), 0., 1.)
+    fade = np.clip(np.nan_to_num(support, nan=0., posinf=0., neginf=0.), 0., 1.)
+    connected = known & (quality > .001)
+    rgba = np.empty((len(quality), 4), dtype=np.uint8)
+    rgba[:, :3] = 255
+    alpha = np.where(connected, .4 + .5 * quality, 0.) * fade
+    rgba[:, 3] = np.rint(alpha * 255).astype(np.uint8)
+    return rgba
+
 
 def attach_cellular_simulation(plotter, points, forecast_profile=None):
     plotter.render_window.SetMultiSamples(4)
@@ -49,14 +67,11 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
     terrain = plotter.renderer.actors['terrain'].mapper.dataset
     dimensions = terrain.dimensions
     overlay = terrain.extract_subset((0,dimensions[0]-1,0,dimensions[1]-1,0,0), rate=(1,1,1))
-    overlay.points[:,2] += 18.
+    # Raise this display-only layer enough to remain visible at overview scale.
+    overlay.points[:,2] += COVERAGE_DISPLAY_OFFSET_M
     quality = [coverage.quality(*p[:2]) for p in overlay.points]
     overlay['Signal quality'] = np.array([np.nan if q is None else q for q in quality])
-    # Transparent interpolated layer follows the real DEM; height colours remain underneath.
-    from matplotlib.colors import LinearSegmentedColormap
-    coverage_cmap = LinearSegmentedColormap.from_list('coverage_quality',
-        [(0.,'#D96C61'),(.25,'#DB9D55'),(.55,'#ABC4C9'),(1.,'#4D82DE')])
-    # Fade the support boundary too: unknown areas must not create a hard edge.
+    # Fade the support boundary so unknown areas remain transparent.
     xy=overlay.points[:,:2]
     nearest=np.empty(len(xy))
     for start in range(0,len(xy),128):
@@ -64,10 +79,8 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
         nearest[start:start+128]=np.sqrt(np.min(np.sum(delta*delta,axis=2),axis=1))
     support=np.clip(1-nearest/coverage.radius,0.,1.)
     support=support*support*(3-2*support)
-    rgba=coverage_cmap(np.nan_to_num(overlay['Signal quality'],nan=0.))
-    rgba[:,3]=support*np.isfinite(overlay['Signal quality'])
-    overlay['Coverage RGBA']=(rgba*255).astype(np.uint8)
-    plotter.add_mesh(overlay, scalars='Coverage RGBA', rgb=True, opacity=.14,
+    overlay['Coverage RGBA'] = coverage_rgba(overlay['Signal quality'], support)
+    plotter.add_mesh(overlay, scalars='Coverage RGBA', rgb=True, opacity=.9,
                      lighting=False, show_scalar_bar=False,
                      name='coverage_area', pickable=False)
     plotter._coverage_field = coverage
@@ -138,14 +151,10 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
                 prop.SetFontFile(font_file)
     label('КАРТА И ПОКРЫТИЕ', .022, .370, 9, teal)
     label('Синий — маршрут   •   Оранжевый — траектория', .022, .343, 9, '#5E627D')
-    label('Сотовый сигнал: плавная заливка без границ', .022, .317, 9, '#5E627D')
-    label('Нет связи                 Слабая                 Есть связь', .022, .290, 8, '#5E627D')
-    # A continuous legend for the same scalar field as the map, never contours.
-    for i in range(64):
-        q=i/63
-        panel(.022+i*.315/64,.265,.022+(i+1)*.315/64,.275,coverage_cmap(q)[:3])
+    label('Белый туман — есть связь', .022, .317, 9, '#5E627D')
+    label('Без тумана — связи нет внутри слоя', .022, .290, 8, '#5E627D')
+    label('Вне слоя данных — состояние неизвестно', .022, .265, 8, '#5E627D')
     label('Синтетический слой 100 м AGL  •  V — скрыть', .022, .190, 8, '#5E627D')
-    label('Без заливки — нет данных о покрытии', .022, .170, 8, '#5E627D')
     state = dict(playing=False, timer=False, follow=False, wall=perf_counter(), time_scale=1.,
                  busy=False,
                  accumulator=0., hud_time=-1., trail_time=0., camera_ref=sim.reference.copy(),
