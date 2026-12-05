@@ -15,8 +15,9 @@ class IntegrationTests(unittest.TestCase):
                                            off_screen=True, cellular_sim=True)
         try:
             self.assertFalse(any('synthetic' in name for name in scene.renderer.actors))
-            self.assertIn('weak_signal_area', scene.renderer.actors)
-            self.assertIn('no_signal_area', scene.renderer.actors)
+            self.assertIn('coverage_area', scene.renderer.actors)
+            self.assertEqual(len(scene._coverage_field.samples), 5140)
+            self.assertNotIn('simulated_signal_gap', scene.renderer.actors)
             center = scene._zone_center
             outer = scene._zone_wind(center[0]+15000, center[1], center[2], 60)
             inner = scene._zone_wind(*center, 60)

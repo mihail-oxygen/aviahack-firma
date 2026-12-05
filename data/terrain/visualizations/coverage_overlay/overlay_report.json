@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "height_agl_m": 100.0,
+  "display_offset_m": 35.0,
+  "rendering": "real DEM elevation plus display offset; synthetic statuses unchanged",
+  "coverage_recomputed": false,
+  "counts": {
+    "coverage": {
+      "total": 109117,
+      "outside_dem": 103977,
+      "outside_district": 0,
+      "nodata": 0,
+      "displayed": 5140
+    },
+    "reference": {
+      "total": 13,
+      "outside_dem": 13,
+      "outside_district": 0,
+      "nodata": 0,
+      "displayed": 0
+    }
+  },
+  "sources": {
+    "coverage": {
+      "file": "data/synthetic/connectivity/synthetic_coverage.jsonl.gz",
+      "sha256": "14d00c3abcab63d78fdc0ba824084b225177497051011404eea7bfdcfe933813"
+    },
+    "reference": {
+      "file": "data/synthetic/connectivity/reference_points_kobyaysky.geojson",
+      "sha256": "268e94bcd3d66f8daa924a6aaaff738e0602ead8a42d1ad37fcc294029e71dd4"
+    },
+    "dem": {
+      "file": "data/terrain/raw/Copernicus_DSM_COG_10_N65_00_E130_00_DEM.tif",
+      "sha256": "39e4c054ed67c0b6c6be3f6aa7c97ac2ab0e9687b1d8b2c36a79326c07b4c4f5"
+    },
+    "district_boundary": {
+      "file": "coverage/data/kobyaysky_boundary.geojson",
+      "sha256": "00591fd274dbd8e961848e572549aad7fbfcb1ab62258d2052a4b8e00506a9ab"
+    }
+  },
+  "display_z_reference": "DEM elevation; vertical datum unverified; display only",
+  "limitations": [
+    "Synthetic coverage was computed on artificial terrain, not this DEM.",
+    "Reference points have unknown coverage. Absence of samples is unknown, not unavailable.",
+    "AGL selects an existing dataset layer; display offset is not aircraft altitude."
+  ],
+  "local_crs": "+proj=aeqd +lat_0=65.50013888888888 +lon_0=130.49972222222223 +datum=WGS84 +units=m +no_defs +type=crs",
+  "dem_bounds": {
+    "left": 129.99972222222223,
+    "bottom": 65.00013888888888,
+    "right": 130.99972222222223,
+    "top": 66.00013888888888
+  },
+  "status_counts": {
+    "unavailable": 3385,
+    "degraded": 1251,
+    "available": 504
+  }
+}

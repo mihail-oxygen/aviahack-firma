@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from archived_wind import ArchivedWind  # noqa: E402
 from cellular_sim import CellularSimulation  # noqa: E402
+from coverage_field import PointCoverage  # noqa: E402
 
 DT_S = 0.02
 GOAL_TOLERANCE_M = 10.
@@ -53,9 +54,7 @@ def environment(points):
     zone_radius = 7000.
     fade_width = 4000.
 
-    def signal_quality(x, y):
-        distance = np.hypot(x - zone_center[0], y - zone_center[1])
-        return float(np.clip((distance - zone_radius) / fade_width, 0., 1.))
+    signal_quality = PointCoverage()
 
     def gnss_available(x, y):
         return bool(np.hypot(x - zone_center[0] - 1000., y - zone_center[1]) >= 4500.)
@@ -74,8 +73,9 @@ def environment(points):
         route_csv='data/routes/route.csv',
         planned_length_m=float(distances[-1]),
         zone_center_xyz_m=[float(v) for v in zone_center],
-        cellular_radius_m=zone_radius,
-        cellular_fade_width_m=fade_width,
+        cellular_coverage_source='data/terrain/visualizations/coverage_overlay/coverage_on_terrain.geojson',
+        cellular_layer_agl_m=100.,
+        cellular_interpolation_radius_m=signal_quality.radius,
         gnss_center_offset_east_m=1000.,
         gnss_radius_m=4500.,
         wind='ArchivedWind(truth=True) with the cellular_view spatial amplification; '
@@ -242,7 +242,7 @@ def write_description(path, description, flights):
         f'- Допуск цели: {description["goal_tolerance_m"]:.1f} м по горизонтали. Это существующий порог включения коррекции `enter_threshold_m`.',
         f'- Шаг записи и интегрирования: {description["sample_dt_s"]:.2f} с.',
         f'- Центр зоны связи, локальные XYZ, м: {description["zone_center_xyz_m"]}.',
-        f'- Радиус отсутствия сотовой связи: {description["cellular_radius_m"]:.0f} м. Ширина ослабления: {description["cellular_fade_width_m"]:.0f} м.',
+        f'- Сотовое покрытие: {description.get("cellular_coverage_source", "исторический круговой сценарий")}; синтетический слой {description.get("cellular_layer_agl_m", 100.):.0f} м AGL. Радиус локальной интерполяции: {description.get("cellular_interpolation_radius_m", 1500.):.0f} м.',
         f'- GNSS отсутствует внутри круга радиусом {description["gnss_radius_m"]:.0f} м, центр смещён на {description["gnss_center_offset_east_m"]:.0f} м к востоку от центра зоны связи.',
         f'- Ветер: {description["wind"]}.',
         '- Вертикальная скорость в модели равна нулю. Высота Z — высота планового маршрута в текущем параметре пути, а не интеграл вертикальной скорости.',

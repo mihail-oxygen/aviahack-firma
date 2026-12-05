@@ -7,6 +7,7 @@ import numpy as np
 import pyvista as pv
 from cellular_sim import CellularSimulation
 from archived_wind import ArchivedWind
+from coverage_field import PointCoverage
 
 
 def attach_cellular_simulation(plotter, points):
@@ -19,9 +20,8 @@ def attach_cellular_simulation(plotter, points):
     zone_center = np.array([np.interp(distances[-1]*.45, distances, points[:, axis]) for axis in range(3)])
     zone_radius = 7000.
     fade_width = 4000.
-    def signal_quality(x, y):
-        distance = np.hypot(x-zone_center[0], y-zone_center[1])
-        return float(np.clip((distance-zone_radius)/fade_width, 0., 1.))
+    coverage = PointCoverage()
+    signal_quality = coverage
     def gnss_available(x, y):
         return bool(np.hypot(x-zone_center[0]-1000., y-zone_center[1]) >= 4500.)
     def actual_wind(x, y, z, t):
@@ -39,33 +39,39 @@ def attach_cellular_simulation(plotter, points):
                              measurement_noise_m=.8,
                              wind_measurement_noise_mps=.6, control_mode=control_mode,
                              goal_tolerance_m=10.)
+    sim.signal_level = coverage(*sim.position[:2])
     ink, orange, teal = '#203648', '#F46B32', '#087EA4'
     font_file = 'C:/Windows/Fonts/segoeui.ttf' if os.path.exists('C:/Windows/Fonts/segoeui.ttf') else None
     plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=5, lighting=False,
                      name='planned_route', pickable=False)
-    zone = pv.Cylinder(center=(zone_center[0],zone_center[1],1300), direction=(0,0,1),
-                       radius=zone_radius, height=1800, capping=False, resolution=64)
-    plotter.add_mesh(zone, color='#D24848', opacity=.12, name='simulated_signal_gap', pickable=False)
     angles=np.linspace(0,2*np.pi,129)
-    for radius, color, width, name in [
-        (zone_radius, '#D24848', 5, 'signal_gap_boundary'),
-        (zone_radius+fade_width, '#E6A23C', 4, 'weak_signal_boundary')]:
-        ring=np.column_stack((zone_center[0]+radius*np.cos(angles),
-                              zone_center[1]+radius*np.sin(angles),
-                              np.full_like(angles,zone_center[2]+20)))
-        plotter.add_mesh(pv.lines_from_points(ring), color=color, line_width=width,
-                         name=name, pickable=False)
+    terrain = plotter.renderer.actors['terrain'].mapper.dataset
+    dimensions = terrain.dimensions
+    overlay = terrain.extract_subset((0,dimensions[0]-1,0,dimensions[1]-1,0,0), rate=(1,1,1))
+    overlay.points[:,2] += 18.
+    quality = [coverage.quality(*p[:2]) for p in overlay.points]
+    overlay['Signal quality'] = np.array([np.nan if q is None else q for q in quality])
+    # Transparent interpolated layer follows the real DEM; height colours remain underneath.
+    from matplotlib.colors import LinearSegmentedColormap
+    coverage_cmap = LinearSegmentedColormap.from_list('coverage_quality',
+        [(0.,'#CF5263'),(.2,'#E4B04B'),(.5,'#42AC82'),(1.,'#168460')])
+    plotter.add_mesh(overlay, scalars='Signal quality', clim=(0.,1.),
+                     cmap=coverage_cmap, opacity=.4,
+                     nan_opacity=0., lighting=False, show_scalar_bar=False,
+                     name='coverage_area', pickable=False)
+    # Points retain their original per-node status; the area between them is an approximation.
+    for threshold,color,name in ((.01,'#B94A60','no_signal_boundary'),(.5,'#298D70','good_signal_boundary')):
+        contour = overlay.contour([threshold], scalars='Signal quality')
+        if contour.n_points:
+            plotter.add_mesh(contour,color=color,line_width=2,lighting=False,
+                             name=name,pickable=False)
+    plotter._coverage_field = coverage
+    plotter._coverage_overlay = overlay
     gnss_ring = np.column_stack((zone_center[0]+1000.+4500*np.cos(angles),
                                  zone_center[1]+4500*np.sin(angles),
                                  np.full_like(angles,zone_center[2]+30)))
     plotter.add_mesh(pv.lines_from_points(gnss_ring), color='#8A4FB0', line_width=4,
                      name='simulated_gnss_gap_boundary', pickable=False)
-    plotter.add_mesh(pv.Disc(inner=zone_radius, outer=zone_radius+fade_width,
-                             c_res=128, center=tuple(zone_center+[0,0,10]), normal=(0,0,1)),
-                     color='#E6A23C', opacity=.12, name='weak_signal_area', pickable=False)
-    plotter.add_mesh(pv.Disc(inner=0, outer=zone_radius, c_res=128,
-                             center=tuple(zone_center+[0,0,10]), normal=(0,0,1)),
-                     color='#D24848', opacity=.12, name='no_signal_area', pickable=False)
     normals = np.column_stack((-sim.tangents[:, 1], sim.tangents[:, 0], np.zeros(len(points))))
     corridors = [pv.lines_from_points(points+side*sim.enter_threshold*normals) for side in (-1, 1)]
     for i, mesh in enumerate(corridors):
@@ -132,8 +138,12 @@ def attach_cellular_simulation(plotter, points):
             for prop in (height_bar.GetTitleTextProperty(), height_bar.GetLabelTextProperty()):
                 prop.SetFontFamily(4)
                 prop.SetFontFile(font_file)
-    label('Красный — нет сотовой связи   •   Фиолетовый — нет GNSS',
-          .30, .166, 9, '#597080')
+    label('Связь: зелёный — есть · жёлтый — слабая · красный — нет · без слоя — неизвестно',
+          .30, .166, 8, '#597080')
+    label('Синтетическое покрытие · слой 100 м AGL · V — скрыть/показать',
+          .29, .775, 9, '#597080')
+    label('Фиолетовый контур — отдельный сценарий потери GNSS',
+          .29, .748, 9, '#597080')
     state = dict(playing=False, timer=False, follow=False, wall=perf_counter(), time_scale=1.,
                  busy=False,
                  accumulator=0., hud_time=-1., trail_time=0., camera_ref=sim.reference.copy(),
@@ -185,7 +195,7 @@ def attach_cellular_simulation(plotter, points):
                 f'До цели                         {np.linalg.norm(sim.actual_xy-sim.planned_goal[:2])/1000:.2f} км\n'
                 f'Цель достигнута            {"Да" if sim.goal_reached else "Нет"}\n\n'
                 'СВЯЗЬ И УПРАВЛЕНИЕ\n'
-                f'Сотовый сигнал             {sim.signal_level*100:.0f} %\n'
+                f'Сотовый сигнал             {"Нет данных" if coverage.quality(*sim.position[:2]) is None else str(round(sim.signal_level*100))+" %"}\n'
                 f'GNSS                             {"Доступен" if sim.gnss_up else "Нет (ИНС)"}\n'
                 f'Боковая команда            {sim.command:+.1f} м/с\n'
                 f'Пакетов телеметрии       {sim.sent}\n'
@@ -198,7 +208,8 @@ def attach_cellular_simulation(plotter, points):
             hud_values.SetInput('\n'.join(row[1] if len(row) > 1 else '' for row in rows))
             status_badge.SetInput(('ПАУЗА' if not state['playing'] else 'ПОЛЁТ') +
                                   ('  /  ПРЕДЕЛ КОРРЕКЦИИ' if saturated else '') +
-                                  ('  /  НЕТ СОТОВОЙ СВЯЗИ' if not sim.link_up else ''))
+                                  ('  /  ПОКРЫТИЕ НЕИЗВЕСТНО' if coverage.quality(*sim.position[:2]) is None else
+                                   '  /  НЕТ СОТОВОЙ СВЯЗИ' if sim.signal_level <= 0 else ''))
             status_badge.GetTextProperty().SetColor(pv.Color('#BA4B32' if saturated else teal).float_rgb)
         if render:
             plotter.render()
@@ -250,6 +261,7 @@ def attach_cellular_simulation(plotter, points):
         if not value:
             return
         sim.reset()
+        sim.signal_level = coverage(*sim.position[:2])
         state.update(wall=perf_counter(), accumulator=0., hud_time=-1., trail_time=0.,
                      previous=sim.position.copy(), previous_ref=sim.reference.copy())
         history.clear()
@@ -337,6 +349,14 @@ def attach_cellular_simulation(plotter, points):
         buttons['follow'].GetRepresentation().SetState(0)
         refresh()
 
+    coverage_state = {'visible': True}
+    def toggle_coverage():
+        coverage_state['visible'] = not coverage_state['visible']
+        for name in ('coverage_area','no_signal_boundary','good_signal_boundary'):
+            actor = plotter.renderer.actors.get(name)
+            if actor is not None: actor.SetVisibility(coverage_state['visible'])
+        plotter.render()
+    plotter.add_key_event('v', toggle_coverage)
     plotter.add_key_event('space', toggle)
     # PyVista reserves Up/Down for zoom; the wheel remains the zoom control.
     for key in ('Up', 'Down'):
