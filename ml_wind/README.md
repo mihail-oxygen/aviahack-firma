@@ -34,3 +34,5 @@ field = model.freeze(history_uv, '2025-01-01T00:00:00Z', 65.5, 130.5)
 Источники: [описание набора проекта](../data/processed/wind_dataset.md), [Ridge](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html), [CatBoost MultiRMSE](https://catboost.ai/docs/en/concepts/loss-functions-multiregression), [формат модели CatBoost](https://catboost.ai/docs/en/concepts/python-reference_catboostregressor_save_model).
 
 Полное сравнение качества и затрат: [COST_COMPARISON.md](COST_COMPARISON.md). Воспроизведение: `python -B -m ml_wind.compare_cost`. Скрипт сохраняет `artifacts/comparison_cost.json`; энергию оценивает только по явно заданной мощности, не измеряет её.
+
+Сравнение отклонений в 64 полётах: [FLIGHT_COMPARISON.md](FLIGHT_COMPARISON.md). Запуск: `python -B -m ml_wind.compare_flights`. Основной режим hold и условная линейная чувствительность показаны отдельно; улучшения относительно базового автопилота в этом сценарии не получено.
