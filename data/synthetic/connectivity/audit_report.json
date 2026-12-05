@@ -21,7 +21,11 @@
     "passed": 20,
     "runtime": "clean Python 3.14",
     "state_height_combinations": 15,
-    "point_recalculations": 95
+    "point_recalculations": 95,
+    "runtimes_passed": [
+      "clean Windows Python 3.12",
+      "clean Windows Python 3.14"
+    ]
   },
   "handoff_improvements": [
     "full_payload_hash_verification_by_default",
@@ -43,5 +47,6 @@
     "receiver_tests_passed": 20,
     "runtime": "clean Python 3.14",
     "source_vendor_used": false
-  }
+  },
+  "reader_commit": "2a76225"
 }
