@@ -1,40 +1,42 @@
-# Загрузка и проверка данных
+# Загрузка, визуализация и проверка данных
 
-`data_pipeline.py` работает на Python 3.10+ без дополнительных библиотек. Скрипт не устанавливает программы. CSV — обычная таблица: первая строка содержит названия колонок, остальные строки содержат записи. Все файлы записываются в UTF-8. Исходные ответы сервиса остаются в JSON — это текстовый формат, который позволяет сохранить структуру ответа без потерь.
+Команды запускаются из корня проекта установленным Python (`python` либо `py -3` в Windows). Для графики и геоданных установить зависимости соответствующего модуля; универсального окружения для всех веток пока нет. Пути конкретного компьютера не являются инструкцией установки.
 
-Применён проектный Skill [hack-backend](../.agents/skills/hack-backend/SKILL.md).
+## Актуальные инструменты main
 
-## Запуск в PowerShell
+| Задача | Инструмент и инструкция |
+| --- | --- |
+| 3D-рельеф, показ XYZ CSV | `visualize_terrain.py`; [контракт координат и запуск](../data/terrain/README.md). |
+| Покрытие поверх реального DEM | `visualize_terrain_coverage.py`; [инструкция и ограничения](../docs/COVERAGE_ON_TERRAIN.md). |
+| Синтетическая сеть района, адаптер и экспорт | Пакет `coverage/`; [передача датасета](../docs/DATASET_HANDOFF.md). |
+| Часовой ветер ERA5 | `wind_pipeline.py`; `--offline` строит таблицу из сохранённых raw JSON. |
+| Короткие записи ветра 10 Гц | `high_frequency_wind_pipeline.py`; `--help` показывает явные режимы загрузки. Длинный набор 1 Гц описан [отдельно](../data/processed/high_frequency_wind_1hz.md). |
+| Сводка замороженных симуляций | `summarize_simulation.py`; [исходный протокол](../data/processed/simulation_comparison/README.md). Скрипт не запускает новые рейсы. |
+| Первоначальные погода/пункты/заявки | `data_pipeline.py`, `nominatim_pipeline.py`; контракты ниже. Сохранённые старые четыре точки около 61° N не являются текущей географией демонстрации. |
 
-В текущей среде Python доступен по следующему пути:
+Приложение с планировщиком и полётной симуляцией находится в отдельной ветке, см. [архитектуру и версии](../docs/ARCHITECTURE.md).
 
-```powershell
-$taskPython = 'C:/Users/asus/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe'
-& $taskPython scripts/data_pipeline.py --help
+## Команды и географический охват
+
+```cmd
+python scripts/data_pipeline.py --help
+python scripts/nominatim_pipeline.py --help
+python scripts/wind_pipeline.py --help
+python scripts/high_frequency_wind_pipeline.py --help
+python scripts/visualize_terrain_coverage.py --help
 ```
 
-На другом компьютере с установленным Python вместо `& $taskPython` можно использовать `py -3` или `python`. Последовательность ниже показывает контракт команд; сама инструкция не означает, что загрузка уже выполнена. Данные и итоговые пути выбирает аналитик. Сетевые запросы требуют доступа к публичным API.
+Сетевые команды выполняются явно; запуск справки не загружает данные. Для новой выгрузки Кобяйского района используется **OSM relation 1399832**, а не старый Хангаласский район. Не смешивать её со старыми исходниками:
 
-```powershell
-& $taskPython scripts/data_pipeline.py fetch-settlements --osm-relation 1399817 --output-dir data/raw/osm
-& $taskPython scripts/data_pipeline.py normalize-settlements --input-dir data/raw/osm --output data/processed/settlements.csv
-& $taskPython scripts/data_pipeline.py validate --kind settlements --input data/processed/settlements.csv
-& $taskPython scripts/data_pipeline.py fetch-weather --points data/processed/weather_points.csv --output-dir data/raw/weather
-& $taskPython scripts/data_pipeline.py normalize-weather --input-dir data/raw/weather --output data/processed/weather.csv
-& $taskPython scripts/data_pipeline.py validate --kind weather --input data/processed/weather.csv
-& $taskPython scripts/data_pipeline.py generate-requests --settlements data/processed/settlements.csv --output data/synthetic/synthetic_requests.csv --seed 42 --count 500
-& $taskPython scripts/data_pipeline.py validate --kind requests --input data/synthetic/synthetic_requests.csv --settlements data/processed/settlements.csv
+```cmd
+python scripts/data_pipeline.py fetch-settlements --osm-relation 1399832 --output-dir data/raw/kobyaysky_osm
+python scripts/data_pipeline.py normalize-settlements --input-dir data/raw/kobyaysky_osm --output data/processed/kobyaysky_settlements.csv
+python scripts/data_pipeline.py validate --kind settlements --input data/processed/kobyaysky_settlements.csv
 ```
 
-`--osm-relation` выбирает область OpenStreetMap по её идентификатору. Вместо него можно передать `--bbox "60.5,124.5,62.1,130.4"` — прямоугольник в порядке юг, запад, север, восток. Прямоугольник может захватить соседние территории. Числа в примере bbox обозначают только формат, границы нужно подтвердить отдельно. Overpass использует производную область relation; она может отсутствовать или отставать от правок OSM. Учитываются именованные `city`, `town`, `village`, `hamlet`. Полнота OSM не гарантируется.
+Это инструкция новой загрузки, не утверждение о её выполнении. Overpass может быть недоступен или неполон; центры OSM-объектов не являются проверенными посадочными площадками. `--bbox` задаётся как юг, запад, север, восток и сам по себе не отсекает соседние районы по административной границе.
 
-Перед загрузкой погоды нужно явно перечислить точки в CSV с **точным** порядком колонок:
-
-```csv
-point_id,name,latitude,longitude
-```
-
-Координаты должен подтвердить аналитик по источнику. `point_id` — уникальный идентификатор из латинских букв, цифр, `_` и `-`. Автоматического выбора региона или замены координат нет. Запрос отправляется отдельно для каждой строки таблицы.
+Для `fetch-weather --points` аналитик предоставляет CSV с точным заголовком `point_id,name,latitude,longitude` и проверяет координаты по источнику. `data_pipeline.py` получает только исторический 2025 год; текущий многолетний ветер строится другим `wind_pipeline.py`. Старые `weather_points.csv` не использовать автоматически для новой территории. Новые выгрузки сохранять отдельно, не перезаписывая исторические входы исследований.
 
 ## Контракты таблиц
 
@@ -52,14 +54,12 @@ point_id,name,latitude,longitude
 
 Для воспроизводимого пути Nominatim предусмотрен отдельный `nominatim_pipeline.py`. Он запускается явно, без автоматического переключения после ошибки Overpass. Команды `fetch` выполняйте **последовательно**: скрипт ждёт 1.1 секунды перед запросом, но не координирует параллельные процессы. Не повторяйте загрузку уже сохранённых ответов; скрипт запрещает их перезапись. Передавайте только общедоступные названия мест, без персональных адресов.
 
-```powershell
-& $taskPython -B scripts/nominatim_pipeline.py fetch --query 'Khangalassky District, Russia' --polygon --output data/raw/geography/nominatim_district.json
-& $taskPython -B scripts/nominatim_pipeline.py fetch --query 'Pokrovsk, Sakha, Russia' --output data/raw/geography/nominatim_pokrovsk.json
-& $taskPython -B scripts/nominatim_pipeline.py fetch --query 'Mokhsogollokh, Russia' --output data/raw/geography/nominatim_mokhsogollokh.json
-& $taskPython -B scripts/nominatim_pipeline.py fetch --query 'Bulgunnyakhtakh, Russia' --output data/raw/geography/nominatim_bulgunnyakhtakh.json
-& $taskPython -B scripts/nominatim_pipeline.py fetch --query 'Tit-Ary, Khangalassky District, Russia' --output data/raw/geography/nominatim_tit_ary.json
-& $taskPython -B scripts/nominatim_pipeline.py normalize --input-dir data/raw/geography --point-ids pokrovsk,mokhsogollokh,bulgunnyakhtakh,tit_ary --output-settlements data/processed/settlements_reproduced.csv --output-points data/processed/weather_points_reproduced.csv --output-report data/processed/geography_reproduced.json
+```cmd
+python scripts/nominatim_pipeline.py fetch --help
+python scripts/nominatim_pipeline.py normalize --help
 ```
+
+Прежние запросы Покровска, Мохсоголлоха, Булгунняхтаха и Тит-Ары относятся к историческому Хангаласскому набору. Для Кобяйского района названия и выбранную границу нужно задавать и проверять заново.
 
 Нормализация проверяет SHA-256 и длину исходных файлов по каждому `.provenance.json`, требует ровно одно совпадение по каждой именованной точке, совпадение `address.county` с названием района и попадание координат в сохранённую границу района. Поддержаны Polygon/MultiPolygon с исключением внутренних отверстий; для границ через меридиан ±180° проверка отказывает. Полученные таблицы сохраняют порядок `--point-ids` и точность координат исходных строк. Четыре выбранных пункта — небольшой набор опорных точек, а не полный перечень населённых пунктов улуса. Для ручных ранее сохранённых ответов поддержан формат provenance с `url`, `http_status=200`, `sha256`, `bytes`; новые загрузки также записывают явный статус и атрибуцию.
 
@@ -70,9 +70,9 @@ point_id,name,latitude,longitude
 ```powershell
 $replicaDir = Join-Path $env:TEMP ('yakutia-repro-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $replicaDir | Out-Null
-& $taskPython -B scripts/nominatim_pipeline.py normalize --input-dir data/raw/geography --point-ids pokrovsk,mokhsogollokh,bulgunnyakhtakh,tit_ary --output-settlements (Join-Path $replicaDir 'settlements.csv') --output-points (Join-Path $replicaDir 'weather_points.csv') --output-report (Join-Path $replicaDir 'geography.json')
-& $taskPython -B scripts/data_pipeline.py normalize-weather --input-dir data/raw/weather --output (Join-Path $replicaDir 'weather.csv')
-& $taskPython -B scripts/data_pipeline.py generate-requests --settlements (Join-Path $replicaDir 'settlements.csv') --output (Join-Path $replicaDir 'requests.csv') --seed 42 --count 500
+python -B scripts/nominatim_pipeline.py normalize --input-dir data/raw/geography --point-ids pokrovsk,mokhsogollokh,bulgunnyakhtakh,tit_ary --output-settlements (Join-Path $replicaDir 'settlements.csv') --output-points (Join-Path $replicaDir 'weather_points.csv') --output-report (Join-Path $replicaDir 'geography.json')
+python -B scripts/data_pipeline.py normalize-weather --input-dir data/raw/weather --output (Join-Path $replicaDir 'weather.csv')
+python -B scripts/data_pipeline.py generate-requests --settlements (Join-Path $replicaDir 'settlements.csv') --output (Join-Path $replicaDir 'requests.csv') --seed 42 --count 500
 foreach ($name in @('settlements.csv','weather_points.csv','weather.csv','requests.csv')) {
     $canonical = if ($name -eq 'requests.csv') { Join-Path 'data/synthetic' $name } else { Join-Path 'data/processed' $name }
     (Get-FileHash -Algorithm SHA256 $canonical).Hash -eq (Get-FileHash -Algorithm SHA256 (Join-Path $replicaDir $name)).Hash
@@ -100,7 +100,7 @@ foreach ($name in @('settlements.csv','weather_points.csv','weather.csv','reques
 Офлайн-тесты создают только временные файлы и подменяют сеть тестовыми ответами. Они проверяют преобразования и отказ при ошибках, но не доступность внешних сервисов:
 
 ```powershell
-& $taskPython -m unittest discover -s scripts -p 'test_*.py' -v
+python -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api): поддерживаемые переменные и модель ERA5.
