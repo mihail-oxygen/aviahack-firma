@@ -75,7 +75,38 @@ def calculate_scenario(raw: Mapping[str, object]) -> dict[str, int | float | boo
     }
 
 
-def calculate_all(assumptions: Mapping[str, object]) -> dict[str, object]:
+def scenarios_with_route_metrics(
+    assumptions: Mapping[str, object], route_metrics: Mapping[str, object] | None = None
+) -> dict[str, dict[str, object]]:
+    """Overlay measured scenario route lengths (metres), leaving assumptions untouched."""
+    scenarios = assumptions["scenarios"]
+    if route_metrics is None:
+        return {name: dict(raw) for name, raw in scenarios.items()}
+    if (not isinstance(route_metrics, Mapping) or
+            type(route_metrics.get("schema_version")) is not int or
+            route_metrics["schema_version"] != 1 or
+            set(route_metrics) != {"schema_version", "scenarios"}):
+        raise ValueError("route metrics need schema_version 1 and scenarios")
+    supplied = route_metrics["scenarios"]
+    if not isinstance(supplied, Mapping) or set(supplied) != set(scenarios):
+        raise ValueError("route metrics must cover exactly the assumption scenarios")
+    result = {}
+    for name, raw in scenarios.items():
+        metric = supplied[name]
+        if not isinstance(metric, Mapping) or set(metric) != {"distance_before_m", "distance_after_m"}:
+            raise ValueError(f"{name}: expected distance_before_m and distance_after_m")
+        before = _number(metric["distance_before_m"], "distance_before_m")
+        after = _number(metric["distance_after_m"], "distance_after_m")
+        if before < 0 or after < 0:
+            raise ValueError("route distances cannot be negative")
+        result[name] = dict(raw)
+        result[name]["distance_before_km"] = before / 1000
+        result[name]["distance_after_km"] = after / 1000
+    return result
+
+
+def calculate_all(assumptions: Mapping[str, object], *,
+                  route_metrics: Mapping[str, object] | None = None) -> dict[str, object]:
     if (not isinstance(assumptions, Mapping) or
             type(assumptions.get("schema_version")) is not int or
             assumptions["schema_version"] != 1):
@@ -90,7 +121,8 @@ def calculate_all(assumptions: Mapping[str, object]) -> dict[str, object]:
     return {
         "schema_version": 1,
         "currency": "RUB",
-        "scenarios": {name: calculate_scenario(raw) for name, raw in scenarios.items()},
+        "scenarios": {name: calculate_scenario(raw) for name, raw in
+                      scenarios_with_route_metrics(assumptions, route_metrics).items()},
     }
 
 
@@ -98,11 +130,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assumptions", type=Path, default=HERE / "assumptions.json")
     parser.add_argument("--output", type=Path, default=HERE / "results.json")
+    parser.add_argument("--route-metrics", type=Path,
+                        help="optional simulation route lengths, metres, per scenario (JSON)")
     args = parser.parse_args()
     try:
         with args.assumptions.open("r", encoding="utf-8") as source:
             assumptions = json.load(source, parse_float=Decimal)
-        results = calculate_all(assumptions)
+        route_metrics = None
+        if args.route_metrics:
+            with args.route_metrics.open("r", encoding="utf-8") as source:
+                route_metrics = json.load(source, parse_float=Decimal)
+        results = calculate_all(assumptions, route_metrics=route_metrics)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except (OSError, ValueError, json.JSONDecodeError) as exc:
