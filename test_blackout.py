@@ -11,7 +11,17 @@ class BlackoutTests(unittest.TestCase):
         p = (0., 0., 1500.)
         np.testing.assert_allclose(prior(*p, 0), prior(*p, 3500))
         self.assertGreater(np.linalg.norm(truth(*p, 3500)-prior(*p, 3500)), 1.)
-        np.testing.assert_allclose(truth(*p, 0), prior(*p, 0))
+        self.assertAlmostEqual(np.linalg.norm(truth(*p, 0)), 5., places=6)
+        self.assertGreater(np.dot(truth(*p, 0), prior(*p, 0)), 0.)
+
+    def test_prescribed_wind_speed_is_smooth_and_bounded(self):
+        wind = ArchivedWind(truth=True)
+        p = (0., 0., 1500.)
+        self.assertAlmostEqual(np.linalg.norm(wind(*p, 60)), 10., places=6)
+        self.assertAlmostEqual(np.linalg.norm(wind(*p, 180)), 0., places=6)
+        samples = [wind(*p, t) for t in np.arange(0, 481, .5)]
+        self.assertTrue(all(np.linalg.norm(v) <= 10.+1e-8 for v in samples))
+        self.assertLess(max(np.linalg.norm(b-a) for a,b in zip(samples, samples[1:])), .1)
 
     def test_no_network_packets_inside_zone_but_onboard_corrects(self):
         def link(x, y): return not (100 < x < 300)
