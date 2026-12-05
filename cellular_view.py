@@ -112,6 +112,7 @@ def attach_cellular_simulation(plotter, points):
                 f'Route distance: {sim.distance/1000:.2f} km\n'
                 f'Ground speed: {np.linalg.norm(sim.ground_velocity)*3.6:.1f} km/h\n'
                 f'Airspeed: {np.linalg.norm(sim.air_velocity)*3.6:.1f} km/h\n'
+                f'Wind speed: {np.linalg.norm(sim.wind_vector):.1f} m/s\n'
                 f'Wind east: {sim.wind_vector[0]:+.1f} m/s\n'
                 f'Wind north: {sim.wind_vector[1]:+.1f} m/s\n'
                 f'Route error: {sim.error:+.2f} m\n'
