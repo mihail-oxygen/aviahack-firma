@@ -76,6 +76,7 @@ class CellularSimulation:
         self.link_transitions = []
         self.air_velocity = np.r_[self.tangent, 0.]*self.speed
         self.ground_velocity = self.air_velocity.copy()
+        self.actual_xy = self.points[0, :2].copy()
 
     @property
     def reference(self):
@@ -93,7 +94,7 @@ class CellularSimulation:
 
     @property
     def position(self):
-        return self.reference + self.normal*self.error
+        return np.r_[self.actual_xy, self.reference[2]]
 
     @property
     def finished(self):
@@ -155,12 +156,24 @@ class CellularSimulation:
                 # Only delivered telemetry informs this finite, timed plan.
                 # The hidden future wind field is never read by the controller.
                 schedule = []
-                for seconds in range(0, 421, 30):
+                predicted_error = self.measured_error
+                predicted_error_60s = predicted_error
+                predicted_applied = self.applied_correction
+                plan_gain = min(self.gain, .08)
+                for seconds in range(0, 421, 5):
                     predicted_wind = self.estimated_crosswind + self.estimated_crosswind_slope*min(seconds, 45)
-                    lateral = float(np.clip(-predicted_wind, -self.max_correction, self.max_correction))
+                    lateral = float(np.clip(-predicted_wind-plan_gain*predicted_error,
+                                            -self.max_correction, self.max_correction))
+                    if seconds == 0:
+                        lateral = self.command
                     schedule.append((seconds, lateral))
+                    predicted_applied += float(np.clip(lateral-predicted_applied,
+                                                       -self.acceleration*5, self.acceleration*5))
+                    predicted_error += 5*(predicted_wind+predicted_applied)
+                    if seconds == 55:
+                        predicted_error_60s = predicted_error
                 plan = dict(issued_at=self.time, turn_schedule=schedule,
-                            predicted_error_60s=self.measured_error+60*(self.estimated_crosswind+schedule[2][1]))
+                            predicted_error_60s=predicted_error_60s)
                 self.instruction_sent_time = self.time
                 self.last_instruction_sent_time = self.time
                 self.instruction_queue.append((self.time+self.downlink/max(self.signal_level,.2), plan))
@@ -196,10 +209,18 @@ class CellularSimulation:
             change = np.clip(self.command-self.applied_correction, -self.acceleration*h, self.acceleration*h)
             self.applied_correction += float(change)
             forward = math.sqrt(max(0., self.speed**2-self.applied_correction**2))
-            self.air_velocity = tangent*forward+normal*self.applied_correction
+            desired = tangent*forward+normal*self.applied_correction
+            current_angle = math.atan2(self.air_velocity[1], self.air_velocity[0])
+            desired_angle = math.atan2(desired[1], desired[0])
+            delta_angle = math.atan2(math.sin(desired_angle-current_angle),
+                                     math.cos(desired_angle-current_angle))
+            max_angle = math.radians(6)*h
+            angle = current_angle+float(np.clip(delta_angle, -max_angle, max_angle))
+            self.air_velocity = np.array([self.speed*math.cos(angle), self.speed*math.sin(angle), 0.])
             self.ground_velocity = self.air_velocity+vector
-            self.error += float(np.dot(self.ground_velocity, normal))*h
+            self.actual_xy += self.ground_velocity[:2]*h
             self.distance = min(self.cumulative[-1], self.distance+max(0., float(np.dot(self.ground_velocity, tangent)))*h)
+            self.error = float(np.dot(self.actual_xy-self.reference[:2], self.normal[:2]))
             if self.time + 1e-9 >= self.next_telemetry:
                 packet = dict(error=self.error+self.rng.normal(0, self.noise),
                               air_velocity=self.air_velocity.copy(), ground_velocity=self.ground_velocity.copy(),
