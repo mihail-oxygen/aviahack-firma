@@ -36,6 +36,6 @@ def main():
    if stage.exists():shutil.rmtree(stage)
  pointer={'snapshot':dest.name,'geojson':dest.name+'/points.geojson','manifest':dest.name+'/manifest.json','boundary':dest.name+'/boundary.geojson'}
  temp=out/'latest.json.tmp';temp.write_text(json.dumps(pointer),encoding='utf-8');os.replace(temp,out/'latest.json')
- target=ROOT/'data/coverage/cells_and_sites_full_source.geojson';target.write_bytes(payload)
+ target=ROOT/'data/processed/communication_points_reference.geojson';target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(payload)
  print(json.dumps({'total':len(data['features']),'inside_district':sum(f['properties']['within_project_district'] for f in data['features']),'counts':counts,'file':str(target)}))
 if __name__=='__main__':main()

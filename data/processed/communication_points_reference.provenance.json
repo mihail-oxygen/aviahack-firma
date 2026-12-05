@@ -1,0 +1,27 @@
+{
+  "file": "communication_points_reference.geojson",
+  "sha256": "01f31e6e057e9bbbc94149810ada4877b8a3b9b24b4af979a91eff62accb3365",
+  "counts": {
+    "cell_estimates": 7854,
+    "telecom_candidates": 5,
+    "total": 7859,
+    "inside_kobyaysky": 13
+  },
+  "purpose": "Full original reference layer; calculation area remains Kobyaysky district",
+  "coverage_semantics": "Points are not measured availability or coverage polygons",
+  "sources": [
+    {
+      "name": "OpenCellID via ClickHouse",
+      "observations_through": "2020-06-18",
+      "url": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "name": "OpenStreetMap via Geofabrik",
+      "snapshot": "2026-12-03T23:00:51Z",
+      "url": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+      "license": "ODbL 1.0"
+    }
+  ],
+  "provenance": "Each feature retains source_layer, source_snapshot, source_attribution and within_project_district"
+}
