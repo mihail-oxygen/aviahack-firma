@@ -1,0 +1,58 @@
+{
+  "scenario": "12 km synthetic eastbound route; three fixed wind phases",
+  "methods": [
+    "autopilot",
+    "persistence",
+    "ema",
+    "kalman"
+  ],
+  "phases_s": [
+    0,
+    60,
+    120
+  ],
+  "selected_by": "lowest mean MAE; RMSE and endpoint tie-breakers",
+  "selected": "autopilot",
+  "summary": {
+    "autopilot": {
+      "mae_m": 2.3284012398549003,
+      "rmse_m": 2.8557466023649596,
+      "mean_cross_track_m": 1.0556313648866136,
+      "max_abs_cross_track_m": 6.844490024329925,
+      "endpoint_error_m": 2.452264251518265,
+      "total_compute_s": 16.438261400001164,
+      "prediction_compute_s": 0.0,
+      "peak_python_memory_kib": 70.34407552083333
+    },
+    "persistence": {
+      "mae_m": 4.419012642979706,
+      "rmse_m": 6.4571612633388815,
+      "mean_cross_track_m": 1.5164404082159002,
+      "max_abs_cross_track_m": 17.736593862661206,
+      "endpoint_error_m": 2.302130061036083,
+      "total_compute_s": 23.310827999999066,
+      "prediction_compute_s": 0.16804083333408926,
+      "peak_python_memory_kib": 91.5966796875
+    },
+    "ema": {
+      "mae_m": 4.348459633476523,
+      "rmse_m": 6.345953619856502,
+      "mean_cross_track_m": 1.2305701453010693,
+      "max_abs_cross_track_m": 17.699819022353026,
+      "endpoint_error_m": 2.34255845338615,
+      "total_compute_s": 15.04025093333136,
+      "prediction_compute_s": 0.10635973332682624,
+      "peak_python_memory_kib": 86.97786458333333
+    },
+    "kalman": {
+      "mae_m": 4.403132564713503,
+      "rmse_m": 6.456105178088386,
+      "mean_cross_track_m": 1.284580867163341,
+      "max_abs_cross_track_m": 18.079457462080406,
+      "endpoint_error_m": 2.3279769701257824,
+      "total_compute_s": 15.158531200002471,
+      "prediction_compute_s": 0.11938753333136749,
+      "peak_python_memory_kib": 86.77278645833333
+    }
+  }
+}
