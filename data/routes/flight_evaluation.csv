@@ -1,0 +1,6 @@
+wind_phase_s,route_km,endpoint_error_m,endpoint_error_m_per_km,final_cross_track_m,max_cross_track_m,mean_abs_cross_track_m,signal_losses,planned_steps
+0,94.761,426.46,4.5,3.83,746.57,131.19,1,67
+60,94.761,112.93,1.192,7.76,576.79,97.01,1,65
+120,94.761,498.86,5.264,-4.84,472.61,58.25,1,64
+180,94.761,632.74,6.677,-32.69,725.91,75.94,1,66
+240,94.761,391.16,4.128,4.83,928.08,179.18,1,67
