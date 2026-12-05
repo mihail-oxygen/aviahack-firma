@@ -17,7 +17,7 @@ from ml_wind.long_model import (
     features,
     sensor_vectors,
 )
-from ml_wind.long_train import iter_examples, load_split, write_report
+from ml_wind.long_train import evaluate, iter_examples, load_split, write_report
 
 
 class LongWindForecastTests(unittest.TestCase):
@@ -81,6 +81,21 @@ class LongWindForecastTests(unittest.TestCase):
                     segment[origins + horizon],
                 )
             self.assertTrue(np.all(latest[:, 0] < 1000) or np.all(latest[:, 0] >= 1000))
+
+    def test_no_forecast_baseline_predicts_zero_vector(self):
+        vectors = np.ones((100, 2), dtype=np.float32)
+        segments = np.zeros(100, dtype=np.int32)
+        metrics = evaluate(
+            vectors,
+            segments,
+            {"no_forecast": {"kind": "no_forecast", "parameter": None}},
+            np.zeros(36),
+            np.ones(36),
+        )
+        self.assertEqual(metrics["no_forecast"]["1"]["examples"], 11)
+        self.assertAlmostEqual(metrics["no_forecast"]["1"]["vector_component_mae_mps"], 1.)
+        self.assertIsNone(metrics["no_forecast"]["1"]["direction_circular_mae_deg"])
+        self.assertEqual(metrics["no_forecast"]["1"]["direction_examples"], 0)
 
     def test_loader_checks_manifest_hash_and_segment_gaps(self):
         with tempfile.TemporaryDirectory() as directory:

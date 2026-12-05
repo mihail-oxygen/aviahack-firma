@@ -13,48 +13,62 @@ The source is Koji Ito's *Turbulence Dataset* ([Zenodo DOI 10.5281/zenodo.179880
 | Validation | 2,527,853 | 2,240,208 |
 | Test | 2,528,254 | 2,127,640 |
 
-Train-only feature normalization was used. A Ridge model predicts four vector deltas from 36 causal features; alpha was selected on validation from `0.01, 0.1, 1, 10, 100` (`100` selected). Persistence, EMA, and Kalman parameters were separately selected using validation. The final test partition was evaluated once after selection. The result is not a random split: test is later in time than train and validation.
+Train-only feature normalization was used. A Ridge model predicts four vector deltas from 36 causal features; alpha was selected on validation from `0.01, 0.1, 1, 10, 100` (`100` selected). Persistence, EMA, and Kalman parameters were separately selected using validation. The zero-vector "no forecast" baseline was also scored. The final test partition was evaluated once after selection. The result is not a random split: test is later in time than train and validation. Previous ML models are excluded from this comparison because they were trained on different data and targets.
 
 Vector convention: `(-speed*cos(direction), -speed*sin(direction))`, matching the dataset's reported sensor-frame direction convention. These are not geographic wind components. Direction error is calculated only where the measured speed exceeds 0.1 m/s.
 
 ## Untouched test metrics
 
-MAE/RMSE are in m/s. Component MAE/RMSE average the absolute/squared errors across both vector components. Speed MAE is the absolute error in vector magnitude; direction MAE is circular degrees. Each horizon has 2,127,640 examples.
+MAE/RMSE are in m/s. Component MAE/RMSE average the absolute/squared errors across both vector components. Speed MAE is the absolute error in vector magnitude; direction MAE is circular degrees, computed only when both measured and predicted speeds exceed 0.1 m/s. Each horizon has 2,127,640 forecast examples. A direction error is undefined for the zero-vector baseline.
 
-| Horizon | Method | Vector-component MAE | Vector-component RMSE | Speed MAE | Direction MAE |
+| Horizon | Method | Component MAE | Component RMSE | Speed MAE | Direction MAE (deg) |
 |---:|---|---:|---:|---:|---:|
-| 1 s | Ridge | 0.1401 | 0.2913 | 0.1223 | **11.06°** |
-| 1 s | Persistence | 0.1412 | 0.3046 | **0.1138** | 11.13° |
-| 5 s | Ridge | 0.2451 | 0.4634 | 0.2442 | 19.96° |
-| 5 s | Persistence | 0.2554 | 0.5140 | **0.2254** | **19.95°** |
-| 10 s | Ridge | 0.2971 | 0.5343 | 0.3081 | 25.69° |
-| 10 s | Persistence | 0.3171 | 0.6147 | **0.2830** | **25.41°** |
-| 30 s | Ridge | 0.3706 | 0.6174 | 0.4004 | 37.50° |
-| 30 s | Persistence | 0.4220 | 0.7523 | **0.3760** | **37.16°** |
+| 1 s | Ridge (new) | **0.1401** | **0.2913** | 0.1223 | **10.887** |
+| 1 s | No forecast (zero vector) | 0.5234 | 0.8094 | 0.8287 | — |
+| 1 s | Persistence | 0.1412 | 0.3046 | **0.1138** | 11.029 |
+| 1 s | EMA (`alpha=0.5`) | 0.1469 | 0.3070 | 0.1273 | 11.326 |
+| 1 s | Kalman (`q=0.1`) | 0.1490 | 0.3101 | 0.1298 | 11.483 |
+| 5 s | Ridge (new) | **0.2451** | **0.4634** | 0.2442 | 19.433 |
+| 5 s | No forecast (zero vector) | 0.5234 | 0.8093 | 0.8287 | — |
+| 5 s | Persistence | 0.2554 | 0.5140 | 0.2254 | 19.678 |
+| 5 s | EMA (`alpha=0.5`) | 0.2477 | 0.4925 | **0.2240** | **19.180** |
+| 5 s | Kalman (`q=0.1`) | 0.2476 | 0.4916 | 0.2244 | 19.204 |
+| 10 s | Ridge (new) | **0.2971** | **0.5343** | 0.3081 | 24.870 |
+| 10 s | No forecast (zero vector) | 0.5234 | 0.8094 | 0.8287 | — |
+| 10 s | Persistence | 0.3171 | 0.6147 | 0.2830 | 25.048 |
+| 10 s | EMA (`alpha=0.5`) | 0.3068 | 0.5886 | 0.2789 | 24.469 |
+| 10 s | Kalman (`q=0.1`) | 0.3063 | 0.5867 | **0.2787** | **24.463** |
+| 30 s | Ridge (new) | **0.3706** | **0.6174** | 0.4004 | 35.958 |
+| 30 s | No forecast (zero vector) | 0.5232 | 0.8090 | 0.8284 | — |
+| 30 s | Persistence | 0.4220 | 0.7523 | 0.3760 | 36.579 |
+| 30 s | EMA (`alpha=0.5`) | 0.4097 | 0.7236 | 0.3693 | 35.992 |
+| 30 s | Kalman (`q=0.1`) | 0.4086 | 0.7210 | **0.3686** | **35.957** |
 
-| Method | Mean component MAE over four horizons |
-|---|---:|
-| Ridge | **0.2632 m/s** |
-| EMA (`alpha=0.5`) | 0.2778 m/s |
-| Kalman (`q=0.1`) | 0.2779 m/s |
-| Persistence | 0.2839 m/s |
+| Method | Mean component MAE | Mean component RMSE | Mean speed MAE |
+|---|---:|---:|---:|
+| Ridge (new) | **0.2632** | **0.4766** | 0.2687 |
+| No forecast (zero vector) | 0.5233 | 0.8093 | 0.8286 |
+| Persistence | 0.2839 | 0.5464 | **0.2495** |
+| EMA (`alpha=0.5`) | 0.2778 | 0.5279 | 0.2499 |
+| Kalman (`q=0.1`) | 0.2779 | 0.5273 | 0.2504 |
 
-Ridge reduces mean vector-component MAE by 7.3% versus persistence. The gain grows from about 0.8% at 1 s to 12.2% at 30 s, and component RMSE is lower at all horizons. This does **not** make Ridge uniformly better: its speed MAE is 6.5–8.9% higher than persistence at every horizon, and its direction MAE is slightly worse at 5, 10, and 30 s. At 1 s persistence also has lower speed MAE. EMA and Kalman do not beat Ridge on the selected vector-component objective, though they are not consistently better or worse on every metric.
+Ridge is best on component MAE and RMSE at every horizon. Its mean component MAE is 5.25% below the best single mathematical baseline (EMA) and 7.3% below persistence; against the zero-vector baseline it is 49.7% lower. However, Ridge does not win speed MAE at any horizon: persistence is best at 1 s, EMA at 5 s, and Kalman at 10 and 30 s. Direction error is best for Ridge at 1 s, best for EMA at 5 s, and best for Kalman at 10 and 30 s (the 30 s difference is negligible). Thus the new model improves vector-component forecasts, but is not a universal winner.
 
-The model is therefore a modest improvement for the chosen vector-component loss, not an all-purpose detector or a demonstrated improvement to aircraft navigation. Select a method based on the actual downstream objective; this result alone does not justify replacing an existing controller.
+This is a same-target comparison of wind-vector forecasters. The simulator's `autopilot` is a flight-control policy, measured by route/navigation error rather than wind-vector forecast error, so it cannot be ranked fairly in this table without integrating the new model and running the flight experiment. Likewise, previous ML models are excluded as requested and are not directly comparable because they use different datasets and targets.
 
 ## Runtime and memory
 
-On the local Windows/Python environment, the complete train, validation-selection, and test-evaluation run took 144.3 seconds. Peak training RSS was not captured. A separate warm inference microbenchmark ran 5,000 calls per method on a preloaded 60-vector history:
+On the local Windows/Python environment, the complete train, validation-selection, and test-evaluation run took 90.1 seconds. Peak training RSS was not captured. A separate warm inference microbenchmark ran 5,000 calls per method on a preloaded 60-vector history:
 
 | Method | Median per call | p95 per call |
 |---|---:|---:|
-| Ridge, including feature construction | 100.1 µs | 123.9 µs |
-| Persistence | 2.7 µs | 3.1 µs |
-| EMA (`alpha=0.5`) | 101.0 µs | 117.1 µs |
-| Kalman (`q=0.1`) | 291.0 µs | 373.9 µs |
+| Ridge, including feature construction | 102.6 µs | 118.6 µs |
+| No forecast | 0.4 µs | 0.4 µs |
+| Persistence | 2.8 µs | 3.0 µs |
+| EMA (`alpha=0.5`) | 107.7 µs | 130.2 µs |
+| Kalman (`q=0.1`) | 297.0 µs | 354.6 µs |
 
-The inference process used 31.2 MiB RSS after loading NumPy and the model artifact (13.4 MiB above the process reading `psutil` before those imports). This is a desktop process measurement, not an embedded target or aircraft memory specification. Timing includes Python-call overhead and is environment-specific.
+The inference process used 31.3 MiB RSS after loading NumPy and the model artifact (13.7 MiB above the process reading `psutil` before those imports). This is a desktop process measurement, not an embedded target or aircraft memory specification. Timing includes Python-call overhead and is environment-specific.
 
 ## Scope and limitations
 

@@ -209,7 +209,7 @@ class MetricAccumulator:
         target_direction = np.rad2deg(np.arctan2(-target[:, :, 1], -target[:, :, 0]))
         predicted_direction = np.rad2deg(np.arctan2(-prediction[:, :, 1], -prediction[:, :, 0]))
         direction_error = np.abs((predicted_direction - target_direction + 180.) % 360. - 180.)
-        valid_direction = target_speed > 0.1
+        valid_direction = (target_speed > 0.1) & (predicted_speed > 0.1)
         self.absolute_components += np.abs(error).sum(axis=(0, 2))
         self.squared_components += np.square(error).sum(axis=(0, 2))
         self.absolute_speed += np.abs(predicted_speed - target_speed).sum(axis=0)
@@ -250,7 +250,9 @@ def evaluate(vectors, segment_ids, models, mean, scale):
                 prediction = (design @ spec["weights"]).reshape(len(x), len(HORIZONS), 2)
                 prediction += latest[:, None, :]
             else:
-                if spec["kind"] == "persistence":
+                if spec["kind"] == "no_forecast":
+                    state = np.zeros_like(latest)
+                elif spec["kind"] == "persistence":
                     state = latest
                 elif spec["kind"] == "ema":
                     state = ema_state(segment, origins, spec["parameter"])
@@ -358,6 +360,7 @@ def run(data_dir=DEFAULT_DATA, output_dir=DEFAULT_OUTPUT):
     test_vectors, test_segments, _ = load_split(data_dir, "test")
     test_models = {
         "ridge": {"kind": "ridge", "weights": chosen_weights},
+        "no_forecast": {"kind": "no_forecast", "parameter": None},
         "persistence": validation_models["persistence"],
         "ema": validation_models[selected_ema],
         "kalman": validation_models[selected_kalman],

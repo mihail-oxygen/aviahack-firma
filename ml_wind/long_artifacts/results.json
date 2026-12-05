@@ -60,32 +60,32 @@
           "vector_component_mae_mps": 0.15748814929163782,
           "vector_component_rmse_mps": 0.3019673382423845,
           "speed_mae_mps": 0.13667349367639553,
-          "direction_circular_mae_deg": 14.220150599401453,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 13.972437917381955,
+          "direction_examples": 2141428
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.27809821742493396,
           "vector_component_rmse_mps": 0.48994062470274097,
           "speed_mae_mps": 0.27093928466980105,
-          "direction_circular_mae_deg": 26.233694445638662,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.563260972162485,
+          "direction_examples": 2107240
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.33411787673682086,
           "vector_component_rmse_mps": 0.5649471168729602,
           "speed_mae_mps": 0.3362796149488364,
-          "direction_circular_mae_deg": 33.73558611218509,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 32.85503703856352,
+          "direction_examples": 2081008
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.39920977936326424,
           "vector_component_rmse_mps": 0.6419600351580357,
           "speed_mae_mps": 0.4208774705588976,
-          "direction_circular_mae_deg": 46.60918812243989,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 45.25986541292011,
+          "direction_examples": 2014138
         },
         "mean_vector_component_mae_mps": 0.2922285057041642
       },
@@ -95,32 +95,32 @@
           "vector_component_mae_mps": 0.15748814913426454,
           "vector_component_rmse_mps": 0.3019673381321241,
           "speed_mae_mps": 0.13667349330037398,
-          "direction_circular_mae_deg": 14.220150588484355,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 13.972437908924793,
+          "direction_examples": 2141428
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.27809821717844097,
           "vector_component_rmse_mps": 0.4899406245206167,
           "speed_mae_mps": 0.2709392842583364,
-          "direction_circular_mae_deg": 26.233694406901275,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.563260942013002,
+          "direction_examples": 2107240
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.33411787651598346,
           "vector_component_rmse_mps": 0.5649471167556145,
           "speed_mae_mps": 0.33627961471860807,
-          "direction_circular_mae_deg": 33.73558605325518,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 32.85503699440896,
+          "direction_examples": 2081008
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.39920977928930457,
           "vector_component_rmse_mps": 0.6419600351834046,
           "speed_mae_mps": 0.42087747084269905,
-          "direction_circular_mae_deg": 46.60918805783064,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 45.259865377066,
+          "direction_examples": 2014138
         },
         "mean_vector_component_mae_mps": 0.2922285055294984
       },
@@ -130,32 +130,32 @@
           "vector_component_mae_mps": 0.157488147560534,
           "vector_component_rmse_mps": 0.3019673370295295,
           "speed_mae_mps": 0.13667348954016534,
-          "direction_circular_mae_deg": 14.220150479313615,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 13.972437824353513,
+          "direction_examples": 2141428
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.27809821471350904,
           "vector_component_rmse_mps": 0.4899406226993943,
           "speed_mae_mps": 0.2709392801436972,
-          "direction_circular_mae_deg": 26.233694019528453,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.56326064051917,
+          "direction_examples": 2107240
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3341178743076056,
           "vector_component_rmse_mps": 0.5649471155821798,
           "speed_mae_mps": 0.3362796124163156,
-          "direction_circular_mae_deg": 33.73558546395758,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 32.85503655286434,
+          "direction_examples": 2081008
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3992097785497136,
           "vector_component_rmse_mps": 0.6419600354371156,
           "speed_mae_mps": 0.4208774736806729,
-          "direction_circular_mae_deg": 46.60918741173774,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 45.2598650185255,
+          "direction_examples": 2014138
         },
         "mean_vector_component_mae_mps": 0.2922285037828406
       },
@@ -165,32 +165,32 @@
           "vector_component_mae_mps": 0.15748813182420895,
           "vector_component_rmse_mps": 0.3019673260044863,
           "speed_mae_mps": 0.1366734519386096,
-          "direction_circular_mae_deg": 14.220149387666117,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 13.9724369786925,
+          "direction_examples": 2141428
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.27809819006573516,
           "vector_component_rmse_mps": 0.48994060448891535,
           "speed_mae_mps": 0.2709392389972454,
-          "direction_circular_mae_deg": 26.233690145873037,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.563257625642215,
+          "direction_examples": 2107240
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.33411785222419466,
           "vector_component_rmse_mps": 0.5649471038497899,
           "speed_mae_mps": 0.3362795893924999,
-          "direction_circular_mae_deg": 33.73557957124097,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 32.855032137669674,
+          "direction_examples": 2081008
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3992097711539304,
           "vector_component_rmse_mps": 0.6419600379759576,
           "speed_mae_mps": 0.4208775020591962,
-          "direction_circular_mae_deg": 46.60918095051297,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 45.25985220493243,
+          "direction_examples": 2014137
         },
         "mean_vector_component_mae_mps": 0.2922284863170173
       },
@@ -200,32 +200,32 @@
           "vector_component_mae_mps": 0.15748797451991187,
           "vector_component_rmse_mps": 0.3019672158444313,
           "speed_mae_mps": 0.13667307597535727,
-          "direction_circular_mae_deg": 14.220138477643182,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 13.972428527724507,
+          "direction_examples": 2141428
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.2780979436966767,
           "vector_component_rmse_mps": 0.48994042255854736,
           "speed_mae_mps": 0.2709388275841386,
-          "direction_circular_mae_deg": 26.233651414936784,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.56318802889919,
+          "direction_examples": 2107240
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3341176315863805,
           "vector_component_rmse_mps": 0.5649469867217537,
           "speed_mae_mps": 0.336279359118685,
-          "direction_circular_mae_deg": 33.73552068041507,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 32.85510525052459,
+          "direction_examples": 2081008
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.39920969724755345,
           "vector_component_rmse_mps": 0.6419600635372164,
           "speed_mae_mps": 0.4208777857444464,
-          "direction_circular_mae_deg": 46.6091163659014,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 45.25987952972577,
+          "direction_examples": 2014139
         },
         "mean_vector_component_mae_mps": 0.2922283117626306
       },
@@ -235,32 +235,32 @@
           "vector_component_mae_mps": 0.15887471461906622,
           "vector_component_rmse_mps": 0.31443770192365383,
           "speed_mae_mps": 0.12735976109615038,
-          "direction_circular_mae_deg": 14.264763466016154,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 14.121094720723912,
+          "direction_examples": 2146741
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.2957827542104846,
           "vector_component_rmse_mps": 0.5438318215043267,
           "speed_mae_mps": 0.2563486720036812,
-          "direction_circular_mae_deg": 26.295496616430636,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.957440450382677,
+          "direction_examples": 2131390
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.37145424822897627,
           "vector_component_rmse_mps": 0.6555917474124018,
           "speed_mae_mps": 0.32240563850268056,
-          "direction_circular_mae_deg": 33.934453616964774,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 33.537661370727875,
+          "direction_examples": 2123781
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.48482713080376816,
           "vector_component_rmse_mps": 0.8027111034564317,
           "speed_mae_mps": 0.41303915461803775,
-          "direction_circular_mae_deg": 48.27769195625187,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 47.85125279999423,
+          "direction_examples": 2110917
         },
         "mean_vector_component_mae_mps": 0.3277347119655738
       },
@@ -270,32 +270,32 @@
           "vector_component_mae_mps": 0.29069838429495304,
           "vector_component_rmse_mps": 0.4938247186609701,
           "speed_mae_mps": 0.27486606912565953,
-          "direction_circular_mae_deg": 28.855133274948102,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 28.20793286982822,
+          "direction_examples": 2117859
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3309990802773002,
           "vector_component_rmse_mps": 0.557095385871822,
           "speed_mae_mps": 0.3060125259675327,
-          "direction_circular_mae_deg": 33.5689346360939,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 32.91170597319915,
+          "direction_examples": 2114462
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3639586169908762,
           "vector_component_rmse_mps": 0.60418489388071,
           "speed_mae_mps": 0.3312582283500298,
-          "direction_circular_mae_deg": 37.842821891379536,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 37.17909375119214,
+          "direction_examples": 2111345
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.4261605499553382,
           "vector_component_rmse_mps": 0.6833525491116857,
           "speed_mae_mps": 0.3776668062431365,
-          "direction_circular_mae_deg": 47.3672738427941,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 46.675139342772376,
+          "direction_examples": 2103764
         },
         "mean_vector_component_mae_mps": 0.3529541578796169
       },
@@ -305,32 +305,32 @@
           "vector_component_mae_mps": 0.24878462333404353,
           "vector_component_rmse_mps": 0.437178191543304,
           "speed_mae_mps": 0.2310570843132211,
-          "direction_circular_mae_deg": 23.453406024323794,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 22.91903928399423,
+          "direction_examples": 2126609
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3110903116741685,
           "vector_component_rmse_mps": 0.5373674756838973,
           "speed_mae_mps": 0.28284515115442743,
-          "direction_circular_mae_deg": 30.05700571837886,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 29.470170915416485,
+          "direction_examples": 2120772
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.357829323869675,
           "vector_component_rmse_mps": 0.6052040435068655,
           "speed_mae_mps": 0.320632691561009,
-          "direction_circular_mae_deg": 35.597815587592834,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 34.988630662643615,
+          "direction_examples": 2116154
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.43888257265326747,
           "vector_component_rmse_mps": 0.7094444568907419,
           "speed_mae_mps": 0.38310728273540906,
-          "direction_circular_mae_deg": 47.117259492273945,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 46.50755969653533,
+          "direction_examples": 2106329
         },
         "mean_vector_component_mae_mps": 0.3391467078827886
       },
@@ -340,32 +340,32 @@
           "vector_component_mae_mps": 0.19689989657305654,
           "vector_component_rmse_mps": 0.362962368555791,
           "speed_mae_mps": 0.1771530140521602,
-          "direction_circular_mae_deg": 17.80042970730567,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 17.392895870334165,
+          "direction_examples": 2135422
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.29352828763596384,
           "vector_component_rmse_mps": 0.5229052615101369,
           "speed_mae_mps": 0.2631123419842088,
-          "direction_circular_mae_deg": 27.04865087058199,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 26.529961321159703,
+          "direction_examples": 2125621
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.35675246240874986,
           "vector_component_rmse_mps": 0.6161919839868732,
           "speed_mae_mps": 0.3164674455205994,
-          "direction_circular_mae_deg": 33.908576639519396,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 33.35991203650271,
+          "direction_examples": 2119287
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.45737174593018015,
           "vector_component_rmse_mps": 0.747084155318509,
           "speed_mae_mps": 0.39533603944939627,
-          "direction_circular_mae_deg": 47.327794037432234,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 46.771944449665206,
+          "direction_examples": 2107828
         },
         "mean_vector_component_mae_mps": 0.3261380981369876
       },
@@ -375,32 +375,32 @@
           "vector_component_mae_mps": 0.16743197932169648,
           "vector_component_rmse_mps": 0.3200171180433783,
           "speed_mae_mps": 0.14480480748254188,
-          "direction_circular_mae_deg": 14.984023933223241,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 14.666594262499206,
+          "direction_examples": 2141420
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.2886780302140545,
           "vector_component_rmse_mps": 0.5237996692781468,
           "speed_mae_mps": 0.25621968567306136,
-          "direction_circular_mae_deg": 26.02818737239972,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.55172512574611,
+          "direction_examples": 2128550
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3604661526688352,
           "vector_component_rmse_mps": 0.6301270225115606,
           "speed_mae_mps": 0.31787509075700465,
-          "direction_circular_mae_deg": 33.4874604542559,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 32.97563189831993,
+          "direction_examples": 2121516
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.47002519376136453,
           "vector_component_rmse_mps": 0.7730956222249589,
           "speed_mae_mps": 0.40447472182405586,
-          "direction_circular_mae_deg": 47.665723012400065,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 47.14085381254207,
+          "direction_examples": 2109324
         },
         "mean_vector_component_mae_mps": 0.32165033899148765
       },
@@ -410,32 +410,32 @@
           "vector_component_mae_mps": 0.278621943348393,
           "vector_component_rmse_mps": 0.47792605708146163,
           "speed_mae_mps": 0.26186272512447006,
-          "direction_circular_mae_deg": 27.194323718114795,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 26.587576839742162,
+          "direction_examples": 2120766
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.32494991582130633,
           "vector_component_rmse_mps": 0.5511520376822668,
           "speed_mae_mps": 0.29853709529045497,
-          "direction_circular_mae_deg": 32.44417975660858,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 31.81773719676313,
+          "direction_examples": 2116753
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.36195511212442594,
           "vector_component_rmse_mps": 0.6042441573860083,
           "speed_mae_mps": 0.3274338073279701,
-          "direction_circular_mae_deg": 37.095596166714024,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 36.46558512280461,
+          "direction_examples": 2113205
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.4299629893648309,
           "vector_component_rmse_mps": 0.6909894367510802,
           "speed_mae_mps": 0.37883344687765624,
-          "direction_circular_mae_deg": 47.26507502207422,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 46.59998302619733,
+          "direction_examples": 2104833
         },
         "mean_vector_component_mae_mps": 0.348872490164739
       },
@@ -445,32 +445,32 @@
           "vector_component_mae_mps": 0.2141583361631571,
           "vector_component_rmse_mps": 0.38808543588622546,
           "speed_mae_mps": 0.1951853331610255,
-          "direction_circular_mae_deg": 19.573038321320706,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 19.123172510023796,
+          "direction_examples": 2132628
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.2984517036392206,
           "vector_component_rmse_mps": 0.5262744513066367,
           "speed_mae_mps": 0.26865682160636134,
-          "direction_circular_mae_deg": 27.89151877304112,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 27.352271155954426,
+          "direction_examples": 2124279
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3563907845606588,
           "vector_component_rmse_mps": 0.6113897161672377,
           "speed_mae_mps": 0.3169680089530499,
-          "direction_circular_mae_deg": 34.35108679922163,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 33.785004731874515,
+          "direction_examples": 2118477
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.4510570230943512,
           "vector_component_rmse_mps": 0.7341629779573587,
           "speed_mae_mps": 0.39086343119868217,
-          "direction_circular_mae_deg": 47.212362792153506,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 46.64393460311056,
+          "direction_examples": 2107502
         },
         "mean_vector_component_mae_mps": 0.3300144618643469
       },
@@ -480,32 +480,32 @@
           "vector_component_mae_mps": 0.18933883635313312,
           "vector_component_rmse_mps": 0.35184866183538177,
           "speed_mae_mps": 0.16913537666671957,
-          "direction_circular_mae_deg": 17.05549759380097,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 16.665735188146602,
+          "direction_examples": 2136863
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.2917388669978202,
           "vector_component_rmse_mps": 0.5220797349380241,
           "speed_mae_mps": 0.2609968877649253,
-          "direction_circular_mae_deg": 26.731462292443442,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 26.22104878968596,
+          "direction_examples": 2126352
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3572153114842647,
           "vector_component_rmse_mps": 0.6188218026326382,
           "speed_mae_mps": 0.3165143993112317,
-          "direction_circular_mae_deg": 33.753379020213806,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 33.21483253812001,
+          "direction_examples": 2119804
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.4602688220371194,
           "vector_component_rmse_mps": 0.7530328832845905,
           "speed_mae_mps": 0.397442031835006,
-          "direction_circular_mae_deg": 47.39174532195878,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 46.843920337535025,
+          "direction_examples": 2108167
         },
         "mean_vector_component_mae_mps": 0.3246404592180844
       },
@@ -515,32 +515,32 @@
           "vector_component_mae_mps": 0.17000051773931354,
           "vector_component_rmse_mps": 0.32363110263596107,
           "speed_mae_mps": 0.1478214883488102,
-          "direction_circular_mae_deg": 15.219447471151984,
-          "direction_examples": 2163127
+          "direction_circular_mae_deg": 14.890824819656027,
+          "direction_examples": 2140731
         },
         "5": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.28877720343254715,
           "vector_component_rmse_mps": 0.5230659904990208,
           "speed_mae_mps": 0.25664712970162973,
-          "direction_circular_mae_deg": 26.08802954132551,
-          "direction_examples": 2163639
+          "direction_circular_mae_deg": 25.605000697051963,
+          "direction_examples": 2128158
         },
         "10": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.3598314454023399,
           "vector_component_rmse_mps": 0.6282892474538224,
           "speed_mae_mps": 0.31757750236871723,
-          "direction_circular_mae_deg": 33.498106223601575,
-          "direction_examples": 2163979
+          "direction_circular_mae_deg": 32.98117453382436,
+          "direction_examples": 2121148
         },
         "30": {
           "examples": 2240208,
           "vector_component_mae_mps": 0.4686594375964264,
           "vector_component_rmse_mps": 0.7702951035311516,
           "speed_mae_mps": 0.403519752142246,
-          "direction_circular_mae_deg": 47.62219962641517,
-          "direction_examples": 2164618
+          "direction_circular_mae_deg": 47.09146992326758,
+          "direction_examples": 2109011
         },
         "mean_vector_component_mae_mps": 0.32181715104265673
       }
@@ -553,34 +553,69 @@
         "vector_component_mae_mps": 0.14005059973932016,
         "vector_component_rmse_mps": 0.2912613671988242,
         "speed_mae_mps": 0.12229792094107714,
-        "direction_circular_mae_deg": 11.057832940994254,
-        "direction_examples": 2048365
+        "direction_circular_mae_deg": 10.886969972073118,
+        "direction_examples": 2032722
       },
       "5": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.24506357077298083,
         "vector_component_rmse_mps": 0.463424950210798,
         "speed_mae_mps": 0.24415424234175565,
-        "direction_circular_mae_deg": 19.960677224368897,
-        "direction_examples": 2048674
+        "direction_circular_mae_deg": 19.432970467745914,
+        "direction_examples": 2004346
       },
       "10": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.2970659101125271,
         "vector_component_rmse_mps": 0.5342860161487786,
         "speed_mae_mps": 0.3080670486808465,
-        "direction_circular_mae_deg": 25.693994699605835,
-        "direction_examples": 2048882
+        "direction_circular_mae_deg": 24.869862041474978,
+        "direction_examples": 1980540
       },
       "30": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.3706152484641763,
         "vector_component_rmse_mps": 0.6173728642397934,
         "speed_mae_mps": 0.40038690568892715,
-        "direction_circular_mae_deg": 37.50389731158889,
-        "direction_examples": 2049457
+        "direction_circular_mae_deg": 35.958162982888986,
+        "direction_examples": 1919140
       },
       "mean_vector_component_mae_mps": 0.2631988322722511
+    },
+    "no_forecast": {
+      "1": {
+        "examples": 2127640,
+        "vector_component_mae_mps": 0.5233639864193342,
+        "vector_component_rmse_mps": 0.8093509260376195,
+        "speed_mae_mps": 0.8287028129174197,
+        "direction_circular_mae_deg": null,
+        "direction_examples": 0
+      },
+      "5": {
+        "examples": 2127640,
+        "vector_component_mae_mps": 0.5233660253102063,
+        "vector_component_rmse_mps": 0.8093486154371895,
+        "speed_mae_mps": 0.8287085039127913,
+        "direction_circular_mae_deg": null,
+        "direction_examples": 0
+      },
+      "10": {
+        "examples": 2127640,
+        "vector_component_mae_mps": 0.523358778679245,
+        "vector_component_rmse_mps": 0.809388339139827,
+        "speed_mae_mps": 0.8287126962323187,
+        "direction_circular_mae_deg": null,
+        "direction_examples": 0
+      },
+      "30": {
+        "examples": 2127640,
+        "vector_component_mae_mps": 0.523167361336441,
+        "vector_component_rmse_mps": 0.808985598418823,
+        "speed_mae_mps": 0.8283942309313566,
+        "direction_circular_mae_deg": null,
+        "direction_examples": 0
+      },
+      "mean_vector_component_mae_mps": 0.5233140379363066
     },
     "persistence": {
       "1": {
@@ -588,32 +623,32 @@
         "vector_component_mae_mps": 0.14120118186416097,
         "vector_component_rmse_mps": 0.3045640092279554,
         "speed_mae_mps": 0.11377168390628507,
-        "direction_circular_mae_deg": 11.130404493123782,
-        "direction_examples": 2048365
+        "direction_circular_mae_deg": 11.028624486574307,
+        "direction_examples": 2036578
       },
       "5": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.2554411203913782,
         "vector_component_rmse_mps": 0.5140424439461336,
         "speed_mae_mps": 0.22539509502390365,
-        "direction_circular_mae_deg": 19.945531597656604,
-        "direction_examples": 2048674
+        "direction_circular_mae_deg": 19.678333723161543,
+        "direction_examples": 2023961
       },
       "10": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.3170988575181216,
         "vector_component_rmse_mps": 0.6147170025404914,
         "speed_mae_mps": 0.2829587750183917,
-        "direction_circular_mae_deg": 25.41477596190526,
-        "direction_examples": 2048882
+        "direction_circular_mae_deg": 25.047742396005294,
+        "direction_examples": 2015986
       },
       "30": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.4220062442629183,
         "vector_component_rmse_mps": 0.7522730986064853,
         "speed_mae_mps": 0.37596124206944326,
-        "direction_circular_mae_deg": 37.157372417478996,
-        "direction_examples": 2049457
+        "direction_circular_mae_deg": 36.57929971258157,
+        "direction_examples": 2000890
       },
       "mean_vector_component_mae_mps": 0.2839368510091448
     },
@@ -623,32 +658,32 @@
         "vector_component_mae_mps": 0.14694625583210177,
         "vector_component_rmse_mps": 0.30700093997939837,
         "speed_mae_mps": 0.12734968609285247,
-        "direction_circular_mae_deg": 11.541960859212043,
-        "direction_examples": 2048365
+        "direction_circular_mae_deg": 11.32574437112573,
+        "direction_examples": 2033763
       },
       "5": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.24765462832755739,
         "vector_component_rmse_mps": 0.49252609440686546,
         "speed_mae_mps": 0.2240427363261647,
-        "direction_circular_mae_deg": 19.54244118580781,
-        "direction_examples": 2048674
+        "direction_circular_mae_deg": 19.179533313654673,
+        "direction_examples": 2022855
       },
       "10": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.3068408677659006,
         "vector_component_rmse_mps": 0.5885642214805896,
         "speed_mae_mps": 0.2789180635420689,
-        "direction_circular_mae_deg": 24.927606843209624,
-        "direction_examples": 2048882
+        "direction_circular_mae_deg": 24.468829944263007,
+        "direction_examples": 2015270
       },
       "30": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.40965064861586153,
         "vector_component_rmse_mps": 0.7235804558952521,
         "speed_mae_mps": 0.3693216533527698,
-        "direction_circular_mae_deg": 36.633507157079706,
-        "direction_examples": 2049457
+        "direction_circular_mae_deg": 35.99229530132315,
+        "direction_examples": 2001145
       },
       "mean_vector_component_mae_mps": 0.27777310013535533
     },
@@ -658,36 +693,36 @@
         "vector_component_mae_mps": 0.14897558961504448,
         "vector_component_rmse_mps": 0.3101038725343148,
         "speed_mae_mps": 0.12981768873006494,
-        "direction_circular_mae_deg": 11.704175835040614,
-        "direction_examples": 2048365
+        "direction_circular_mae_deg": 11.483004853243823,
+        "direction_examples": 2033347
       },
       "5": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.24760447506212957,
         "vector_component_rmse_mps": 0.49163431094294413,
         "speed_mae_mps": 0.22435203613796836,
-        "direction_circular_mae_deg": 19.569477947410245,
-        "direction_examples": 2048674
+        "direction_circular_mae_deg": 19.203836456983943,
+        "direction_examples": 2022632
       },
       "10": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.3062771450544978,
         "vector_component_rmse_mps": 0.5866828109240858,
         "speed_mae_mps": 0.2787249986848015,
-        "direction_circular_mae_deg": 24.926620845676652,
-        "direction_examples": 2048882
+        "direction_circular_mae_deg": 24.46289304877705,
+        "direction_examples": 2015064
       },
       "30": {
         "examples": 2127640,
         "vector_component_mae_mps": 0.40859338383947996,
         "vector_component_rmse_mps": 0.7209751756775351,
         "speed_mae_mps": 0.3686387320157436,
-        "direction_circular_mae_deg": 36.60292105061575,
-        "direction_examples": 2049457
+        "direction_circular_mae_deg": 35.956521353409364,
+        "direction_examples": 2001010
       },
       "mean_vector_component_mae_mps": 0.27786264839278796
     }
   },
   "test_winner_by_mean_component_mae": "ridge",
-  "elapsed_training_and_evaluation_seconds": 144.25181819999852
+  "elapsed_training_and_evaluation_seconds": 90.09478500000114
 }
