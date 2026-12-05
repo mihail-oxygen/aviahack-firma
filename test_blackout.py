@@ -82,6 +82,8 @@ class BlackoutTests(unittest.TestCase):
             self.assertFalse(sim.link_up)
             self.assertFalse(sim.active)
             self.assertGreater(len(sim.onboard_plan['turn_schedule']), 2)
+            self.assertGreater(sim.onboard_commands, 1)
+            self.assertNotEqual(sim.command, 0.)
             self.assertTrue(all(e.get('scheduled') for e in sim.events if e['event']=='onboard_command'))
             flights.append(sim)
         self.assertEqual(flights[0].onboard_plan['turn_schedule'], flights[1].onboard_plan['turn_schedule'])
