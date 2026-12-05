@@ -57,6 +57,11 @@ def calculate_scenario(raw: Mapping[str, object]) -> dict[str, int | float | boo
         if name in INTEGER_FIELDS and (not isinstance(raw[name], int) or isinstance(raw[name], bool)):
             raise ValueError(f"{name} must be a nonnegative integer")
 
+    if values["flights_per_year"] == 0 and values["prevented_failures_per_year"] != 0:
+        raise ValueError("prevented_failures_per_year must be 0 when flights_per_year is 0")
+    if values["prevented_failures_per_year"] > values["flights_per_year"]:
+        raise ValueError("prevented_failures_per_year cannot exceed flights_per_year")
+
     v = values
     transport = (v["flights_per_year"] * v["cargo_mass_kg"] * v["rate_rub_per_kg_km"]
                  * (v["distance_before_km"] - v["distance_after_km"])

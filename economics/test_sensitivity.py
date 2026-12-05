@@ -40,7 +40,10 @@ class SensitivityTests(unittest.TestCase):
         original = copy.deepcopy(ASSUMPTIONS)
         report = analyze(ASSUMPTIONS)
         self.assertEqual(ASSUMPTIONS, original)
-        self.assertEqual(len(report["rows"]), 72)
+        self.assertEqual(len(report["rows"]), 84)
+        self.assertEqual(report["excluded"], [])
+        self.assertTrue(all(0 <= row["prevented_failures_per_year"] <= row["flights_per_year"]
+                            for row in report["rows"]))
         for scenario in ("base", "cautious"):
             expected = calculate_scenario(ASSUMPTIONS["scenarios"][scenario])
             for row in report["rows"]:
@@ -51,6 +54,39 @@ class SensitivityTests(unittest.TestCase):
                            and row["parameter"] == "prevented_failures_per_year"
                            and row["factor"] == "0")
         self.assertEqual(no_failures["annual_net_savings_rub"], 367200)
+
+    def test_flights_scale_failures_down_and_zero_has_no_payback(self) -> None:
+        report = analyze(ASSUMPTIONS)
+        expected = {
+            "base": {0: (0, -120000), 250: (12, 483600),
+                     500: (25, 1117200), 1000: (50, 2354400)},
+            "cautious": {0: (0, -180000), 300: (10, 107696)},
+        }
+        for scenario, cases in expected.items():
+            rows = {row["flights_per_year"]: row for row in report["rows"]
+                    if row["scenario"] == scenario and row["parameter"] == "flights_per_year"}
+            for flights, (failures, annual) in cases.items():
+                with self.subTest(scenario=scenario, flights=flights):
+                    self.assertEqual(rows[flights]["prevented_failures_per_year"], failures)
+                    self.assertEqual(rows[flights]["annual_net_savings_rub"], annual)
+                    if flights == 0:
+                        self.assertIsNone(rows[flights]["payback_months"])
+
+    def test_invalid_failure_counts_and_excluded_combinations(self) -> None:
+        base = dict(ASSUMPTIONS["scenarios"]["base"])
+        for flights, failures, message in ((0, 1, "must be 0"),
+                                            (3, 4, "cannot exceed")):
+            base.update(flights_per_year=flights, prevented_failures_per_year=failures)
+            with self.assertRaisesRegex(ValueError, message):
+                calculate_scenario(base)
+        modified = copy.deepcopy(ASSUMPTIONS)
+        modified["scenarios"]["base"].update(flights_per_year=20,
+                                               prevented_failures_per_year=18)
+        report = analyze(modified, factors=(Decimal("1"), Decimal("2")))
+        self.assertEqual(len(report["excluded"]), 1)
+        self.assertEqual(report["excluded"][0]["parameter"], "prevented_failures_per_year")
+        self.assertTrue(all(row["prevented_failures_per_year"] <= row["flights_per_year"]
+                            for row in report["rows"]))
 
     def test_route_metrics_override_and_validation(self) -> None:
         assumptions = copy.deepcopy(ASSUMPTIONS)

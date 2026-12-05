@@ -17,7 +17,7 @@ except ModuleNotFoundError:  # direct script invocation from repository root
 
 
 FACTORS = (Decimal("0"), Decimal("0.5"), Decimal("0.75"),
-           Decimal("1"), Decimal("1.25"), Decimal("1.5"))
+           Decimal("1"), Decimal("1.25"), Decimal("1.5"), Decimal("2"))
 PARAMETERS = (
     "flights_per_year", "route_saving_km", "prevented_failures_per_year",
     "loss_per_failure_rub", "investment_rub", "annual_support_rub",
@@ -39,7 +39,10 @@ def minimum_failures(raw: dict[str, object], *, first_year: bool = False) -> int
     if gap <= 0:
         return 0
     loss = _number(raw["loss_per_failure_rub"], "loss_per_failure_rub")
-    return int((gap / loss).to_integral_value(rounding=ROUND_CEILING)) if loss > 0 else None
+    if loss == 0:
+        return None
+    needed = int((gap / loss).to_integral_value(rounding=ROUND_CEILING))
+    return needed if needed <= raw["flights_per_year"] else None
 
 
 def analyze(assumptions: dict[str, object], *, route_metrics: dict[str, object] | None = None,
@@ -50,6 +53,7 @@ def analyze(assumptions: dict[str, object], *, route_metrics: dict[str, object] 
         raise ValueError("factors must be nonempty finite nonnegative Decimals")
     scenarios = scenarios_with_route_metrics(assumptions, route_metrics)
     rows = []
+    excluded = []
     thresholds = {}
     for name, baseline in scenarios.items():
         saving = _number(baseline["distance_before_km"], "distance_before_km") - _number(
@@ -65,6 +69,17 @@ def analyze(assumptions: dict[str, object], *, route_metrics: dict[str, object] 
                 value = original * factor
                 if parameter in ("flights_per_year", "prevented_failures_per_year"):
                     value = int(value.to_integral_value(rounding=ROUND_HALF_UP))
+                if parameter == "flights_per_year":
+                    baseline_flights = baseline["flights_per_year"]
+                    # Preserve the assumed failures-per-flight ratio; floor to a whole event.
+                    changed["prevented_failures_per_year"] = (
+                        int(Decimal(baseline["prevented_failures_per_year"]) * value /
+                            Decimal(baseline_flights)) if baseline_flights else 0)
+                if parameter == "prevented_failures_per_year" and value > baseline["flights_per_year"]:
+                    excluded.append({"scenario": name, "parameter": parameter,
+                                     "factor": str(factor), "input_value": value,
+                                     "reason": "prevented_failures_per_year exceeds flights_per_year"})
+                    continue
                 if parameter == "route_saving_km":
                     changed["distance_after_km"] = _number(baseline["distance_before_km"],
                                                           "distance_before_km") - value
@@ -75,11 +90,15 @@ def analyze(assumptions: dict[str, object], *, route_metrics: dict[str, object] 
                 result = calculate_scenario(changed)
                 rows.append({"scenario": name, "parameter": parameter,
                              "factor": str(factor), "input_value": str(value),
-                             "unit": UNITS[parameter], **result})
+                             "unit": UNITS[parameter],
+                             "flights_per_year": changed["flights_per_year"],
+                             "prevented_failures_per_year": changed["prevented_failures_per_year"],
+                             **result})
     return {"schema_version": 1, "currency": "RUB",
             "method": "one_factor_at_a_time; independent hypothetical changes",
             "distance_source": "external_route_metrics" if route_metrics is not None else "synthetic_visualizer_routes",
-            "factors": [str(f) for f in factors], "thresholds": thresholds, "rows": rows}
+            "factors": [str(f) for f in factors], "thresholds": thresholds,
+            "excluded": excluded, "rows": rows}
 
 
 def main() -> None:
