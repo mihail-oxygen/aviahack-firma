@@ -15,7 +15,8 @@ class CellularSimulation:
                  wind=None, forecast_wind=None, link_available=None, signal_quality=None,
                  enter_threshold_m=10., exit_threshold_m=3.,
                  lateral_accel_mps2=2., measurement_noise_m=0., seed=7,
-                 control_mode='legacy', wind_measurement_noise_mps=0.):
+                 control_mode='legacy', wind_measurement_noise_mps=0.,
+                 gnss_available=None, ins_velocity_bias_mps=(.03, -.02)):
         self.points = np.asarray(points, dtype=float)
         if self.points.ndim != 2 or self.points.shape[1] != 3 or len(self.points) < 2 or not np.isfinite(self.points).all():
             raise ValueError('Need at least two finite XYZ points')
@@ -50,6 +51,10 @@ class CellularSimulation:
         self.forecast_wind = forecast_wind
         self.control_mode = control_mode
         self.wind_measurement_noise = wind_measurement_noise_mps
+        self.gnss_available = gnss_available or (lambda x, y: True)
+        self.ins_velocity_bias = np.asarray(ins_velocity_bias_mps, dtype=float)
+        if self.ins_velocity_bias.shape != (2,) or not np.isfinite(self.ins_velocity_bias).all():
+            raise ValueError('INS velocity bias must be a finite horizontal vector')
         self.link_available = link_available or (lambda x, y: True)
         self.signal_field = signal_quality
         self.reset()
@@ -94,6 +99,11 @@ class CellularSimulation:
         self.air_velocity = np.r_[self.tangent, 0.]*self.speed
         self.ground_velocity = self.air_velocity.copy()
         self.actual_xy = self.points[0, :2].copy()
+        self.estimated_xy = self.actual_xy.copy()
+        self.estimated_distance = 0.
+        self.gnss_up = True
+        self.gnss_transitions = []
+        self.onboard_wind_vector = np.zeros(2)
 
     @property
     def reference(self):
@@ -108,6 +118,27 @@ class CellularSimulation:
     def normal(self):
         tangent = self.tangent
         return np.array([-tangent[1], tangent[0], 0.])
+
+    @property
+    def nav_tangent(self):
+        v = np.array([np.interp(self.estimated_distance, self.cumulative, self.tangents[:, axis])
+                      for axis in range(2)])
+        return v/np.linalg.norm(v)
+
+    @property
+    def nav_normal(self):
+        tangent = self.nav_tangent
+        return np.array([-tangent[1], tangent[0]])
+
+    def _project_nav_distance(self, xy):
+        segments = np.diff(self.points[:, :2], axis=0)
+        relative = xy-self.points[:-1, :2]
+        fraction = np.clip(np.sum(relative*segments, axis=1) /
+                           np.sum(segments*segments, axis=1), 0., 1.)
+        feet = self.points[:-1, :2]+fraction[:, None]*segments
+        index = int(np.argmin(np.sum((feet-xy)**2, axis=1)))
+        return float(self.cumulative[index]+fraction[index] *
+                     (self.cumulative[index+1]-self.cumulative[index]))
 
     @property
     def position(self):
@@ -199,6 +230,11 @@ class CellularSimulation:
             if abs(vector[2]) > 1e-9:
                 raise ValueError('Vertical wind requires a vertical flight model')
             self.wind_vector = vector
+            gnss_up = bool(self.gnss_available(*self.position[:2]))
+            if gnss_up != self.gnss_up:
+                self.gnss_up = gnss_up
+                self.gnss_transitions.append((self.time, gnss_up))
+                self.events.append(dict(t=self.time, event='gnss_restored' if gnss_up else 'gnss_lost'))
             self.signal_level = self._quality(*self.position[:2])
             link_up = self.signal_level > 0
             weak = 0 < self.signal_level < .8
@@ -221,10 +257,12 @@ class CellularSimulation:
                         predicted_wind = self.estimated_crosswind + self.estimated_crosswind_slope*min(seconds, 45)
                         sigma = 0.
                     else:
-                        future_s = min(self.cumulative[-1], self.distance+self.speed*seconds)
+                        base_s = self.estimated_distance if not self.gnss_up else self.distance
+                        future_s = min(self.cumulative[-1], base_s+self.speed*seconds)
                         future_position = np.array([np.interp(future_s, self.cumulative, self.points[:, axis])
                                                     for axis in range(3)])
-                        predicted_wind, sigma = self._wind_prediction(future_position, normal, seconds)
+                        nav_normal = np.r_[self.nav_normal, 0.] if not self.gnss_up else normal
+                        predicted_wind, sigma = self._wind_prediction(future_position, nav_normal, seconds)
                     wind_schedule.append((seconds, predicted_wind, sigma))
                     lateral = float(np.clip(-predicted_wind-plan_gain*predicted_error,
                                             -self.max_correction, self.max_correction))
@@ -292,7 +330,11 @@ class CellularSimulation:
             change = np.clip(self.command-self.applied_correction, -self.acceleration*h, self.acceleration*h)
             self.applied_correction += float(change)
             forward = math.sqrt(max(0., self.speed**2-self.applied_correction**2))
-            desired = tangent*forward+normal*self.applied_correction
+            flight_tangent = (np.r_[self.nav_tangent, 0.] if
+                              self.control_mode != 'legacy' and not self.gnss_up else tangent)
+            flight_normal = (np.r_[self.nav_normal, 0.] if
+                             self.control_mode != 'legacy' and not self.gnss_up else normal)
+            desired = flight_tangent*forward+flight_normal*self.applied_correction
             current_angle = math.atan2(self.air_velocity[1], self.air_velocity[0])
             desired_angle = math.atan2(desired[1], desired[0])
             delta_angle = math.atan2(math.sin(desired_angle-current_angle),
@@ -304,23 +346,48 @@ class CellularSimulation:
             self.actual_xy += self.ground_velocity[:2]*h
             self.distance = min(self.cumulative[-1], self.distance+max(0., float(np.dot(self.ground_velocity, tangent)))*h)
             self.error = float(np.dot(self.actual_xy-self.reference[:2], self.normal[:2]))
+            if self.control_mode != 'legacy':
+                if self.gnss_up:
+                    # GNSS fixes are simulated measurements; truth stays in the environment.
+                    self.estimated_xy = self.actual_xy+self.rng.normal(0, self.noise, 2)
+                    self.estimated_distance = self._project_nav_distance(self.estimated_xy)
+                else:
+                    nav_wind = self.onboard_wind_vector.copy()
+                    if self.control_mode != 'autopilot' and self.onboard_plan and 'wind_schedule' in self.onboard_plan:
+                        age = max(0., self.time-self.onboard_plan['issued_at'])
+                        index = max(i for i,(start,_,_) in enumerate(self.onboard_plan['wind_schedule']) if start <= age)
+                        _, prior, sigma = self.onboard_plan['wind_schedule'][index]
+                        weight = .5/(1.+sigma*sigma/4.)
+                        cross = float(np.dot(nav_wind, self.nav_normal))
+                        nav_wind += weight*(prior-cross)*self.nav_normal
+                    velocity_estimate = self.air_velocity[:2]+nav_wind+self.ins_velocity_bias
+                    self.estimated_xy += velocity_estimate*h
+                    self.estimated_distance = min(self.cumulative[-1], self.estimated_distance+
+                        max(0., float(np.dot(velocity_estimate, self.nav_tangent)))*h)
+                estimated_ref = np.array([np.interp(self.estimated_distance, self.cumulative,
+                                                    self.points[:, axis]) for axis in range(2)])
+                self.onboard_error = float(np.dot(self.estimated_xy-estimated_ref, self.nav_normal))
             if self.time + 1e-9 >= self.next_telemetry:
                 noisy_ground = self.ground_velocity.copy()
                 if self.wind_measurement_noise:
                     noisy_ground[:2] += self.rng.normal(0, self.wind_measurement_noise, 2)
-                packet = dict(error=self.error+self.rng.normal(0, self.noise),
+                packet = dict(error=self.onboard_error if self.control_mode != 'legacy' else
+                              self.error+self.rng.normal(0, self.noise),
                               air_velocity=self.air_velocity.copy(), ground_velocity=self.ground_velocity.copy(),
                               normal=normal.copy(), timestamp=self.time, position=self.position.copy())
                 packet['ground_velocity'] = noisy_ground
-                if self.control_mode != 'legacy':
+                if self.control_mode != 'legacy' and self.gnss_up:
                     sample = float(np.dot(packet['ground_velocity']-packet['air_velocity'], packet['normal']))
                     self.onboard_crosswind += .25*(sample-self.onboard_crosswind)
                     self.onboard_error = packet['error']
-                if self.link_up:
+                    self.onboard_wind_vector += .25*((packet['ground_velocity']-packet['air_velocity'])[:2]
+                                                      -self.onboard_wind_vector)
+                if self.link_up and self.gnss_up:
                     self.uplink_queue.append((self.time+self.uplink/max(self.signal_level,.2), packet))
                     self.sent += 1
-                else:
-                    self.offline_buffer.append(packet)
+                elif not self.link_up:
+                    self.offline_buffer.append(dict(timestamp=self.time,
+                                                    estimated_xy=self.estimated_xy.copy()))
                     # Sensors are logged but cannot rewrite the uploaded plan.
                 self.next_telemetry += self.period
             while self.uplink_queue and self.uplink_queue[0][0] <= self.time+1e-9:
