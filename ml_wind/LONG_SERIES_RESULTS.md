@@ -1,5 +1,7 @@
 # 1 Hz wind forecast: training and held-out results
 
+Follow-up study: the same large 1 Hz source was later compared across 1/5/10/30/60/120/240/400-second horizons using Persistence, EMA, Kalman, matched-sample Ridge, and CatBoost. See [EXPANDED_HORIZON_RESULTS.md](EXPANDED_HORIZON_RESULTS.md); the original results below remain specific to the earlier 1/5/10/30-second Ridge experiment.
+
 ## Task and protocol
 
 This is a causal forecast of the measured wind-flow vector in the anemometer's sensor frame, not a classifier, geographical U/V forecast, or aircraft-position estimate. It predicts 1, 5, 10, and 30 seconds ahead from 60 consecutive 1 Hz observations. No anomaly labels were supplied, so no anomaly classifier was trained.
