@@ -21,6 +21,8 @@ def attach_cellular_simulation(plotter, points):
     def signal_quality(x, y):
         distance = np.hypot(x-zone_center[0], y-zone_center[1])
         return float(np.clip((distance-zone_radius)/fade_width, 0., 1.))
+    def gnss_available(x, y):
+        return bool(np.hypot(x-zone_center[0]-1000., y-zone_center[1]) >= 4500.)
     def actual_wind(x, y, z, t):
         base = archived_actual_wind(x, y, z, t)
         distance = np.hypot(x-zone_center[0], y-zone_center[1])
@@ -32,7 +34,8 @@ def attach_cellular_simulation(plotter, points):
         return base*((1+.6*strength)+2*strength/magnitude)
     control_mode = os.environ.get('AVIAHACK_CONTROL_MODE', 'autopilot')
     sim = CellularSimulation(points, wind=actual_wind, forecast_wind=forecast,
-                             signal_quality=signal_quality, measurement_noise_m=.8,
+                             signal_quality=signal_quality, gnss_available=gnss_available,
+                             measurement_noise_m=.8,
                              wind_measurement_noise_mps=.6, control_mode=control_mode)
     ink, orange, teal = '#213841', '#FF910F', '#007E96'
     plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=2,
@@ -49,6 +52,11 @@ def attach_cellular_simulation(plotter, points):
                               np.full_like(angles,zone_center[2]+20)))
         plotter.add_mesh(pv.lines_from_points(ring), color=color, line_width=width,
                          name=name, pickable=False)
+    gnss_ring = np.column_stack((zone_center[0]+1000.+4500*np.cos(angles),
+                                 zone_center[1]+4500*np.sin(angles),
+                                 np.full_like(angles,zone_center[2]+30)))
+    plotter.add_mesh(pv.lines_from_points(gnss_ring), color='#8A4FB0', line_width=4,
+                     name='simulated_gnss_gap_boundary', pickable=False)
     plotter.add_mesh(pv.Disc(inner=zone_radius, outer=zone_radius+fade_width,
                              c_res=128, center=tuple(zone_center+[0,0,10]), normal=(0,0,1)),
                      color='#E6A23C', opacity=.2, name='weak_signal_area', pickable=False)
@@ -137,6 +145,8 @@ def attach_cellular_simulation(plotter, points):
             text = (
                 f'Signal status: {signal_status}\n'
                 f'Signal quality: {sim.signal_level*100:.0f} %\n'
+                f'GNSS: {"AVAILABLE" if sim.gnss_up else "LOST - INS"}\n'
+                f'Navigation estimate error: {np.linalg.norm(sim.estimated_xy-sim.actual_xy):.1f} m\n'
                 f'Flight time: {sim.time:.1f} s\n'
                 f'Time acceleration: {state["time_scale"]:.0f}x\n'
                 f'Route distance: {sim.distance/1000:.2f} km\n'
@@ -252,7 +262,7 @@ def attach_cellular_simulation(plotter, points):
     plotter.add_slider_widget(set_time_scale, (1, 50), value=1, title='Simulation speed (1-50x)',
         pointa=(.63, .36), pointb=(.93, .36), interaction_event='always', color=orange,
         fmt='%.0f')
-    plotter.add_text('Teal: plan   Orange: drone   Amber: signal fading   Red: no signal\n'
+    plotter.add_text('Teal: plan   Orange: drone   Amber: signal fading   Red: no cell   Purple: no GNSS\n'
                      'WASD / arrows: move camera   Space: play/pause   F: follow   H: overview\n'
                      'Mouse: rotate / zoom',
                      position='lower_left', font_size=10, color=ink)
