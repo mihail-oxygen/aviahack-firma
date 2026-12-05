@@ -1,0 +1,7 @@
+cruise_kmh,core_wind_mps,exceeds_manufacturer_wind_limit,signal_losses,link_restored,max_cross_track_m,max_offline_cross_track_m,error_at_1500s_m,planned_steps_executed
+130,15,False,1,True,1452.9,1408.3,-639.2,64
+130,20,True,1,True,2870.4,2601.0,-1913.6,58
+130,25,True,1,True,4002.9,3680.4,-2966.7,52
+170,15,False,1,True,858.1,829.6,-9.9,52
+170,20,True,1,True,1999.6,1770.5,-10.4,48
+170,25,True,1,True,2956.5,2641.7,-922.9,44

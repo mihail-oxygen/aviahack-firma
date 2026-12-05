@@ -1,0 +1,258 @@
+{
+  "status": "offline_research_not_real_aircraft_risk_probability",
+  "considered_scenarios_per_arm": 5,
+  "category_counts": {
+    "baseline": {
+      "simulated_delivery_success": 0,
+      "preliminarily_cancelled_research_scenario": 0,
+      "simulated_critical_outcome": 0,
+      "not_evaluated": 5
+    },
+    "risk_review": {
+      "simulated_delivery_success": 0,
+      "preliminarily_cancelled_research_scenario": 3,
+      "simulated_critical_outcome": 0,
+      "not_evaluated": 2
+    }
+  },
+  "unverified_scenarios_per_arm": {
+    "baseline": 5,
+    "risk_review": 5
+  },
+  "comparison": {
+    "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+    "physical_outcome_difference_claim": null,
+    "interpretation": "same simulation evidence; research holds do not prove prevented accidents or successful delivery"
+  },
+  "existing_Astar_route": {
+    "waypoints": 134,
+    "length_m": 94803.409,
+    "local_crs": "+proj=aeqd +lat_0=65.50013888888888 +lon_0=130.49972222222223 +datum=WGS84 +units=m +no_defs +type=crs",
+    "start_requested_latlon": [
+      65.12,
+      130.12
+    ],
+    "goal_requested_latlon": [
+      65.86,
+      130.86
+    ]
+  },
+  "S1_legacy_LTE_metrics": {
+    "status": "partial_historical_simulation_metrics_not_delivery_outcomes",
+    "runs": 5,
+    "wind_phases_s": [
+      0,
+      60,
+      120,
+      180,
+      240
+    ],
+    "reported_flight_route_km": 94.761,
+    "route_length_difference_from_Astar_report_m": 42.409,
+    "mean_endpoint_error_m": 412.43,
+    "min_endpoint_error_m": 112.93,
+    "max_endpoint_error_m": 632.74,
+    "mean_abs_cross_track_m": 108.314,
+    "maximum_cross_track_m": 928.08,
+    "delivery_successes": null,
+    "critical_outcomes": null
+  },
+  "S3_wind_only_context": {
+    "status": "partial_wind_only_not_combined_S3",
+    "rows": 6,
+    "core_wind_mps": [
+      15.0,
+      20.0,
+      25.0
+    ],
+    "maximum_cross_track_m": 4002.9
+  },
+  "conditional_economic_inputs_not_outcomes": {
+    "additional_loss_per_failed_delivery_rub_assumed": {
+      "base": 30000,
+      "cautious": 20000
+    },
+    "cargo_value_rub": null,
+    "aircraft_value_rub": null,
+    "failure_probabilities": null,
+    "expected_loss_rub": null,
+    "not_added_to_economics_results": true
+  },
+  "energy_context_not_this_route": {
+    "status": "synthetic_assumption_not_flight_prediction",
+    "illustrative_difference_wh": 1583.33,
+    "cannot_infer_aircraft_loss_or_route_feasibility": true
+  },
+  "source_sha256": {
+    "route": "e3b542787d707cfdb431419015b450937ed1df676dee00041d329520443244ee",
+    "route_report": "8a4d3615c06c91869350d441aa69e18e103c2062dcfcbbf9033425a277658848",
+    "legacy_lte_evaluation": "bc548813f99e7ae2c36ef2cca48d4ac1e6ac2bfe77c4a56b8670d12c6f412b21",
+    "wind_only_stress": "71c43b44504892affcb6a4f30efda2b966bc19f4a45eb4761654fe21a0a08eef",
+    "coverage": "d7afd5d16e9b0562441a9f37d7ec578ba4eb5e888ee7667a98937cedcb42a6c7",
+    "historical_wind": "a3bbb47325b36caf5abcc4a42ae701edd034242a06e6d2defbd390528465fc0a",
+    "energy": "9688f4003b92ba5c42d06b46d013580313ba89c4b91b734f00097f1309c093c7",
+    "economics": "e8bc6a0e71afbd8b04b00aac62d11a70a55950ae7f099449c0de4934aa4e5df9"
+  },
+  "rows": [
+    {
+      "arm": "baseline",
+      "scenario_id": "S0",
+      "outcome_status": "not_evaluated",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "risk_review",
+      "scenario_id": "S0",
+      "outcome_status": "not_evaluated",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "baseline",
+      "scenario_id": "S1",
+      "outcome_status": "not_evaluated",
+      "metric_status": "partial_historical_simulation_metrics_not_delivery_outcomes",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": 5,
+      "mean_endpoint_error_m": 412.43,
+      "maximum_cross_track_m": 928.08,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "risk_review",
+      "scenario_id": "S1",
+      "outcome_status": "not_evaluated",
+      "metric_status": "partial_historical_simulation_metrics_not_delivery_outcomes",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": 5,
+      "mean_endpoint_error_m": 412.43,
+      "maximum_cross_track_m": 928.08,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "baseline",
+      "scenario_id": "S2",
+      "outcome_status": "not_evaluated",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "risk_review",
+      "scenario_id": "S2",
+      "outcome_status": "preliminarily_cancelled_research_scenario",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "baseline",
+      "scenario_id": "S3",
+      "outcome_status": "not_evaluated",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "risk_review",
+      "scenario_id": "S3",
+      "outcome_status": "preliminarily_cancelled_research_scenario",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "baseline",
+      "scenario_id": "S4",
+      "outcome_status": "not_evaluated",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    },
+    {
+      "arm": "risk_review",
+      "scenario_id": "S4",
+      "outcome_status": "preliminarily_cancelled_research_scenario",
+      "metric_status": "not_evaluated",
+      "shared_input_sha256": "cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919",
+      "simulation_runs_with_partial_metrics": null,
+      "mean_endpoint_error_m": null,
+      "maximum_cross_track_m": null,
+      "successful_deliveries": null,
+      "simulated_critical_outcomes": null,
+      "delivery_disruption_observed": null,
+      "cargo_loss_rub": null,
+      "aircraft_loss_rub": null,
+      "additional_expenses_rub": null
+    }
+  ]
+}

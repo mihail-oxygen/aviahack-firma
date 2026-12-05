@@ -1,0 +1,11 @@
+arm,scenario_id,outcome_status,metric_status,shared_input_sha256,simulation_runs_with_partial_metrics,mean_endpoint_error_m,maximum_cross_track_m,successful_deliveries,simulated_critical_outcomes,delivery_disruption_observed,cargo_loss_rub,aircraft_loss_rub,additional_expenses_rub
+baseline,S0,not_evaluated,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,
+risk_review,S0,not_evaluated,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,
+baseline,S1,not_evaluated,partial_historical_simulation_metrics_not_delivery_outcomes,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,5,412.43,928.08,,,,,,
+risk_review,S1,not_evaluated,partial_historical_simulation_metrics_not_delivery_outcomes,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,5,412.43,928.08,,,,,,
+baseline,S2,not_evaluated,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,
+risk_review,S2,preliminarily_cancelled_research_scenario,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,
+baseline,S3,not_evaluated,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,
+risk_review,S3,preliminarily_cancelled_research_scenario,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,
+baseline,S4,not_evaluated,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,
+risk_review,S4,preliminarily_cancelled_research_scenario,not_evaluated,cb39b4f3175f20bc02317245e54740f1373f9cd1cfcf665335def6892aaf1919,,,,,,,,,

@@ -1,0 +1,37 @@
+{
+  "algorithm": "astar",
+  "length_m": 94803.40872214247,
+  "expanded": 27440,
+  "waypoints": 134,
+  "calculation_seconds": 2.120998399999735,
+  "start_requested_latlon": [
+    65.12,
+    130.12
+  ],
+  "goal_requested_latlon": [
+    65.86,
+    130.86
+  ],
+  "start_actual_xyz": [
+    -18003.09123568694,
+    -42376.151595577816,
+    1500
+  ],
+  "goal_actual_xyz": [
+    16486.98254117898,
+    40002.46764903538,
+    1000
+  ],
+  "local_crs": "+proj=aeqd +lat_0=65.50013888888888 +lon_0=130.49972222222223 +datum=WGS84 +units=m +no_defs +type=crs",
+  "limits": {
+    "min_agl_m": 100.0,
+    "max_agl_m": 500.0,
+    "max_altitude_m": 2000.0,
+    "altitude_step_m": 50,
+    "max_route_m": 200000,
+    "max_climb_gradient": 0.15,
+    "max_descent_gradient": 0.15
+  },
+  "validation": "original DEM sampled every <=10 horizontal metres",
+  "endpoint_policy": "nearest coarse cell centre; free permitted endpoint altitude"
+}

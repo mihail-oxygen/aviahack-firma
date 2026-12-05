@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "kind": "offline_research_risk_register_not_flight_decision",
+  "analysis_date": "2026-12-05",
+  "main_input_commit": "e494e2410dbd4386a98031684a2d9b1d1b7b3b8f",
+  "source_snapshot": {
+    "branch_tip": "7ce3da5134b04c5dfba1b566b20d307c7bbd0776",
+    "route": {"path": "risk_analysis/source/route.csv", "origin": "feature/route-wind-cellular-simulation:data/routes/route.csv", "last_change_commit": "0571a0da607ba16230004d011698b1bce020f594", "sha256": "e3b542787d707cfdb431419015b450937ed1df676dee00041d329520443244ee", "units": "local AEQD x/y/z metres"},
+    "route_report": {"path": "risk_analysis/source/report.json", "origin": "feature/route-wind-cellular-simulation:data/routes/report.json", "last_change_commit": "d390d927b6c07646805bc05c264df7fbb52e4480", "sha256": "8a4d3615c06c91869350d441aa69e18e103c2062dcfcbbf9033425a277658848", "units": "metres, degrees, seconds"},
+    "legacy_lte_evaluation": {"path": "risk_analysis/source/flight_evaluation.csv", "origin": "feature/route-wind-cellular-simulation:data/routes/flight_evaluation.csv", "last_change_commit": "c370acf92f790b144e6068cfe39ef877ce770057", "sha256": "bc548813f99e7ae2c36ef2cca48d4ac1e6ac2bfe77c4a56b8670d12c6f412b21", "units": "metres, kilometres, wind phase seconds"},
+    "wind_only_stress": {"path": "risk_analysis/source/wind_stress.csv", "origin": "feature/route-wind-cellular-simulation:data/routes/wind_stress.csv", "last_change_commit": "ba80821615a5fc229c467dc5bd4f80787e7de25d", "sha256": "71c43b44504892affcb6a4f30efda2b966bc19f4a45eb4761654fe21a0a08eef", "units": "m/s, km/h, metres"}
+  },
+  "other_inputs": {
+    "coverage": {"path": "data/synthetic/connectivity/synthetic_coverage_zones.geojson", "status": "synthetic", "limitation": "not measured LTE coverage"},
+    "historical_wind": {"path": "data/processed/wind_quality.json", "status": "ERA5_reanalysis", "limitation": "hourly, not short gust telemetry"},
+    "energy": {"path": "energy/results.json", "status": "synthetic_assumption", "limitation": "illustrative durations and power, not this route"},
+    "economics": {"path": "economics/assumptions.json", "status": "synthetic_assumption", "limitation": "no customer costs or asset values"}
+  },
+  "comparison_design": {
+    "unit": "one named research scenario; legacy LTE metrics have five wind-phase repetitions",
+    "baseline": "read available simulation outputs without offline risk triage",
+    "risk_review": "same source outputs and conditions; flag S2/S3/S4 as preliminarily held research scenarios because evidence is insufficient",
+    "review_policy_status": "synthetic_assumption_for_research_triage_only",
+    "no_physical_effect_claim": "risk review does not modify trajectory, prevent accidents, or prove delivery",
+    "success_definition": "requires explicit delivered/arrival outcome, absent from source CSV",
+    "critical_definition": "requires explicit modeled critical event, absent from source CSV"
+  },
+  "scenarios": [
+    {
+      "id": "S0", "event": "No modeled fault; control condition",
+      "possible_consequences": ["ordinary delivery or delay; outcome not recorded"],
+      "available_data": ["existing A* route geometry and DEM report", "ERA5 historical weather context"],
+      "simulator_capability": "could run a control, but no committed no-fault result on this route was found",
+      "published_metric_source": null,
+      "unmodeled_consequences": ["actual delivery success", "real aircraft reliability"],
+      "future_operator_measures": ["agree comparable control runs", "record arrival, time, cargo and safety events"],
+      "research_review_hold": false
+    },
+    {
+      "id": "S1", "event": "LTE unavailable while GNSS remains available",
+      "possible_consequences": ["telemetry delay/loss", "limited ground updates", "route deviation or missed delivery"],
+      "available_data": ["five historical legacy simulated flights with signal_losses=1", "endpoint and cross-track error in metres"],
+      "simulator_capability": "synthetic LTE blackout and legacy timed schedule; recorded lateral/endpoint metrics, no delivery flag",
+      "published_metric_source": "risk_analysis/source/flight_evaluation.csv",
+      "unmodeled_consequences": ["real LTE radio link", "actual cargo delivery", "aircraft loss"],
+      "future_operator_measures": ["measure LTE and GNSS separately", "record actual arrival and telemetry continuity", "agree loss-of-link procedures"],
+      "research_review_hold": false
+    },
+    {
+      "id": "S2", "event": "LTE and GNSS unavailable simultaneously",
+      "possible_consequences": ["telemetry unavailable", "position estimate drift", "route deviation"],
+      "available_data": ["current feature-branch simulator includes synthetic GNSS/INS loss logic"],
+      "simulator_capability": "code can simulate synthetic GNSS loss, but no paired committed result for the existing A* route is available",
+      "published_metric_source": null,
+      "unmodeled_consequences": ["validated real INS performance", "real navigation recovery", "delivery or aircraft loss"],
+      "future_operator_measures": ["agree GNSS-loss test protocol and safe abort", "obtain sensor/INS specifications and logs"],
+      "research_review_hold": true
+    },
+    {
+      "id": "S3", "event": "Headwind together with low battery temperature",
+      "possible_consequences": ["longer time and higher energy demand", "reduced available battery energy", "delivery disruption"],
+      "available_data": ["ERA5 hourly wind context", "historical wind-only stress table", "synthetic energy sensitivity"],
+      "simulator_capability": "wind-only stress is recorded; combined headwind, battery temperature and real power are not modeled",
+      "published_metric_source": null,
+      "unmodeled_consequences": ["battery temperature trajectory", "power limits", "actual range or safe reserve"],
+      "future_operator_measures": ["obtain model-specific power and battery thermal curves", "agree weather measurement and go/no-go procedures"],
+      "research_review_hold": true
+    },
+    {
+      "id": "S4", "event": "Loss of thrust",
+      "possible_consequences": ["loss of controllability", "cargo or aircraft damage", "delivery disruption"],
+      "available_data": ["no thrust-failure event or failure frequency in published simulation"],
+      "simulator_capability": "not modeled",
+      "published_metric_source": null,
+      "unmodeled_consequences": ["flight dynamics after thrust loss", "recovery or landing", "cargo/aircraft loss"],
+      "future_operator_measures": ["obtain manufacturer failure-mode and reliability data", "agree emergency procedures and test authorization"],
+      "research_review_hold": true
+    }
+  ]
+}
