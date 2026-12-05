@@ -187,3 +187,7 @@ economics/calculator.py
 economics/assumptions.json
 economics/results.json
 economics/README.md
+
+## ML на высокочастотных измерениях
+
+Ridge и CatBoost переобучены на реальных 10-Гц измерениях с секундным агрегированием, горизонты 30–400 с. Отчёт: [ml_wind/SECOND_SCALE_RESULTS.md](ml_wind/SECOND_SCALE_RESULTS.md). На независимой третьей записи преимущество ML над Калманом не подтверждено; система координат датчика не является географической.

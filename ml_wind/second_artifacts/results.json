@@ -1,0 +1,237 @@
+{
+  "source": "Zenodo 10.5281/zenodo.17988010; real 10Hz aggregated vectors to 1s",
+  "frame": "sensor X toward nose; Y toward increasing reported angle; flow vector = -speed*(cos,sin); NOT geographic U/V",
+  "split": {
+    "train": {
+      "segment": "pole_20251207_125156_125400-130959",
+      "seconds": 971,
+      "examples": 512
+    },
+    "validation": {
+      "segment": "pole_20251208_063023_063400-065059",
+      "seconds": 1020,
+      "examples": 561
+    },
+    "test": {
+      "segment": "pole_20251212_155012_155444-161429",
+      "seconds": 1186,
+      "examples": 727
+    }
+  },
+  "selection": "mean component MAE across 30/60/120/240/400 s on validation ONLY",
+  "candidates": {
+    "persistence": [
+      {
+        "parameter": null,
+        "validation_mae": 0.2619531341416846
+      }
+    ],
+    "ema": [
+      {
+        "parameter": 0.1,
+        "validation_mae": 0.2588036751556277
+      },
+      {
+        "parameter": 0.25,
+        "validation_mae": 0.260267136952649
+      },
+      {
+        "parameter": 0.5,
+        "validation_mae": 0.2609753831333615
+      }
+    ],
+    "kalman": [
+      {
+        "parameter": 0.001,
+        "validation_mae": 0.25747947602312754
+      },
+      {
+        "parameter": 0.03,
+        "validation_mae": 0.260424841111031
+      },
+      {
+        "parameter": 0.3,
+        "validation_mae": 0.2613223115918204
+      }
+    ],
+    "ridge": [
+      {
+        "validation_mae": 1.1163295556380437,
+        "parameter": 1.0,
+        "train_s": 0.015911300004518125,
+        "peak_training_process_rss_bytes": 167931904
+      },
+      {
+        "validation_mae": 0.9661231350987846,
+        "parameter": 100.0,
+        "train_s": 0.0024231999996118248,
+        "peak_training_process_rss_bytes": 168747008
+      },
+      {
+        "validation_mae": 0.24302699608096337,
+        "parameter": 10000.0,
+        "train_s": 0.0020146999959251843,
+        "peak_training_process_rss_bytes": 168747008
+      }
+    ],
+    "catboost": [
+      {
+        "validation_mae": 0.40771567062521286,
+        "parameter": 3,
+        "train_s": 1.4283512000038172,
+        "peak_training_process_rss_bytes": 189263872
+      },
+      {
+        "validation_mae": 0.4161093213109164,
+        "parameter": 5,
+        "train_s": 5.63674170000013,
+        "peak_training_process_rss_bytes": 242216960
+      }
+    ]
+  },
+  "test": {
+    "persistence": {
+      "mae": 1.5758125854887766,
+      "rmse": 2.0451449344156436,
+      "horizons": {
+        "30": {
+          "mae": 1.3711954764345504,
+          "rmse": 1.7977706916755383
+        },
+        "60": {
+          "mae": 1.4917069090162023,
+          "rmse": 1.9347894483163959
+        },
+        "120": {
+          "mae": 1.5596835009725436,
+          "rmse": 2.0560969129322997
+        },
+        "240": {
+          "mae": 1.7562313341788394,
+          "rmse": 2.266328151326943
+        },
+        "400": {
+          "mae": 1.700245706841747,
+          "rmse": 2.1386728454345474
+        }
+      }
+    },
+    "ema": {
+      "mae": 1.3856680351543587,
+      "rmse": 1.7877889432438454,
+      "horizons": {
+        "30": {
+          "mae": 1.196824424497363,
+          "rmse": 1.549161047785004
+        },
+        "60": {
+          "mae": 1.2669564347853806,
+          "rmse": 1.6598208157070038
+        },
+        "120": {
+          "mae": 1.3505682676010875,
+          "rmse": 1.7603476475645707
+        },
+        "240": {
+          "mae": 1.5747447055366812,
+          "rmse": 2.0082236713901187
+        },
+        "400": {
+          "mae": 1.5392463433512815,
+          "rmse": 1.9220445575163974
+        }
+      }
+    },
+    "kalman": {
+      "mae": 1.3541762041956613,
+      "rmse": 1.747312612688606,
+      "horizons": {
+        "30": {
+          "mae": 1.1667467150650992,
+          "rmse": 1.519097680545893
+        },
+        "60": {
+          "mae": 1.225294323159875,
+          "rmse": 1.6097540348636925
+        },
+        "120": {
+          "mae": 1.3201892543149372,
+          "rmse": 1.7165947515429376
+        },
+        "240": {
+          "mae": 1.552603378431644,
+          "rmse": 1.9634098193169716
+        },
+        "400": {
+          "mae": 1.5060473500067517,
+          "rmse": 1.8880851031901345
+        }
+      }
+    },
+    "ridge": {
+      "mae": 1.4846785097832143,
+      "rmse": 1.9316226827824134,
+      "horizons": {
+        "30": {
+          "mae": 1.3447017408864992,
+          "rmse": 1.757292234410917
+        },
+        "60": {
+          "mae": 1.472600470104613,
+          "rmse": 1.9305931995362862
+        },
+        "120": {
+          "mae": 1.455409453468418,
+          "rmse": 1.912524937027985
+        },
+        "240": {
+          "mae": 1.6303380669848468,
+          "rmse": 2.1051387945897666
+        },
+        "400": {
+          "mae": 1.5203428174716953,
+          "rmse": 1.936802484700033
+        }
+      },
+      "model_bytes": 4865
+    },
+    "catboost": {
+      "mae": 1.513035676675286,
+      "rmse": 1.9731298938427142,
+      "horizons": {
+        "30": {
+          "mae": 1.2920647572292905,
+          "rmse": 1.6988452276738732
+        },
+        "60": {
+          "mae": 1.3834564086103431,
+          "rmse": 1.8084608388173267
+        },
+        "120": {
+          "mae": 1.514769286871108,
+          "rmse": 1.9866398517564572
+        },
+        "240": {
+          "mae": 1.6782849689736619,
+          "rmse": 2.1701319824475216
+        },
+        "400": {
+          "mae": 1.6966029616920257,
+          "rmse": 2.1571720967331536
+        }
+      },
+      "model_bytes": 163112
+    }
+  },
+  "selected_parameters": {
+    "persistence": null,
+    "ema": 0.1,
+    "kalman": 0.001,
+    "ridge": 10000.0,
+    "catboost": 3
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "selected_ml": "ridge",
+  "selected_math": "kalman",
+  "selected_overall": "ridge"
+}

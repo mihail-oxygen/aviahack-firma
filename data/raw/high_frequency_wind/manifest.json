@@ -1,0 +1,42 @@
+{
+  "source": "Zenodo 10.5281/zenodo.17988010",
+  "record_url": "https://zenodo.org/records/17988010",
+  "archive_url": "https://zenodo.org/records/17988010/files/turbulence_dataset.zip?download=1",
+  "archive_bytes": 271578444,
+  "retrieved_utc": "2026-12-05T10:21:45.611843+00:00",
+  "nominal_frequency_hz": 10,
+  "wind_speed_unit": "m/s",
+  "measurement_coordinates": null,
+  "sensor_height_agl_m": null,
+  "archive_md5_published_not_verified": "bbb7a3a49a1d9bd830e3c0318bf23296",
+  "download_method": "HTTP Range ZIP member extraction; full archive not downloaded",
+  "license": "CC-BY-4.0",
+  "selected_raw_files": [
+    {
+      "zip_member": "raw/pole_ULSA_PRO/ULSA_PRO_10hz_select/pole_20251207_125156_125400-130959.csv",
+      "local_file": "data/raw/high_frequency_wind/pole_20251207_125156_125400-130959.csv",
+      "bytes": 460996,
+      "zip_crc32": "d00966fe",
+      "sha256": "a2c608eabde21e1cb61d475ccdbcbdd1d92f420201b3311c021cf60a2a9e5c54"
+    },
+    {
+      "zip_member": "raw/pole_ULSA_PRO/ULSA_PRO_10hz_select/pole_20251208_063023_063400-065059.csv",
+      "local_file": "data/raw/high_frequency_wind/pole_20251208_063023_063400-065059.csv",
+      "bytes": 464404,
+      "zip_crc32": "8181dce1",
+      "sha256": "8561d688b13bf49567cbc30df9934977612010499f826161d92e9a1042745e8c"
+    },
+    {
+      "zip_member": "raw/pole_ULSA_PRO/ULSA_PRO_10hz_select/pole_20251212_155012_155444-161429.csv",
+      "local_file": "data/raw/high_frequency_wind/pole_20251212_155012_155444-161429.csv",
+      "bytes": 537266,
+      "zip_crc32": "ca8c080f",
+      "sha256": "6e0aabcfab1e0434d012c8b2b1a4d013aaec47fd2b8e1abbf24c737a3b7fdef4"
+    }
+  ],
+  "dictionary": {
+    "local_file": "data/raw/high_frequency_wind/data_dictionary.csv",
+    "published_md5_verified": "64552ab964c9ca318c7caab6a50e08a4",
+    "sha256": "43ce3bdf42f8d5db934abdf3158816715f30794788b79375bb2e30e65d28a2b2"
+  }
+}
