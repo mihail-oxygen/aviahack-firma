@@ -1,0 +1,14 @@
+{
+  "ridge": {
+    "inference_us": 252.95870000263676,
+    "rss_loaded_bytes": 154116096,
+    "rss_load_increment_bytes": 121913344,
+    "rss_after_inference_bytes": 154267648
+  },
+  "catboost": {
+    "inference_us": 336.5988000005018,
+    "rss_loaded_bytes": 94650368,
+    "rss_load_increment_bytes": 62365696,
+    "rss_after_inference_bytes": 97411072
+  }
+}
