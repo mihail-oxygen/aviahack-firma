@@ -303,3 +303,14 @@ economics/README.md
 Источники реальной справочной подложки (OpenCellID/ClickHouse, OSM/Geofabrik) и необходимость синтетики для симуляции при нехватке подтверждённых данных покрытия описаны в [REAL_DATA_SOURCES.md](docs/REAL_DATA_SOURCES.md).
 
 Погода и энергетика: [исследование аккумуляторов моделей DexAero](docs/DEXAERO_BATTERY_RESEARCH.md) — найденные характеристики, ограничения по морозу и недостающие данные для расчёта маршрута.
+
+
+## Покрытие на 3D-карте — отдельный просмотрщик
+
+[Инструкция и команды CMD](docs/COVERAGE_ON_TERRAIN.md). Запуск: `python -B scripts/visualize_terrain_coverage.py`; сохранение снимка: добавьте `--screenshot --vertical-exaggeration 4`. Зависимости: `requirements-coverage-visualization.txt` (проверено на Python 3.12).
+
+На существующем реальном DEM показаны точки синтетического покрытия выбранного AGL-слоя; исходные данные не пересчитываются по новому рельефу. Для 100 м в тайл попадают 5 140 точек. Все 13 реальных справочных объектов вне этого тайла — здесь их 0. Цвета: зелёный — доступно, жёлтый — ухудшено, красный — недоступно; это статусы синтетики, не измерения сети.
+
+![Синтетическое покрытие на реальном DEM; отображение Z ×4](data/terrain/visualizations/coverage_overlay/terrain_coverage.png)
+
+[Объединённая выборка GeoJSON](data/terrain/visualizations/coverage_overlay/coverage_on_terrain.geojson), [отчёт совмещения](data/terrain/visualizations/coverage_overlay/overlay_report.json). Полный исходный слой сохранён. Этот просмотрщик не меняет маршруты или поведение модели полёта.
