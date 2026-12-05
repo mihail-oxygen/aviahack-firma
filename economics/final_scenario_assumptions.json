@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "status": "synthetic_conditional_research_not_customer_forecast",
+  "economic_anchor_scenario": "base",
+  "common_infrastructure_scenario": "customer_base",
+  "horizon_years": 5,
+  "route_interpretation": {
+    "S1": "synthetic detour applies only to affected_share; only variable_cost_share of extra distance changes monetary transport cost",
+    "S2": "synthetic direct-route reference without product; not a measured loss-of-connection flight",
+    "S3": "same synthetic direct-route reference with product investment and support; no route or reliability benefit attributed to the product"
+  },
+  "observed_failure_probabilities": null,
+  "observed_helicopter_dispatch_fraction": null,
+  "observed_helicopter_unit_cost_rub": null,
+  "conditional_cases": [
+    {
+      "id": "equal_risk",
+      "description": "Same hypothetical 5% failed-delivery probability in all arms; no product reliability benefit.",
+      "failure_probabilities": {"S1": 0.05, "S2": 0.05, "S3": 0.05},
+      "helicopter_dispatch_fraction": 0.5,
+      "helicopter_unit_cost_rub": 200000
+    },
+    {
+      "id": "hypothetical_product_reduction",
+      "description": "Unproven reduction from 5% to 3% only in S3, for sensitivity analysis.",
+      "failure_probabilities": {"S1": 0.05, "S2": 0.05, "S3": 0.03},
+      "helicopter_dispatch_fraction": 0.5,
+      "helicopter_unit_cost_rub": 200000
+    },
+    {
+      "id": "hypothetical_product_worse",
+      "description": "Unproven increase from 5% to 8% in S3, for downside sensitivity.",
+      "failure_probabilities": {"S1": 0.05, "S2": 0.05, "S3": 0.08},
+      "helicopter_dispatch_fraction": 0.5,
+      "helicopter_unit_cost_rub": 200000
+    },
+    {
+      "id": "lower_helicopter_price",
+      "description": "Same hypothetical 5% probability, lower unverified helicopter unit price.",
+      "failure_probabilities": {"S1": 0.05, "S2": 0.05, "S3": 0.05},
+      "helicopter_dispatch_fraction": 0.5,
+      "helicopter_unit_cost_rub": 100000
+    },
+    {
+      "id": "higher_helicopter_price",
+      "description": "Same hypothetical 5% probability, higher unverified helicopter unit price.",
+      "failure_probabilities": {"S1": 0.05, "S2": 0.05, "S3": 0.05},
+      "helicopter_dispatch_fraction": 0.5,
+      "helicopter_unit_cost_rub": 300000
+    },
+    {
+      "id": "no_helicopter_dispatch",
+      "description": "Same hypothetical 5% probability and zero assumed helicopter dispatches.",
+      "failure_probabilities": {"S1": 0.05, "S2": 0.05, "S3": 0.05},
+      "helicopter_dispatch_fraction": 0,
+      "helicopter_unit_cost_rub": 200000
+    }
+  ],
+  "cost_boundaries": [
+    "The 8 RUB/kg-km reference and 109.6/89.3 km route lengths come from synthetic economics assumptions, not completed simulated deliveries.",
+    "Additional loss per failed delivery excludes already counted transport, infrastructure, and helicopter costs.",
+    "Customer-base infrastructure electricity is already inside annual OPEX; no second flight-electricity charge is added.",
+    "Aircraft and cargo loss values, real failed-delivery probabilities, helicopter contracts, and measured flight energy are unknown.",
+    "The additional civilian infrastructure option and its incremental benefits are not added to the three-arm comparison."
+  ]
+}
