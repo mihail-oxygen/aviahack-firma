@@ -66,6 +66,12 @@
 
 ### mihail-oxygen
 
+- 2026-12-05 — mihail-oxygen (автор коммита): отдельный просмотрщик `scripts/visualize_terrain_coverage.py`, выборка GeoJSON, PNG, отчёт, зависимости и тесты перенесены из `feature/coverage-on-3d` в `main`. Инструкция CMD обновлена для main; исходный `scripts/visualize_terrain.py` и полные датасеты сохранены.
+
+
+- 2026-12-05 — mihail-oxygen (автор коммита), ветка `feature/coverage-on-3d`: добавлен отдельный [3D-просмотрщик покрытия](scripts/visualize_terrain_coverage.py), использующий сетку существующего визуализатора. Синтетические статусы не пересчитаны по реальному DEM; XY сведены в ту же AEQD, Z размещения = DEM +35 м. Полные исходники и старый визуализатор сохранены. На слое 100 м в тайл попали 5 140 точек (504 доступны, 1 251 ухудшены, 3 385 недоступны); все 13 реальных справочных объектов вне тайла. Экспортированы [GeoJSON](data/terrain/visualizations/coverage_overlay/coverage_on_terrain.geojson), [отчёт](data/terrain/visualizations/coverage_overlay/overlay_report.json) и [PNG с отображением Z ×4](data/terrain/visualizations/coverage_overlay/terrain_coverage.png). [Инструкция CMD](docs/COVERAGE_ON_TERRAIN.md), отдельные зависимости; 6 тестов координат/высот/границ/NoData/семантики прошли, полный слой и снимок проверены. Модель полёта не изменялась.
+
+
 - 2026-12-05 — mihail-oxygen (автор коммита): опубликовано [количественное сравнение сохранённых симуляций](data/processed/simulation_comparison/README.md), [CSV](data/processed/simulation_comparison/comparison.csv), [JSON](data/processed/simulation_comparison/comparison.json), [пары сценариев](data/processed/simulation_comparison/paired_scenarios.csv), два графика SVG/PNG и [файл передачи энергетике/экономике](data/processed/simulation_comparison/energy_economics_handoff.json). Снимки модели, погодного сценария и результатов закреплены на `4c5a65d`, проверены SHA-256. База — `autopilot`, добавка — `persistence`; модель не менялась, новых прогонов нет.
 
 #### Результаты для финальной презентации: не объединять два эксперимента

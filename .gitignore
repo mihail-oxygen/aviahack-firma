@@ -11,3 +11,6 @@ data/processed/wind_dataset.csv
 
 # Reproducible transfer archives.
 handoff/
+
+# Isolated environment for the coverage/terrain viewer.
+.venv-coverage/
