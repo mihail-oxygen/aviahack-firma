@@ -66,6 +66,28 @@ class BlackoutTests(unittest.TestCase):
         self.assertLess(names.index('instruction_delivered'), names.index('link_lost'))
         self.assertLess(sim.instruction_delivered_time, sim.link_transitions[0][0])
 
+    def test_offline_turns_are_fixed_before_unknown_wind(self):
+        def quality(x, y):
+            if x < 300:
+                return float(np.clip((300-x)/100, 0, 1))
+            return 0. if x < 700 else 1.
+
+        flights = []
+        for hidden_wind in (3., 10.):
+            wind = lambda x,y,z,t,hidden_wind=hidden_wind: (0., 3. if x < 300 else hidden_wind, 0.)
+            sim = CellularSimulation([[0,0,500],[1000,0,500]], speed_mps=20,
+                                     wind=wind, forecast_wind=lambda *args: (0,0,0),
+                                     signal_quality=quality)
+            sim.step(25)
+            self.assertFalse(sim.link_up)
+            self.assertFalse(sim.active)
+            self.assertGreater(len(sim.onboard_plan['turn_schedule']), 2)
+            self.assertTrue(all(e.get('scheduled') for e in sim.events if e['event']=='onboard_command'))
+            flights.append(sim)
+        self.assertEqual(flights[0].onboard_plan['turn_schedule'], flights[1].onboard_plan['turn_schedule'])
+        self.assertAlmostEqual(flights[0].command, flights[1].command)
+        self.assertGreater(abs(flights[1].error-flights[0].error), 40.)
+
 
 if __name__ == '__main__':
     unittest.main()
