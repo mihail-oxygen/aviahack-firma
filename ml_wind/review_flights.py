@@ -27,7 +27,7 @@ def route_distance(xy, points):
 
 
 def run_flight(method, record, route_name, rotation, gap, *, navigation_method=None, seed=7,
-               connected_s=40, online_margin=.1):
+               connected_s=40, online_margin=.1, ridge_weight=.5):
     history, future = record['history'], record['future']
     duration = connected_s+gap+25
     length = 20.*(duration+(400 if connected_s > 40 else 60))
@@ -64,6 +64,10 @@ def run_flight(method, record, route_name, rotation, gap, *, navigation_method=N
             from ml_wind.online import OnlineSimulationAdapter
             predictor = OnlineSimulationAdapter(shadow=method=='shadow',margin=online_margin,
                 rotation_deg=rotation,history=(history+noise)[:-1],timestamps=np.arange(-59.,0.))
+        elif method=='blend':
+            from ml_wind.averaging import AveragingWindForecaster
+            predictor=SimulationForecastAdapter(AveragingWindForecaster(ridge_weight),rotation,
+                (history+noise)[:-1],np.arange(-59.,0.))
         else:
             predictor = SimulationForecastAdapter(WindForecaster(method), rotation,
                 (history+noise)[:-1], np.arange(-59., 0.))

@@ -1,0 +1,60 @@
+{
+  "validation": [
+    {
+      "episode": "validation_0",
+      "origin_utc": "2025-10-19T03:43:43",
+      "speed_at_origin_mps": 1.0799999237060547,
+      "fraction": 0.35,
+      "preferred_5to10_found": null,
+      "file": "validation_0.npz",
+      "sha256": "f88feeef3c89af185d914e7ceb61bc28c303d2a90126d4a35494959efcefa33d"
+    },
+    {
+      "episode": "validation_1",
+      "origin_utc": "2025-10-27T23:30:40",
+      "speed_at_origin_mps": 1.3700000047683716,
+      "fraction": 0.65,
+      "preferred_5to10_found": null,
+      "file": "validation_1.npz",
+      "sha256": "ee5af1c89452aa4ed82709c4252166a870e563495a1bf6574f414e8197953e90"
+    },
+    {
+      "episode": "validation_2",
+      "origin_utc": "2025-11-05T23:34:22",
+      "speed_at_origin_mps": 5.670000076293945,
+      "fraction": 0.9,
+      "preferred_5to10_found": true,
+      "file": "validation_2.npz",
+      "sha256": "e701b0e9fb73e4ff684435e5bcd25d41da253f30e1857d538ff4c575c6cb09b4"
+    }
+  ],
+  "test": [
+    {
+      "episode": "test_0",
+      "origin_utc": "2025-11-17T16:44:16",
+      "speed_at_origin_mps": 1.0299999713897705,
+      "fraction": 0.35,
+      "preferred_5to10_found": null,
+      "file": "test_0.npz",
+      "sha256": "6bc793820a4bccb624b33ca1ba86523fa2ee3b18a163bd037cffa2d5a0550cc5"
+    },
+    {
+      "episode": "test_1",
+      "origin_utc": "2025-11-26T14:57:34",
+      "speed_at_origin_mps": 0.7799999713897705,
+      "fraction": 0.65,
+      "preferred_5to10_found": null,
+      "file": "test_1.npz",
+      "sha256": "acde26bec4cdda5b10c6ebe4fbaf35e19d3b4b41ecc12f330ec2a50835aecb43"
+    },
+    {
+      "episode": "test_2",
+      "origin_utc": "2025-12-04T02:00:15",
+      "speed_at_origin_mps": 5.139999866485596,
+      "fraction": 0.9,
+      "preferred_5to10_found": true,
+      "file": "test_2.npz",
+      "sha256": "c2fe881f74e40274ff8cb3526eb7a783370a1d19e59b5bb53cc389db1d6651f1"
+    }
+  ]
+}

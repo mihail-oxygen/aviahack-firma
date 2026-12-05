@@ -6,7 +6,7 @@ from ml_wind.forecast import simulation_profile
 
 class ProfileTests(unittest.TestCase):
     def test_default_and_explicit_profiles_use_trained_interface(self):
-        for requested, expected in ((None,'ridge'),('ridge','ridge'),('ema','ema'),('auto','auto'),('shadow','shadow')):
+        for requested, expected in ((None,'ridge'),('ridge','ridge'),('ema','ema'),('auto','auto'),('shadow','shadow'),('blend','blend')):
             name, options = simulation_profile(requested, environ={})
             self.assertEqual(name, expected)
             self.assertEqual(options['control_mode'], 'persistence')
@@ -23,7 +23,7 @@ class ProfileTests(unittest.TestCase):
             simulation_profile('wrong',{})
 
     def test_both_profiles_deliver_plan_before_dual_loss_and_reset_history(self):
-        for name in ('ridge','ema'):
+        for name in ('ridge','ema','blend'):
             _, options = simulation_profile(name,{})
             holder={}
             sim=CellularSimulation([[0,0,500],[10000,0,500]], **options,

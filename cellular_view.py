@@ -172,6 +172,9 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
             history_label = f'{len(sim.wind_predictor.samples)}/60' if sim.wind_predictor else '—'
             method_label = profile_name.upper()
             online = getattr(sim.wind_predictor,'forecaster',None)
+            if profile_name=='blend':
+                w=online.ridge_weight
+                method_label=f'R{round(w*100)}/E{round((1-w)*100)}'
             if profile_name in ('auto','shadow'):
                 # Show what is actually on board while offline, not an unsent choice.
                 choices = (sim.onboard_plan or {}).get('forecast_choices',online.active)

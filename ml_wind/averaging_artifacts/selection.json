@@ -1,0 +1,10 @@
+{
+  "method": "blend75",
+  "ridge_weight": 0.75,
+  "validation_scores": {
+    "blend25": 1.0630235737233322,
+    "blend50": 1.0405402869918576,
+    "blend75": 1.0195732000600224
+  },
+  "rule": "minimum equal route/nav MAE ratios to paired Ridge; exact tie prefers 50/50"
+}

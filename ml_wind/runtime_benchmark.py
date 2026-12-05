@@ -7,7 +7,7 @@ import sys
 import time
 
 
-def probe(method):
+def probe(method, ridge_weight=None):
     import psutil
     process = psutil.Process()
     baseline = process.memory_info().rss
@@ -18,6 +18,9 @@ def probe(method):
     if method in ('auto','shadow'):
         from ml_wind.online import OnlineWindForecaster
         model = OnlineWindForecaster(shadow=method=='shadow')
+    elif method=='blend':
+        from ml_wind.averaging import AveragingWindForecaster,selected_weight
+        model=AveragingWindForecaster(selected_weight() if ridge_weight is None else ridge_weight)
     else:
         model = WindForecaster(parts[0])
     secondary = WindForecaster(parts[1]) if len(parts) == 2 else None
@@ -47,10 +50,11 @@ def probe(method):
         cpu_calls += 100
     cpu_us = (time.process_time()-start_cpu)*1e6/cpu_calls
     report = json.loads((ARTIFACTS/'results.json').read_text(encoding='utf-8'))
-    names = ('ridge','ema') if method in ('auto','shadow') else parts
+    names = ('ridge','ema') if method in ('auto','shadow','blend') else parts
     filenames = {report['validation_selection']['selected_models'][
         'ridge_matched' if name == 'ridge' else name].get('file') for name in names}
     return {'method': method, 'load_with_imports_s': load_s, 'python_baseline_rss_bytes': baseline,
+        'ridge_weight':getattr(model,'ridge_weight',None),
         'loaded_process_rss_bytes': loaded_rss, 'final_process_rss_bytes': process.memory_info().rss,
         'model_file_bytes': sum((ARTIFACTS/name).stat().st_size for name in filenames if name),
         'inference_median_us': float(np.median(wall)), 'inference_p95_us': float(np.quantile(wall, .95)),
@@ -63,10 +67,11 @@ def probe(method):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--probe', choices=('persistence', 'ema', 'kalman', 'ridge', 'catboost',
-                                           'ridge+ema', 'ema+ridge','auto','shadow'))
+                                           'ridge+ema', 'ema+ridge','auto','shadow','blend'))
+    parser.add_argument('--ridge-weight',type=float)
     args = parser.parse_args()
     if args.probe:
-        print(json.dumps(probe(args.probe)))
+        print(json.dumps(probe(args.probe,args.ridge_weight)))
     else:
         output = Path(__file__).with_name('review_artifacts')
         output.mkdir(exist_ok=True)

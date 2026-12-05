@@ -37,8 +37,12 @@ def simulation_profile(profile=None, environ=None):
         from ml_wind.online import OnlineSimulationAdapter, selected_margin
         return selected, dict(control_mode='persistence', wind_predictor=OnlineSimulationAdapter(
             shadow=selected=='shadow',margin=selected_margin()))
+    if selected=='blend':
+        from ml_wind.averaging import AveragingWindForecaster,selected_weight
+        return selected,dict(control_mode='persistence',wind_predictor=SimulationForecastAdapter(
+            AveragingWindForecaster(selected_weight()),rotation_deg=0.))
     if selected not in ('ridge', 'ema'):
-        raise ValueError('Forecast profile must be ridge, ema, auto or shadow')
+        raise ValueError('Forecast profile must be ridge, ema, auto, shadow or blend')
     adapter = SimulationForecastAdapter(WindForecaster(selected), rotation_deg=0.)
     return selected, dict(control_mode='persistence', wind_predictor=adapter)
 
