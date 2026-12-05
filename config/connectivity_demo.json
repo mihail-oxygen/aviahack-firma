@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "scenario_id": "kobyaysky-synthetic-terrain-v1",
+  "data_kind": "synthetic",
+  "seed": 20261205,
+  "scope": {
+    "customer": "Газпромнефть-Снабжение",
+    "osm_relation_id": 1399832,
+    "boundary_file": "coverage/data/kobyaysky_boundary.geojson",
+    "reference_file": "data/processed/communication_points_reference.geojson",
+    "extent": "entire_district"
+  },
+  "coordinates": {
+    "geographic_crs": "EPSG:4326",
+    "metric_crs": "+proj=laea +lat_0=65 +lon_0=128 +datum=WGS84 +units=m +no_defs",
+    "height_datum": "synthetic_local_vertical_datum_not_real_AMSL",
+    "height_unit": "m"
+  },
+  "grid": {
+    "step_m": 1000,
+    "heights_agl_m": [
+      50,
+      100,
+      200,
+      300,
+      500
+    ],
+    "coverage_rule": "point_sample_at_representative_point_no_interpolation",
+    "border_rule": "minimum_cell_id"
+  },
+  "stations": {
+    "spacing_m": 30000,
+    "jitter_fraction": 0.12,
+    "minimum_spacing_m": 22000,
+    "antenna_heights_agl_m": [
+      30,
+      40,
+      50,
+      60
+    ],
+    "tx_power_downlink_dbm": 40,
+    "rx_sensitivity_uplink_dbm": -102,
+    "antenna_gain_dbi": 12,
+    "feeder_loss_db": 3,
+    "antenna_pattern": "constant_gain_ideal_omni"
+  },
+  "receiver": {
+    "profile_id": "synthetic-drone-telemetry-v1",
+    "tx_power_uplink_dbm": 23,
+    "rx_sensitivity_downlink_dbm": -100,
+    "antenna_gain_dbi": 0,
+    "feeder_loss_db": 1
+  },
+  "propagation": {
+    "model": "log_distance_plus_dominant_knife_edge",
+    "frequency_downlink_mhz": 900,
+    "frequency_uplink_mhz": 850,
+    "path_loss_exponent": 2.7,
+    "excess_loss_db": 6,
+    "fade_margin_db": 8,
+    "degraded_margin_db": 8,
+    "effective_earth_radius_m": 8494666.666667,
+    "max_evaluation_distance_m": 35000,
+    "profile_step_m": 500,
+    "terrain_model": "analytic_ridges_hills_valleys_v1",
+    "terrain_export_step_m": 1000,
+    "terrain_seed_phase": 20261205,
+    "diffraction_frequency_rule": "max_uplink_downlink_frequency"
+  },
+  "channel": {
+    "network_id": "synthetic-network",
+    "service": "bidirectional_telemetry_and_correction_plan",
+    "nominal_packet_bytes": 1024,
+    "telemetry_period_s": 1,
+    "uplink_delay_at_good_quality_s": 0.2,
+    "downlink_delay_at_good_quality_s": 0.2,
+    "minimum_quality_for_delay": 0.2,
+    "packet_loss_good": 0.01,
+    "packet_loss_degraded_max": 0.35,
+    "unknown_policy": "reject_query",
+    "minimum_recommended_rate_kbps": 10,
+    "rate_model": "not_simulated"
+  },
+  "quality_targets": {
+    "unavailable_area_fraction_all_layers_min": 0.5,
+    "unavailable_area_fraction_all_layers_max": 0.8
+  },
+  "outputs": {
+    "directory": "data/synthetic/connectivity",
+    "stations": "synthetic_stations.geojson",
+    "coverage": "synthetic_coverage.jsonl.gz",
+    "terrain": "synthetic_terrain.json.gz",
+    "zones": "synthetic_coverage_zones.geojson",
+    "reference": "reference_points_kobyaysky.geojson",
+    "manifest": "manifest.json",
+    "station_coverage": "synthetic_station_coverage.geojson"
+  },
+  "limitations": [
+    "All stations, radio values, terrain and coverage are synthetic.",
+    "No real regional coverage claim.",
+    "Synthetic terrain is not the project real DEM.",
+    "No interference, antenna lobes, buildings, foliage or capacity model.",
+    "No real LTE RSRP/SINR or handover model.",
+    "Static weather; external wind forecast not included."
+  ],
+  "method_sources": [
+    "https://www.itu.int/rec/R-REC-P.525-5-202411-I/en",
+    "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.526-16-202511-I%21%21PDF-E.pdf"
+  ]
+}
