@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "research_date": "2026-12-05",
+  "customer_context": "Газпромнефть-Снабжение; планирование в Кобяйском районе",
+  "record_kind": "open_source_research_not_runtime_configuration",
+  "null_meaning": "Unknown / not found in reviewed public sources; never zero or proof of absence",
+  "sources": {
+    "S1": {
+      "url": "https://dexaero.ru/flot/",
+      "publisher": "DEX AERO",
+      "kind": "operator_fleet_page",
+      "checked_date": "2026-12-05"
+    },
+    "S2": {
+      "url": "https://turingfm.com/",
+      "publisher": "ООО Летающие машины Тюринга",
+      "kind": "manufacturer",
+      "checked_date": "2026-12-05"
+    },
+    "S3": {
+      "url": "https://xn--80aaorhk2b.xn--p1ai/product/tfm_15_8e",
+      "publisher": "Налетай.РФ, карточка поставщика ООО ЛМТ",
+      "kind": "supplier_listing",
+      "checked_date": "2026-12-05"
+    },
+    "S4": {
+      "url": "https://xn--80aaorhk2b.xn--p1ai/product/t_300_8e",
+      "publisher": "Налетай.РФ, карточка поставщика ООО ЛМТ",
+      "kind": "supplier_listing",
+      "checked_date": "2026-12-05"
+    },
+    "S5": {
+      "url": "https://www.mdpi.com/2075-1702/13/12/1114",
+      "publisher": "Abdelrahman, Hu, Liu; Machines 2025, 13(12),1114",
+      "kind": "primary_experiment_on_other_Li_ion_cells_not_DexAero_packs",
+      "checked_date": "2026-12-05"
+    }
+  },
+  "aircraft": [
+    {
+      "aircraft_model": "TFM-15-8E",
+      "manufacturer": "ООО ЛМТ",
+      "route_energy_ready": false,
+      "operator_claims": {
+        "source_id": "S1",
+        "range_km": 200,
+        "cruise_speed_kmh": 140,
+        "max_payload_kg": 15
+      },
+      "manufacturer_claims": {
+        "source_id": "S2",
+        "aircraft_operating_temperature_c": {
+          "min": -40,
+          "max": 50
+        },
+        "cruise_speed_kmh": 130,
+        "range_km": 200,
+        "generator_version_advertised_range_km": 800,
+        "applies_to_DexAero_specific_configuration": null
+      },
+      "supplier_listing_claims": {
+        "source_id": "S3",
+        "motor_type": "electric",
+        "motor_count": 9,
+        "max_takeoff_mass_kg": 80,
+        "max_flight_time_with_payload_h": 1.5,
+        "max_range_with_typical_payload_km": 200
+      },
+      "battery": {
+        "pack_manufacturer": null,
+        "pack_model": null,
+        "cell_chemistry": null,
+        "pack_count": null,
+        "electrical_topology": null,
+        "nominal_capacity_ah": null,
+        "nominal_voltage_v": null,
+        "nominal_energy_wh": null,
+        "usable_energy_wh": null,
+        "pack_mass_kg": null,
+        "continuous_discharge_current_a": null,
+        "peak_discharge_current_a": null,
+        "cell_temperature_operating_min_c": null,
+        "cell_temperature_operating_max_c": null,
+        "cell_temperature_charge_min_c": null,
+        "cell_temperature_charge_max_c": null,
+        "measured_in_flight_temperature_c": null,
+        "preheat_start_temperature_c": null,
+        "has_factory_heating": null,
+        "heating_power_w": null,
+        "heating_energy_wh": null,
+        "capacity_vs_temperature_curve": null,
+        "power_limit_vs_temperature_soc_curve": null,
+        "bms_voltage_cutoff_v": null,
+        "independent_lift_and_cruise_packs": null
+      },
+      "battery_data_status": "not_found_in_reviewed_public_sources",
+      "flight_mode_power_w": {
+        "vertical_takeoff": null,
+        "climb": null,
+        "transition_to_wing": null,
+        "level_cruise": null,
+        "descent": null,
+        "transition_to_hover": null,
+        "hover": null,
+        "vertical_landing": null,
+        "avionics": null,
+        "battery_heating": null
+      },
+      "flight_power_status": "no_model_specific_measured_curves_found",
+      "cold_suitability_assessment": "aircraft_temperature_claim_only; pack_cold_capability_not_established",
+      "configuration_notes": [
+        "Operator and supplier/manufacturer speed/range claims differ; do not merge into one calibrated profile.",
+        "Generator-version range must not be used as battery-only endurance.",
+        "No battery chemistry, thermal setpoints or flight power values inferred from aircraft name or number of motors."
+      ]
+    },
+    {
+      "aircraft_model": "T-300-8E",
+      "manufacturer": "ООО ЛМТ",
+      "route_energy_ready": false,
+      "operator_claims": {
+        "source_id": "S1",
+        "range_km": 200,
+        "cruise_speed_kmh": 155,
+        "max_payload_kg": 100
+      },
+      "manufacturer_claims": {
+        "source_id": "S2",
+        "aircraft_operating_temperature_c": {
+          "min": -40,
+          "max": 50
+        },
+        "cruise_speed_kmh": 170,
+        "range_km": 200,
+        "generator_version_advertised_range_km": 1000,
+        "applies_to_DexAero_specific_configuration": null
+      },
+      "supplier_listing_claims": {
+        "source_id": "S4",
+        "motor_type": "electric",
+        "motor_count": 9,
+        "max_takeoff_mass_kg": 430,
+        "max_flight_time_with_payload_h": 1.5,
+        "max_range_with_typical_payload_km": 140
+      },
+      "battery": {
+        "pack_manufacturer": null,
+        "pack_model": null,
+        "cell_chemistry": null,
+        "pack_count": null,
+        "electrical_topology": null,
+        "nominal_capacity_ah": null,
+        "nominal_voltage_v": null,
+        "nominal_energy_wh": null,
+        "usable_energy_wh": null,
+        "pack_mass_kg": null,
+        "continuous_discharge_current_a": null,
+        "peak_discharge_current_a": null,
+        "cell_temperature_operating_min_c": null,
+        "cell_temperature_operating_max_c": null,
+        "cell_temperature_charge_min_c": null,
+        "cell_temperature_charge_max_c": null,
+        "measured_in_flight_temperature_c": null,
+        "preheat_start_temperature_c": null,
+        "has_factory_heating": null,
+        "heating_power_w": null,
+        "heating_energy_wh": null,
+        "capacity_vs_temperature_curve": null,
+        "power_limit_vs_temperature_soc_curve": null,
+        "bms_voltage_cutoff_v": null,
+        "independent_lift_and_cruise_packs": null
+      },
+      "battery_data_status": "not_found_in_reviewed_public_sources",
+      "flight_mode_power_w": {
+        "vertical_takeoff": null,
+        "climb": null,
+        "transition_to_wing": null,
+        "level_cruise": null,
+        "descent": null,
+        "transition_to_hover": null,
+        "hover": null,
+        "vertical_landing": null,
+        "avionics": null,
+        "battery_heating": null
+      },
+      "flight_power_status": "no_model_specific_measured_curves_found",
+      "cold_suitability_assessment": "aircraft_temperature_claim_only; pack_cold_capability_not_established",
+      "configuration_notes": [
+        "Operator and supplier/manufacturer speed/range claims differ; do not merge into one calibrated profile.",
+        "Generator-version range must not be used as battery-only endurance.",
+        "No battery chemistry, thermal setpoints or flight power values inferred from aircraft name or number of motors."
+      ]
+    }
+  ]
+}
