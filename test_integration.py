@@ -68,6 +68,13 @@ class IntegrationTests(unittest.TestCase):
         for point in points:
             self.assertTrue(np.any(np.all(np.isclose(resampled, point), axis=1)))
 
+    def test_stress_wind_rises_smoothly_into_zone(self):
+        from scripts.stress_wind import stress_field
+        field = stress_field(lambda *args: np.array([0., 10., 0.]), np.array([0., 0., 500.]), 25.)
+        self.assertAlmostEqual(np.linalg.norm(field(20000, 0, 500, 0)), 10.)
+        self.assertAlmostEqual(np.linalg.norm(field(0, 0, 500, 0)), 25.)
+        self.assertLess(np.linalg.norm(field(13999, 0, 500, 0)-field(14001, 0, 500, 0)), .001)
+
     def test_outside_endpoint_rejected(self):
         with self.assertRaisesRegex(ValueError, 'outside'):
             calculate((60, 130), (65.8, 130.8), Limits(100, 500, 2000))
