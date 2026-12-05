@@ -28,7 +28,7 @@ def latest():
     f = max(candidates, key=lambda x:x["path"])
     return revision, f
 
-def import_csv(path, output, bbox, provenance):
+def import_csv(path, output, bbox, provenance, in_scope=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     digest = sha256(path)
@@ -63,6 +63,9 @@ def import_csv(path, output, bbox, provenance):
                     if int(r["mcc"]) != 250 or not (bbox[0]<=lon<=bbox[2] and bbox[1]<=lat<=bbox[3]):
                         counts["outside"] += 1
                         continue
+                    if in_scope is not None and not in_scope(lon,lat):
+                        counts["outside"] += 1
+                        continue
                     props = {k:int(r[k]) for k in ("mcc","net","area","cell","range","samples","created","updated")}
                     if props["range"]<0 or props["samples"]<0: raise ValueError()
                     props.update(radio=r["radio"], coverage_status="unknown", source="OpenCellID", position_kind="estimated_cell", range_kind="reported_estimate_not_coverage", snapshot=provenance.get("snapshot","local"))
@@ -88,7 +91,7 @@ def import_csv(path, output, bbox, provenance):
     finally:
         if stage.exists(): shutil.rmtree(stage)
 
-def update(output, bbox):
+def update(output, bbox, in_scope=None):
     revision,f = latest()
     raw = DATA / "raw"
     raw.mkdir(parents=True,exist_ok=True)
@@ -105,9 +108,9 @@ def update(output, bbox):
             os.replace(temp,dest)
         finally:
             if temp.exists(): temp.unlink()
-    return import_csv(dest, output, bbox, {"snapshot":f["path"].split("/")[1],"revision":revision,"source_file":f["path"],"source_url":f"{REPO}/datasets/{DATASET}/resolve/{revision}/{f['path']}"})
+    return import_csv(dest, output, bbox, {"snapshot":f["path"].split("/")[1],"revision":revision,"source_file":f["path"],"source_url":f"{REPO}/datasets/{DATASET}/resolve/{revision}/{f['path']}"}, in_scope=in_scope)
 
-def historical(output, bbox):
+def historical(output, bbox, in_scope=None):
     """Fetch bounded historical OpenCellID data from the public read-only playground."""
     w,s,e,n=bbox
     query = ("SELECT radio,mcc,net,area,cell,unit,lon,lat,range,samples,changeable,"
@@ -126,7 +129,7 @@ def historical(output, bbox):
         credit=dict(CREDIT,mirror="https://clickhouse.com/docs/get-started/sample-datasets/cell-towers")
         manifest=import_csv(temp,Path(output)/"historical",bbox,{
             "snapshot":"historical OpenCellID via ClickHouse (observations through 2020)",
-            "source_url":url,"query":query,"historical":True,"attribution":credit})
+            "source_url":url,"query":query,"historical":True,"attribution":credit}, in_scope=in_scope)
         os.replace(temp,dest)
         return manifest
     finally:
@@ -139,11 +142,19 @@ def main():
     p.add_argument("--output",type=Path,default=DATA)
     p.add_argument("--bbox",nargs=4,type=float,default=[105,55,163,77],metavar=("WEST","SOUTH","EAST","NORTH"))
     a=p.parse_args()
+    from coverage.scope import load
+    district=load()
+    from shapely.geometry import Point
+    in_scope=lambda lon,lat: district.covers(Point(lon,lat))
+    if a.bbox==[105,55,163,77]: a.bbox=list(district.bounds)
     w,s,e,n=a.bbox
     if not (-180<=w<e<=180 and -90<=s<n<=90): p.error("Invalid bbox")
     if a.command=="import" and not a.input: p.error("import requires --input")
     try:
-        result = historical(a.output,a.bbox) if a.command=="historical" else update(a.output,a.bbox) if a.command=="update" else import_csv(a.input,a.output,a.bbox,{"snapshot":"local-import"})
+        result = historical(a.output,a.bbox,in_scope=in_scope) if a.command=="historical" else update(a.output,a.bbox,in_scope=in_scope) if a.command=="update" else import_csv(a.input,a.output,a.bbox,{"snapshot":"local-import"},in_scope=in_scope)
+        from coverage.scope import clip_local
+        scoped_output=a.output/"historical" if a.command=="historical" else a.output
+        result=clip_local(scoped_output)
         print(json.dumps(result,ensure_ascii=True,indent=2))
     except Exception as exc:
         p.exit(1,f"Update failed ({type(exc).__name__}): {exc}\n")

@@ -1,4 +1,4 @@
-"""Extract OSM mapped telecom structures in Sakha; never infer RF range."""
+"""Extract OSM mapped telecom structures in Kobyaysky district; never infer RF range."""
 import argparse, hashlib, json, math, os, re, sys, tempfile, shutil, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -31,7 +31,7 @@ def feature(kind, ident, lon, lat, tags, timestamp, version, position_kind):
         "terrain_model":None,"terrain_profile_ref":None,"range_model":None,
         "tags":tags}}
 
-def extract(path, output):
+def extract(path, output, region_id=1399832):
     import osmium
     from shapely import wkb
     from shapely.geometry import Point, mapping
@@ -55,26 +55,25 @@ def extract(path, output):
                 x=sum(c[0] for c in coords)/len(coords);y=sum(c[1] for c in coords)/len(coords)
                 self.records.append(feature("way",w.id,x,y,t,str(w.timestamp),w.version,"mean_of_way_vertices_not_surveyed"))
         def area(self,a):
-            if a.tags.get("ISO3166-2")=="RU-SA":
+            if not a.from_way() and a.orig_id()==region_id:
                 self.boundary=wkb.loads(factory.create_multipolygon(a),hex=True)
     h=Handler()
-    print("Reading PBF and assembling RU-SA boundary…",flush=True)
-    h.apply_file(str(path),locations=True,idx="flex_mem", filters=[osmium.filter.KeyFilter("communication:mobile_phone", "communication", "tower:type", "man_made", "ISO3166-2")])
+    print("Reading PBF and assembling Kobyaysky boundary…",flush=True)
+    h.apply_file(str(path),locations=True,idx="flex_mem", filters=[osmium.filter.KeyFilter("communication:mobile_phone", "communication", "tower:type", "man_made", "ISO3166-2", "boundary")])
     if h.boundary is None or h.boundary.is_empty or not h.boundary.is_valid:
-        raise ValueError("Complete valid RU-SA administrative boundary not found; no layer published")
+        raise ValueError("Complete valid Kobyaysky administrative boundary not found; no layer published")
     records=[f for f in h.records if h.boundary.covers(Point(*f["geometry"]["coordinates"]))]
     mobile=[f for f in records if f['properties']['classification']=='cellular_tagged']
     candidates=[f for f in records if f['properties']['classification']=='telecom_candidate']
-    if not records: raise ValueError("No structures found; previous data retained")
     with path.open('rb') as stream: digest=hashlib.file_digest(stream,'sha256').hexdigest()
-    snap=digest[:16];dest=output/snap
-    credit={"source":"https://www.openstreetmap.org","mirror":"https://download.geofabrik.de/russia/far-eastern-fed-district.html","license":"https://opendatacommons.org/licenses/odbl/1-0/","text":"© OpenStreetMap contributors, ODbL 1.0; filtered by tags and RU-SA boundary"}
-    manifest={"snapshot":"OSM physical structures: RU-SA","source_sha256":digest,"osm_data_timestamp":source_time,"source_download":"https://download.geofabrik.de/russia/far-eastern-fed-district-latest.osm.pbf","imported_at":datetime.now(timezone.utc).isoformat(),"bbox":list(h.boundary.bounds),"region":"RU-SA","area_kind":"osm_administrative_boundary","counts":{"cellular_tagged":len(mobile),"telecom_candidates":len(candidates)},"attribution":credit,"warnings":["OSM mapping is incomplete and not a survey","Candidates are not confirmed cellular sites","No RF range has been calculated"]}
+    snap=digest[:16]+"-"+str(region_id);dest=output/snap
+    credit={"source":"https://www.openstreetmap.org","mirror":"https://download.geofabrik.de/russia/far-eastern-fed-district.html","license":"https://opendatacommons.org/licenses/odbl/1-0/","text":"© OpenStreetMap contributors, ODbL 1.0; filtered by tags and district boundary"}
+    manifest={"snapshot":"OSM structures: Kobyaysky district","source_sha256":digest,"osm_data_timestamp":source_time,"source_download":"https://download.geofabrik.de/russia/far-eastern-fed-district-latest.osm.pbf","imported_at":datetime.now(timezone.utc).isoformat(),"bbox":list(h.boundary.bounds),"region":"Kobyaysky district","osm_relation_id":region_id,"area_kind":"osm_administrative_boundary","counts":{"cellular_tagged":len(mobile),"telecom_candidates":len(candidates)},"attribution":credit,"warnings":["OSM mapping is incomplete and not a survey","Candidates are not confirmed cellular sites","No RF range has been calculated"]}
     if not dest.exists():
         stage=Path(tempfile.mkdtemp(prefix='.towers-',dir=output))
         for name,features in [('towers.geojson',mobile),('candidates.geojson',candidates)]:
             (stage/name).write_text(json.dumps({"type":"FeatureCollection","attribution":credit,"features":features},ensure_ascii=False),encoding='utf-8')
-        (stage/'boundary.geojson').write_text(json.dumps({"type":"Feature","properties":{"ISO3166-2":"RU-SA","attribution":credit},"geometry":mapping(h.boundary)}),encoding='utf-8')
+        (stage/'boundary.geojson').write_text(json.dumps({"type":"Feature","properties":{"osm_relation_id":region_id,"attribution":credit},"geometry":mapping(h.boundary)}),encoding='utf-8')
         (stage/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8');stage.rename(dest)
     pointer={"snapshot":snap,"manifest":f"{snap}/manifest.json","geojson":f"{snap}/towers.geojson","candidates":f"{snap}/candidates.geojson","boundary":f"{snap}/boundary.geojson"}
     tmp=output/'latest.json.tmp';tmp.write_text(json.dumps(pointer),encoding='utf-8');os.replace(tmp,output/'latest.json')

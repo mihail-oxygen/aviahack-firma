@@ -26,7 +26,7 @@ class BoundaryExtractionTest(unittest.TestCase):
 <way id="10" version="1"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/></way>
 <relation id="20" version="1"><member type="way" ref="10" role="outer"/><tag k="type" v="boundary"/><tag k="boundary" v="administrative"/><tag k="admin_level" v="4"/><tag k="ISO3166-2" v="RU-SA"/></relation>
 </osm>''',encoding='utf-8')
-   m=extract(osm,p/'out')
+   m=extract(osm,p/'out',region_id=20)
    self.assertEqual(m['counts'],{'cellular_tagged':1,'telecom_candidates':1})
    latest=json.loads((p/'out/latest.json').read_text())
    actual=json.loads((p/'out'/latest['geojson']).read_text())

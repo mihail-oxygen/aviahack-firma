@@ -1,0 +1,45 @@
+{
+  "region": "Кобяйский район",
+  "records": [
+    {
+      "record_type": "documented_base_station",
+      "station_id": "84576",
+      "name": "РСаха_Сайылык",
+      "operator": "ОАО «Вымпел-Коммуникации» (название в источнике)",
+      "region": "Кобяйский район",
+      "address": "с. Сайылык, ул. Октябрьская, 75",
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "frequency_mhz": null,
+      "tx_power_dbm": null,
+      "antenna_height_agl_m": null,
+      "antenna_gain_dbi": null,
+      "antenna_azimuth_deg": null,
+      "antenna_downtilt_deg": null,
+      "source_url": "https://mnespb.ru/nashi-obekty/",
+      "evidence": "Перечень объектов экспертной организации, строки 959 и 961",
+      "retrieved_date": "2026-12-05",
+      "limitations": "Подтверждено упоминание проекта и адрес; дата ввода и текущая работа не подтверждены. Не сопоставлено с OSM."
+    },
+    {
+      "record_type": "documented_base_station",
+      "station_id": "85574",
+      "name": null,
+      "operator": "ОАО «Вымпел-Коммуникации» (название в источнике)",
+      "region": "Кобяйский район",
+      "address": "с. Мастах, ул. Октябрьская, 2/1",
+      "coordinates": null,
+      "operational_status": "not_verified",
+      "frequency_mhz": null,
+      "tx_power_dbm": null,
+      "antenna_height_agl_m": null,
+      "antenna_gain_dbi": null,
+      "antenna_azimuth_deg": null,
+      "antenna_downtilt_deg": null,
+      "source_url": "https://mnespb.ru/nashi-obekty/",
+      "evidence": "Перечень объектов экспертной организации, строки 959 и 961",
+      "retrieved_date": "2026-12-05",
+      "limitations": "Подтверждено упоминание проекта и адрес; дата ввода и текущая работа не подтверждены. Не сопоставлено с OSM."
+    }
+  ]
+}
