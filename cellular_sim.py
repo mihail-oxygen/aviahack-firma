@@ -347,34 +347,39 @@ class CellularSimulation:
             self.distance = min(self.cumulative[-1], self.distance+max(0., float(np.dot(self.ground_velocity, tangent)))*h)
             self.error = float(np.dot(self.actual_xy-self.reference[:2], self.normal[:2]))
             if self.control_mode != 'legacy':
-                if self.gnss_up:
-                    # GNSS fixes are simulated measurements; truth stays in the environment.
+                nav_wind = self.onboard_wind_vector.copy()
+                if not self.gnss_up and self.control_mode != 'autopilot' and self.onboard_plan and 'wind_schedule' in self.onboard_plan:
+                    age = max(0., self.time-self.onboard_plan['issued_at'])
+                    index = max(i for i,(start,_,_) in enumerate(self.onboard_plan['wind_schedule']) if start <= age)
+                    _, prior, sigma = self.onboard_plan['wind_schedule'][index]
+                    weight = .5/(1.+sigma*sigma/4.)
+                    cross = float(np.dot(nav_wind, self.nav_normal))
+                    nav_wind += weight*(prior-cross)*self.nav_normal
+                velocity_estimate = self.air_velocity[:2]+nav_wind
+                if not self.gnss_up:
+                    velocity_estimate += self.ins_velocity_bias
+                self.estimated_xy += velocity_estimate*h
+                self.estimated_distance = min(self.cumulative[-1], self.estimated_distance+
+                    max(0., float(np.dot(velocity_estimate, self.nav_tangent)))*h)
+            if self.time + 1e-9 >= self.next_telemetry:
+                if self.control_mode != 'legacy' and self.gnss_up:
+                    # A new GNSS fix arrives once per telemetry period, not every physics step.
                     self.estimated_xy = self.actual_xy+self.rng.normal(0, self.noise, 2)
                     self.estimated_distance = self._project_nav_distance(self.estimated_xy)
-                else:
-                    nav_wind = self.onboard_wind_vector.copy()
-                    if self.control_mode != 'autopilot' and self.onboard_plan and 'wind_schedule' in self.onboard_plan:
-                        age = max(0., self.time-self.onboard_plan['issued_at'])
-                        index = max(i for i,(start,_,_) in enumerate(self.onboard_plan['wind_schedule']) if start <= age)
-                        _, prior, sigma = self.onboard_plan['wind_schedule'][index]
-                        weight = .5/(1.+sigma*sigma/4.)
-                        cross = float(np.dot(nav_wind, self.nav_normal))
-                        nav_wind += weight*(prior-cross)*self.nav_normal
-                    velocity_estimate = self.air_velocity[:2]+nav_wind+self.ins_velocity_bias
-                    self.estimated_xy += velocity_estimate*h
-                    self.estimated_distance = min(self.cumulative[-1], self.estimated_distance+
-                        max(0., float(np.dot(velocity_estimate, self.nav_tangent)))*h)
-                estimated_ref = np.array([np.interp(self.estimated_distance, self.cumulative,
-                                                    self.points[:, axis]) for axis in range(2)])
-                self.onboard_error = float(np.dot(self.estimated_xy-estimated_ref, self.nav_normal))
-            if self.time + 1e-9 >= self.next_telemetry:
+                if self.control_mode != 'legacy':
+                    estimated_ref = np.array([np.interp(self.estimated_distance, self.cumulative,
+                                                        self.points[:, axis]) for axis in range(2)])
+                    self.onboard_error = float(np.dot(self.estimated_xy-estimated_ref, self.nav_normal))
                 noisy_ground = self.ground_velocity.copy()
                 if self.wind_measurement_noise:
                     noisy_ground[:2] += self.rng.normal(0, self.wind_measurement_noise, 2)
                 packet = dict(error=self.onboard_error if self.control_mode != 'legacy' else
                               self.error+self.rng.normal(0, self.noise),
                               air_velocity=self.air_velocity.copy(), ground_velocity=self.ground_velocity.copy(),
-                              normal=normal.copy(), timestamp=self.time, position=self.position.copy())
+                              normal=(np.r_[self.nav_normal, 0.] if self.control_mode != 'legacy' else normal.copy()),
+                              timestamp=self.time,
+                              position=(np.r_[self.estimated_xy, self.reference[2]]
+                                        if self.control_mode != 'legacy' else self.position.copy()))
                 packet['ground_velocity'] = noisy_ground
                 if self.control_mode != 'legacy' and self.gnss_up:
                     sample = float(np.dot(packet['ground_velocity']-packet['air_velocity'], packet['normal']))
