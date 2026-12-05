@@ -5,3 +5,6 @@ __pycache__/
 .venv/
 
 terrain_tiles.txt
+
+# Rebuilt from data/raw/wind/*.json; publish the compressed copy instead.
+data/processed/wind_dataset.csv

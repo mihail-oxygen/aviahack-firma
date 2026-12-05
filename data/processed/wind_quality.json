@@ -1,0 +1,102 @@
+{
+  "status": "complete",
+  "rows": 657600,
+  "expected_rows": 657600,
+  "requested_points": 25,
+  "complete_points": 25,
+  "unique_requested_coordinates": 25,
+  "unique_source_coordinates": 25,
+  "duplicate_point_timestamp_keys": 0,
+  "time_sequence": "contiguous hourly UTC for each included point",
+  "hours_per_complete_point": 26304,
+  "first_timestamp_utc": "2023-01-01T00:00:00+00:00",
+  "last_timestamp_utc": "2025-12-31T23:00:00+00:00",
+  "missing_values": {
+    "wind_speed_10m": 0,
+    "wind_direction_10m": 0,
+    "wind_speed_100m": 0,
+    "wind_direction_100m": 0,
+    "wind_gusts_10m": 0,
+    "temperature_2m": 0,
+    "surface_pressure": 0,
+    "relative_humidity_2m": 0,
+    "precipitation": 0,
+    "snowfall": 0
+  },
+  "invalid_or_out_of_range_values": {
+    "wind_speed_10m": 0,
+    "wind_direction_10m": 0,
+    "wind_speed_100m": 0,
+    "wind_direction_100m": 0,
+    "wind_gusts_10m": 0,
+    "temperature_2m": 0,
+    "surface_pressure": 0,
+    "relative_humidity_2m": 0,
+    "precipitation": 0,
+    "snowfall": 0
+  },
+  "observed_ranges": {
+    "wind_speed_10m": {
+      "min": 0.0,
+      "max": 9.96
+    },
+    "wind_direction_10m": {
+      "min": 1,
+      "max": 360
+    },
+    "wind_speed_100m": {
+      "min": 0.0,
+      "max": 16.77
+    },
+    "wind_direction_100m": {
+      "min": 0,
+      "max": 360
+    },
+    "wind_gusts_10m": {
+      "min": 0.4,
+      "max": 24.4
+    },
+    "temperature_2m": {
+      "min": -54.9,
+      "max": 30.1
+    },
+    "surface_pressure": {
+      "min": 826.9,
+      "max": 950.6
+    },
+    "relative_humidity_2m": {
+      "min": 15,
+      "max": 100
+    },
+    "precipitation": {
+      "min": 0.0,
+      "max": 4.7
+    },
+    "snowfall": {
+      "min": 0.0,
+      "max": 1.61
+    }
+  },
+  "units": {
+    "wind_speed_10m": "m/s",
+    "wind_direction_10m": "°",
+    "wind_speed_100m": "m/s",
+    "wind_direction_100m": "°",
+    "wind_gusts_10m": "m/s",
+    "temperature_2m": "°C",
+    "surface_pressure": "hPa",
+    "relative_humidity_2m": "%",
+    "precipitation": "mm",
+    "snowfall": "cm",
+    "u_10m": "m/s",
+    "v_10m": "m/s",
+    "u_100m": "m/s",
+    "v_100m": "m/s"
+  },
+  "u_v_speed_reconstruction_max_error_ms": 1.7763568394002505e-15,
+  "missing_points": [],
+  "errors": {},
+  "csv_sha256": "539246451509d89afb13c68f08aef057067f99082be9abc54e11a204978a2791",
+  "csv_gzip_sha256": "799e3d70550d5902500df5777b56c5774cc35ddb39e27fea38a9107fa38e76e7",
+  "csv_gzip_bytes": 22546379
+}
