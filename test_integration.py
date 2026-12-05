@@ -18,6 +18,9 @@ class IntegrationTests(unittest.TestCase):
             self.assertIn('coverage_area', scene.renderer.actors)
             self.assertEqual(len(scene._coverage_field.samples), 5140)
             self.assertNotIn('simulated_signal_gap', scene.renderer.actors)
+            self.assertNotIn('simulated_gnss_gap_boundary', scene.renderer.actors)
+            self.assertNotIn('no_signal_boundary', scene.renderer.actors)
+            self.assertLess(scene.renderer.actors['coverage_area'].prop.opacity, .1)
             center = scene._zone_center
             outer = scene._zone_wind(center[0]+15000, center[1], center[2], 60)
             inner = scene._zone_wind(*center, 60)

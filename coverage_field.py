@@ -9,7 +9,7 @@ DEFAULT_SOURCE=Path(__file__).parent/'data/terrain/visualizations/coverage_overl
 LOCAL_CRS='+proj=aeqd +lat_0=65.50013888888888 +lon_0=130.49972222222223 +datum=WGS84 +units=m +no_defs'
 
 class PointCoverage:
-    def __init__(self,path=DEFAULT_SOURCE,radius_m=1500.,zero_threshold=.001):
+    def __init__(self,path=DEFAULT_SOURCE,radius_m=2500.,zero_threshold=.001):
         if not math.isfinite(radius_m) or radius_m<=0:raise ValueError('Positive interpolation radius required')
         if not 0<=zero_threshold<1:raise ValueError('Invalid signal threshold')
         self.radius=radius_m;self.zero_threshold=zero_threshold;self.buckets=defaultdict(list)
@@ -39,14 +39,14 @@ class PointCoverage:
         use=d2<self.radius*self.radius
         if not np.any(use):return None
         d2=d2[use];q=values[use,2]
-        if d2.min()<1e-8:value=float(q[d2.argmin()])
-        else:
-            # Compact smooth kernel; inverse-distance term preserves original nodes.
-            r=np.sqrt(d2)/self.radius
-            weights=(1-r)**4*(1+4*r)/d2
-            value=float(np.dot(weights,q)/weights.sum())
-        # Explicit simulator link threshold creates a zero-signal interior.
-        return float(np.clip((value-self.zero_threshold)/(1-self.zero_threshold),0.,1.))
+        # Smooth the neighbourhood instead of pinning every node to its raw class.
+        # The compact kernel and its derivatives vanish at the support boundary.
+        r=np.sqrt(d2)/self.radius
+        weights=(1-r)**4*(1+4*r)
+        value=float(np.dot(weights,q)/weights.sum())
+        level=float(np.clip((value-self.zero_threshold)/(1-self.zero_threshold),0.,1.))
+        # Zero slope as the link disappears/reappears: no sharp quality edge.
+        return level*level*(3-2*level)
     def __call__(self,x,y):
         value=self.quality(x,y)
         # Conservative simulation policy only: unknown does not assert measured absence.

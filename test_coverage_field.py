@@ -13,10 +13,11 @@ class PointCoverageTests(unittest.TestCase):
    features.append(dict(type='Feature',geometry=dict(type='Point',coordinates=inverse.transform(x,0)),properties=dict(data_kind='synthetic',height_agl_m=100.,signal_quality=q)))
   path=Path(directory.name)/'points.geojson';path.write_text(json.dumps(dict(type='FeatureCollection',features=features)),encoding='utf-8')
   return PointCoverage(path)
- def test_node_values_and_unknown_are_distinct(self):
+ def test_neighbourhood_is_smoothed_and_unknown_is_distinct(self):
   field=self.make_field()
-  self.assertAlmostEqual(field.quality(0,0),0.)
-  self.assertAlmostEqual(field.quality(1000,0),1.)
+  self.assertGreater(field.quality(0,0),0.)
+  self.assertLess(field.quality(1000,0),1.)
+  self.assertLess(field.quality(0,0),field.quality(1000,0))
   self.assertIsNone(field.quality(10000,10000))
   self.assertEqual(field(10000,10000),0.)  # explicit conservative policy
  def test_transition_is_continuous(self):
@@ -31,5 +32,6 @@ class PointCoverageTests(unittest.TestCase):
   source=json.loads(field.path.read_text(encoding='utf-8'))
   first=source['features'][0]['properties']
   np.testing.assert_allclose(field.samples[0,:2],[first['display_x_m'],first['display_y_m']],atol=1e-5)
-  self.assertAlmostEqual(field.quality(*field.samples[0,:2]),0.)
+  self.assertEqual(field.samples[0,2],0.)
+  self.assertTrue(0<=field.quality(*field.samples[0,:2])<=1)
 if __name__=='__main__':unittest.main()

@@ -44,7 +44,6 @@ def attach_cellular_simulation(plotter, points):
     font_file = 'C:/Windows/Fonts/segoeui.ttf' if os.path.exists('C:/Windows/Fonts/segoeui.ttf') else None
     plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=5, lighting=False,
                      name='planned_route', pickable=False)
-    angles=np.linspace(0,2*np.pi,129)
     terrain = plotter.renderer.actors['terrain'].mapper.dataset
     dimensions = terrain.dimensions
     overlay = terrain.extract_subset((0,dimensions[0]-1,0,dimensions[1]-1,0,0), rate=(1,1,1))
@@ -56,22 +55,11 @@ def attach_cellular_simulation(plotter, points):
     coverage_cmap = LinearSegmentedColormap.from_list('coverage_quality',
         [(0.,'#CF5263'),(.2,'#E4B04B'),(.5,'#42AC82'),(1.,'#168460')])
     plotter.add_mesh(overlay, scalars='Signal quality', clim=(0.,1.),
-                     cmap=coverage_cmap, opacity=.4,
+                     cmap=coverage_cmap, opacity=.075,
                      nan_opacity=0., lighting=False, show_scalar_bar=False,
                      name='coverage_area', pickable=False)
-    # Points retain their original per-node status; the area between them is an approximation.
-    for threshold,color,name in ((.01,'#B94A60','no_signal_boundary'),(.5,'#298D70','good_signal_boundary')):
-        contour = overlay.contour([threshold], scalars='Signal quality')
-        if contour.n_points:
-            plotter.add_mesh(contour,color=color,line_width=2,lighting=False,
-                             name=name,pickable=False)
     plotter._coverage_field = coverage
     plotter._coverage_overlay = overlay
-    gnss_ring = np.column_stack((zone_center[0]+1000.+4500*np.cos(angles),
-                                 zone_center[1]+4500*np.sin(angles),
-                                 np.full_like(angles,zone_center[2]+30)))
-    plotter.add_mesh(pv.lines_from_points(gnss_ring), color='#8A4FB0', line_width=4,
-                     name='simulated_gnss_gap_boundary', pickable=False)
     normals = np.column_stack((-sim.tangents[:, 1], sim.tangents[:, 0], np.zeros(len(points))))
     corridors = [pv.lines_from_points(points+side*sim.enter_threshold*normals) for side in (-1, 1)]
     for i, mesh in enumerate(corridors):
@@ -142,7 +130,7 @@ def attach_cellular_simulation(plotter, points):
           .30, .166, 8, '#597080')
     label('Синтетическое покрытие · слой 100 м AGL · V — скрыть/показать',
           .29, .775, 9, '#597080')
-    label('Фиолетовый контур — отдельный сценарий потери GNSS',
+    label('Рельеф — основной слой · статус GNSS — на панели слева',
           .29, .748, 9, '#597080')
     state = dict(playing=False, timer=False, follow=False, wall=perf_counter(), time_scale=1.,
                  busy=False,
@@ -352,7 +340,7 @@ def attach_cellular_simulation(plotter, points):
     coverage_state = {'visible': True}
     def toggle_coverage():
         coverage_state['visible'] = not coverage_state['visible']
-        for name in ('coverage_area','no_signal_boundary','good_signal_boundary'):
+        for name in ('coverage_area',):
             actor = plotter.renderer.actors.get(name)
             if actor is not None: actor.SetVisibility(coverage_state['visible'])
         plotter.render()
