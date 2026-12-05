@@ -1,0 +1,6 @@
+wind_phase_s,route_km,corrected_endpoint_m,no_correction_endpoint_m,corrected_m_per_km,no_correction_m_per_km,corrected_max_cross_track_m,no_correction_max_cross_track_m,corrected_mean_abs_cross_track_m,no_correction_mean_abs_cross_track_m
+0,94.761,426.46,10323.81,4.5,108.946,746.57,9926.53,131.19,4930.48
+60,94.761,112.93,9688.8,1.192,102.245,576.79,9128.3,97.01,4553.04
+120,94.761,498.86,9693.58,5.264,102.295,472.61,9195.37,58.25,4617.13
+180,94.761,632.74,10503.51,6.677,110.843,725.91,10135.75,75.94,5044.68
+240,94.761,391.16,10556.34,4.128,111.4,928.08,10129.85,179.18,5057.21
