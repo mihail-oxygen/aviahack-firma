@@ -1,0 +1,71 @@
+{
+  "archive_url": "https://zenodo.org/records/17988010/files/turbulence_dataset.zip?download=1",
+  "archive_size_bytes": 271578444,
+  "member": "raw/pole_ULSA_PRO/ULSA_PRO_1hz_20250114_20251207.csv",
+  "compressed_offset": 93772697,
+  "compressed_size_bytes": 177795955,
+  "uncompressed_size_bytes": 864051511,
+  "member_crc32": 3127866091,
+  "source": "Koji Ito, Turbulence Dataset, DOI:10.5281/zenodo.17988010",
+  "license": "CC BY 4.0",
+  "station_coordinates": null,
+  "sensor_height_m": null,
+  "original_sampling_hz": 1,
+  "parts": [
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-000.deflate",
+      "size_bytes": 16777216,
+      "sha256": "e5401dce9caed34692c4d5fb5bb3ac29f0f1389d95bde2477ff764f14202b5b0"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-001.deflate",
+      "size_bytes": 16777216,
+      "sha256": "ec18233467a9e25cfa1d37258fbf3d2308c84f741c06548f820c68692f06a8fd"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-002.deflate",
+      "size_bytes": 16777216,
+      "sha256": "14c7e17968481d5941d7aea79c9bd122fad4c4647bd5bbfc8a1ca3ed80aa1411"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-003.deflate",
+      "size_bytes": 16777216,
+      "sha256": "89080bf085a27f3bcaa78a28ba74daeed45ea184a8a904827e1e2587a2b8f5ce"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-004.deflate",
+      "size_bytes": 16777216,
+      "sha256": "927e392f302fb4350b37f63f1b1728232c635a82105847d896b98d1de354e838"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-005.deflate",
+      "size_bytes": 16777216,
+      "sha256": "43901362e8574f3b65756d6c1d4cf471e18f8c235aee6db706e812a63edbb2f8"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-006.deflate",
+      "size_bytes": 16777216,
+      "sha256": "3c57209a0326b4413fdc1765f38f93dcf3c7d89e8788855e73846ca2bfe34f1a"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-007.deflate",
+      "size_bytes": 16777216,
+      "sha256": "008c942e436eea0c4933cca014dc54be136ff0b71c781c22dde73097ab1a2d34"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-008.deflate",
+      "size_bytes": 16777216,
+      "sha256": "11544eaaf3f097d266ea4c4f1e96a6f11db81503a0c62d4627e846adaaa1b6f9"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-009.deflate",
+      "size_bytes": 16777216,
+      "sha256": "556eefdbee284e58a2f964dee109e588e304dcdee9400d49af7c2af2ca7115a5"
+    },
+    {
+      "path": "data/raw/high_frequency_wind_1hz/part-010.deflate",
+      "size_bytes": 10023795,
+      "sha256": "faccc041e76add6976ad95042f7e9c8ddeb9b9b7bcde7897705f21a0ec86040e"
+    }
+  ]
+}

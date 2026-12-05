@@ -1,0 +1,242 @@
+{
+  "source": "Koji Ito, Turbulence Dataset, DOI:10.5281/zenodo.17988010",
+  "duplicate_group_count": 3145496,
+  "conflicting_group_count": 3044520,
+  "conflicting_duplicate_rows": 4322474,
+  "groups_with_varying_wind_speed": 2006556,
+  "groups_with_speed_spread_ge_1_ms": 12731,
+  "group_size_histogram": {
+    "1": 13712191,
+    "2": 2983183,
+    "3": 3789,
+    "4": 465,
+    "5": 61,
+    "6": 73,
+    "7": 59,
+    "8": 103,
+    "9": 5658,
+    "10": 152105
+  },
+  "group_size_10_means_10_or_more": true,
+  "conflicting_examples": [
+    {
+      "timestamp_utc": "2025-01-13T00:51:07Z",
+      "rows": 2,
+      "first_speed_ms": 0.13,
+      "speed_min_ms": 0.13,
+      "speed_max_ms": 0.13,
+      "conflicting_rows": 1
+    },
+    {
+      "timestamp_utc": "2025-01-13T00:51:12Z",
+      "rows": 2,
+      "first_speed_ms": 0.04,
+      "speed_min_ms": 0.04,
+      "speed_max_ms": 0.04,
+      "conflicting_rows": 1
+    },
+    {
+      "timestamp_utc": "2025-01-13T00:51:17Z",
+      "rows": 2,
+      "first_speed_ms": 0.03,
+      "speed_min_ms": 0.03,
+      "speed_max_ms": 0.04,
+      "conflicting_rows": 1
+    },
+    {
+      "timestamp_utc": "2025-01-13T00:51:22Z",
+      "rows": 2,
+      "first_speed_ms": 0.04,
+      "speed_min_ms": 0.04,
+      "speed_max_ms": 0.04,
+      "conflicting_rows": 1
+    },
+    {
+      "timestamp_utc": "2025-01-13T00:51:33Z",
+      "rows": 2,
+      "first_speed_ms": 0.04,
+      "speed_min_ms": 0.04,
+      "speed_max_ms": 0.04,
+      "conflicting_rows": 1
+    }
+  ],
+  "retained_speed_ge_30_ms": [
+    {
+      "timestamp_utc": "2025-08-13T12:14:22Z",
+      "first_speed_ms": 112.9,
+      "same_second_rows": 2,
+      "same_second_speed_min_ms": 112.9,
+      "same_second_speed_max_ms": 115.47,
+      "previous_speed_ms": 2.47,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 116.2,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-08-13T12:14:23Z",
+      "first_speed_ms": 116.2,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 116.2,
+      "same_second_speed_max_ms": 116.2,
+      "previous_speed_ms": 112.9,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 114.09,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-08-13T12:14:24Z",
+      "first_speed_ms": 114.09,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 114.09,
+      "same_second_speed_max_ms": 114.09,
+      "previous_speed_ms": 116.2,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 112.88,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-08-13T12:14:25Z",
+      "first_speed_ms": 112.88,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 112.88,
+      "same_second_speed_max_ms": 112.88,
+      "previous_speed_ms": 114.09,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 0.1,
+      "next_gap_s": 2.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:04Z",
+      "first_speed_ms": 54.95,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 54.95,
+      "same_second_speed_max_ms": 54.95,
+      "previous_speed_ms": 10.76,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 67.08,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:05Z",
+      "first_speed_ms": 67.08,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 67.08,
+      "same_second_speed_max_ms": 67.08,
+      "previous_speed_ms": 54.95,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 2.96,
+      "next_gap_s": 2.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:16Z",
+      "first_speed_ms": 40.41,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 40.41,
+      "same_second_speed_max_ms": 40.41,
+      "previous_speed_ms": 18.01,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 62.26,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:17Z",
+      "first_speed_ms": 62.26,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 62.26,
+      "same_second_speed_max_ms": 62.26,
+      "previous_speed_ms": 40.41,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 62.25,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:18Z",
+      "first_speed_ms": 62.25,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 62.25,
+      "same_second_speed_max_ms": 62.25,
+      "previous_speed_ms": 62.26,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 62.66,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:19Z",
+      "first_speed_ms": 62.66,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 62.66,
+      "same_second_speed_max_ms": 62.66,
+      "previous_speed_ms": 62.25,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 62.99,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:20Z",
+      "first_speed_ms": 62.99,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 62.99,
+      "same_second_speed_max_ms": 62.99,
+      "previous_speed_ms": 62.66,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 64.4,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:21Z",
+      "first_speed_ms": 64.4,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 64.4,
+      "same_second_speed_max_ms": 64.4,
+      "previous_speed_ms": 62.99,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 64.09,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:22Z",
+      "first_speed_ms": 64.09,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 64.09,
+      "same_second_speed_max_ms": 64.09,
+      "previous_speed_ms": 64.4,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 61.07,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:23Z",
+      "first_speed_ms": 61.07,
+      "same_second_rows": 2,
+      "same_second_speed_min_ms": 60.42,
+      "same_second_speed_max_ms": 61.07,
+      "previous_speed_ms": 64.09,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 54.89,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:24Z",
+      "first_speed_ms": 54.89,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 54.89,
+      "same_second_speed_max_ms": 54.89,
+      "previous_speed_ms": 61.07,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 53.83,
+      "next_gap_s": 1.0
+    },
+    {
+      "timestamp_utc": "2025-11-03T03:11:25Z",
+      "first_speed_ms": 53.83,
+      "same_second_rows": 1,
+      "same_second_speed_min_ms": 53.83,
+      "same_second_speed_max_ms": 53.83,
+      "previous_speed_ms": 54.89,
+      "previous_gap_s": 1.0,
+      "next_speed_ms": 0.48,
+      "next_gap_s": 1.0
+    }
+  ],
+  "interpretation": "The original archive explicitly warns that duplicate timestamps may occur. Different readings share a one-second timestamp; the mechanism cannot be established from the released fields. High values are retained, not certified as meteorological gusts. Verify instrument diagnostics and raw logger metadata."
+}
