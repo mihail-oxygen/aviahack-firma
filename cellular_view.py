@@ -58,7 +58,7 @@ def attach_cellular_simulation(plotter, points):
     history = deque([sim.position.copy()], maxlen=1500)
     hud = plotter.add_text('', position='upper_left', font_size=10, color=ink,
                            name='cellular_status', render=False)
-    state = dict(playing=False, timer=False, follow=False, wall=perf_counter(),
+    state = dict(playing=False, timer=False, follow=False, wall=perf_counter(), time_scale=1.,
                  busy=False,
                  accumulator=0., hud_time=-1., trail_time=0., camera_ref=sim.reference.copy(),
                  previous=sim.position.copy(), previous_ref=sim.reference.copy(), fps=0.)
@@ -108,6 +108,7 @@ def attach_cellular_simulation(plotter, points):
                 f'Signal status: {signal_status}\n'
                 f'Signal quality: {sim.signal_level*100:.0f} %\n'
                 f'Flight time: {sim.time:.1f} s\n'
+                f'Time acceleration: {state["time_scale"]:.0f}x\n'
                 f'Route distance: {sim.distance/1000:.2f} km\n'
                 f'Ground speed: {np.linalg.norm(sim.ground_velocity)*3.6:.1f} km/h\n'
                 f'Airspeed: {np.linalg.norm(sim.air_velocity)*3.6:.1f} km/h\n'
@@ -135,7 +136,7 @@ def attach_cellular_simulation(plotter, points):
             return
         if elapsed > 0:
             state['fps'] = .9*state['fps']+.1/elapsed
-        state['accumulator'] += elapsed
+        state['accumulator'] += elapsed*state['time_scale']
         while state['accumulator'] >= .02 and not sim.finished:
             state['previous'], state['previous_ref'] = sim.position.copy(), sim.reference.copy()
             sim.step(.02)
@@ -210,6 +211,14 @@ def attach_cellular_simulation(plotter, points):
 
     plotter.add_slider_widget(threshold, (5, 30), value=10, title='Tolerance (m)',
         pointa=(.63, .12), pointb=(.93, .12), interaction_event='always', color=teal)
+    def set_time_scale(value):
+        state['time_scale'] = float(round(value))
+        state['wall'] = perf_counter()
+        refresh(force_hud=True)
+
+    plotter.add_slider_widget(set_time_scale, (1, 50), value=1, title='Simulation speed (1-50x)',
+        pointa=(.63, .36), pointb=(.93, .36), interaction_event='always', color=orange,
+        fmt='%.0f')
     plotter.add_text('Teal: plan   Orange: drone   Amber: signal fading   Red: no signal\n'
                      'WASD / arrows: move camera   Space: play/pause   F: follow   H: overview\n'
                      'Mouse: rotate / zoom',
@@ -247,6 +256,7 @@ def attach_cellular_simulation(plotter, points):
     plotter._cellular_refresh = refresh
     plotter._cellular_play = play
     plotter._cellular_clock = state
+    plotter._set_time_scale = set_time_scale
     plotter._camera_move = move_camera
     refresh(force_hud=True)
     return plotter
