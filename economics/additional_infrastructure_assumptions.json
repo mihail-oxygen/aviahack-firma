@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "status": "synthetic_research_scenario_not_a_quote",
+  "currency": "RUB",
+  "horizon_years": 5,
+  "base_customer_site": {
+    "capex_rub": 1200000,
+    "annual_opex_rub": 2300000,
+    "provenance": "Illustrative customer_base values from infrastructure_assumptions.json; not measured customer costs"
+  },
+  "additional_civilian_site": {
+    "equipment_rub": 1200000,
+    "site_preparation_rub": 500000,
+    "grid_connection_rub": 300000,
+    "annual_lease_rub": 200000,
+    "annual_electricity_rub": 100000,
+    "annual_maintenance_rub": 200000,
+    "annual_allocated_personnel_rub": 100000,
+    "availability_fraction": 0.9,
+    "planned_incremental_critical_successes_per_year": 60,
+    "net_value_per_incremental_success_rub": 50000
+  },
+  "sensitivity_multipliers": [0.5, 1.0, 1.5],
+  "interpretation": "All values for the added site, incremental successes and benefit are synthetic assumptions. Net value must be measured versus the customer-base-only counterfactual; it must exclude costs already counted elsewhere. Unavailability removes only modeled incremental opportunity and does not imply a failed or unsafe flight.",
+  "unconfirmed": [
+    "civilian_site_access_for_BAS",
+    "compatible_charger_and_aircraft_configuration",
+    "grid_power_capacity_and_quality",
+    "actual_incremental_successful_critical_deliveries",
+    "commercial_prices_and_lease_terms"
+  ]
+}

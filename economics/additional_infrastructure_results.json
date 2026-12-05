@@ -1,0 +1,95 @@
+{
+  "assumption_status": "synthetic_research_scenario_not_a_quote",
+  "result": {
+    "status": "synthetic_not_operational_result",
+    "base_capex_rub": 1200000.0,
+    "base_annual_opex_rub": 2300000.0,
+    "base_five_year_tco_rub": 12700000.0,
+    "combined_capex_rub": 3200000.0,
+    "combined_annual_opex_rub": 2900000.0,
+    "combined_five_year_tco_rub": 17700000.0,
+    "added_capex_rub": 2000000.0,
+    "added_annual_opex_rub": 600000.0,
+    "added_five_year_cost_rub": 5000000.0,
+    "availability_fraction": 0.9,
+    "planned_incremental_successes_per_year": 60,
+    "expected_incremental_successes_five_years": 270.0,
+    "break_even_actual_incremental_successes_five_years": 100,
+    "break_even_planned_incremental_successes_per_year_at_availability": 23,
+    "modeled_incremental_value_five_years_rub": 13500000.0,
+    "modeled_net_incremental_effect_five_years_rub": 8500000.0,
+    "modeled_lost_opportunity_from_unavailability_five_years_rub": 1500000.0
+  },
+  "sensitivity": [
+    {
+      "equipment_factor": 0.5,
+      "maintenance_factor": 0.5,
+      "added_five_year_cost_rub": 3900000.0,
+      "break_even_actual_incremental_successes_five_years": 78,
+      "modeled_net_incremental_effect_five_years_rub": 9600000.0
+    },
+    {
+      "equipment_factor": 0.5,
+      "maintenance_factor": 1.0,
+      "added_five_year_cost_rub": 4400000.0,
+      "break_even_actual_incremental_successes_five_years": 88,
+      "modeled_net_incremental_effect_five_years_rub": 9100000.0
+    },
+    {
+      "equipment_factor": 0.5,
+      "maintenance_factor": 1.5,
+      "added_five_year_cost_rub": 4900000.0,
+      "break_even_actual_incremental_successes_five_years": 98,
+      "modeled_net_incremental_effect_five_years_rub": 8600000.0
+    },
+    {
+      "equipment_factor": 1.0,
+      "maintenance_factor": 0.5,
+      "added_five_year_cost_rub": 4500000.0,
+      "break_even_actual_incremental_successes_five_years": 90,
+      "modeled_net_incremental_effect_five_years_rub": 9000000.0
+    },
+    {
+      "equipment_factor": 1.0,
+      "maintenance_factor": 1.0,
+      "added_five_year_cost_rub": 5000000.0,
+      "break_even_actual_incremental_successes_five_years": 100,
+      "modeled_net_incremental_effect_five_years_rub": 8500000.0
+    },
+    {
+      "equipment_factor": 1.0,
+      "maintenance_factor": 1.5,
+      "added_five_year_cost_rub": 5500000.0,
+      "break_even_actual_incremental_successes_five_years": 110,
+      "modeled_net_incremental_effect_five_years_rub": 8000000.0
+    },
+    {
+      "equipment_factor": 1.5,
+      "maintenance_factor": 0.5,
+      "added_five_year_cost_rub": 5100000.0,
+      "break_even_actual_incremental_successes_five_years": 102,
+      "modeled_net_incremental_effect_five_years_rub": 8400000.0
+    },
+    {
+      "equipment_factor": 1.5,
+      "maintenance_factor": 1.0,
+      "added_five_year_cost_rub": 5600000.0,
+      "break_even_actual_incremental_successes_five_years": 112,
+      "modeled_net_incremental_effect_five_years_rub": 7900000.0
+    },
+    {
+      "equipment_factor": 1.5,
+      "maintenance_factor": 1.5,
+      "added_five_year_cost_rub": 6100000.0,
+      "break_even_actual_incremental_successes_five_years": 122,
+      "modeled_net_incremental_effect_five_years_rub": 7400000.0
+    }
+  ],
+  "limitations": [
+    "civilian_site_access_for_BAS",
+    "compatible_charger_and_aircraft_configuration",
+    "grid_power_capacity_and_quality",
+    "actual_incremental_successful_critical_deliveries",
+    "commercial_prices_and_lease_terms"
+  ]
+}

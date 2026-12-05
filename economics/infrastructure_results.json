@@ -1,0 +1,60 @@
+{
+  "status": "illustrative_synthetic_comparison_not_operational_feasibility",
+  "currency": "RUB",
+  "horizon_years": 5,
+  "deliveries_per_year": 500,
+  "source_prices_used_in_tco": false,
+  "airfield_access_confirmed": false,
+  "charger_compatibility_confirmed": false,
+  "power_capacity_confirmed": false,
+  "rows": [
+    {
+      "scenario": "own_site",
+      "label": "Собственный объект",
+      "status": "synthetic_not_a_quote",
+      "capex_rub": 12000000.0,
+      "annual_lease_rub": 0.0,
+      "annual_electricity_rub": 200000.0,
+      "annual_maintenance_rub": 1000000.0,
+      "annual_personnel_rub": 2400000.0,
+      "annual_other_rub": 100000.0,
+      "annual_service_fees_rub": 0.0,
+      "annual_opex_rub": 3700000.0,
+      "five_year_tco_rub": 30500000.0,
+      "five_year_deliveries": 2500,
+      "infrastructure_rub_per_delivery": 12200.0
+    },
+    {
+      "scenario": "airport",
+      "label": "Аэропортовая инфраструктура",
+      "status": "synthetic_not_a_quote",
+      "capex_rub": 1500000.0,
+      "annual_lease_rub": 1200000.0,
+      "annual_electricity_rub": 200000.0,
+      "annual_maintenance_rub": 300000.0,
+      "annual_personnel_rub": 1200000.0,
+      "annual_other_rub": 0.0,
+      "annual_service_fees_rub": 500000.0,
+      "annual_opex_rub": 3400000.0,
+      "five_year_tco_rub": 18500000.0,
+      "five_year_deliveries": 2500,
+      "infrastructure_rub_per_delivery": 7400.0
+    },
+    {
+      "scenario": "customer_base",
+      "label": "База промышленного заказчика",
+      "status": "synthetic_not_a_quote",
+      "capex_rub": 1200000.0,
+      "annual_lease_rub": 600000.0,
+      "annual_electricity_rub": 200000.0,
+      "annual_maintenance_rub": 300000.0,
+      "annual_personnel_rub": 1200000.0,
+      "annual_other_rub": 0.0,
+      "annual_service_fees_rub": 0.0,
+      "annual_opex_rub": 2300000.0,
+      "five_year_tco_rub": 12700000.0,
+      "five_year_deliveries": 2500,
+      "infrastructure_rub_per_delivery": 5080.0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ФиРМа — сравнение инфраструктуры</title><style>
+body{font:16px system-ui,sans-serif;background:#FAFEE8;color:#273333;max-width:920px;margin:2rem auto;padding:0 1rem}
+label{display:block;margin:.7rem 0}input{width:12rem;padding:.3rem;margin-left:.5rem}section{background:white;padding:1rem 1.5rem;margin:1rem 0;border-radius:12px}
+strong{color:#b75f00}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}output{font-weight:bold}
+</style><h1>ФиРМа: дополнительный инфраструктурный объект</h1>
+<p><strong>Условная экономическая модель.</strong> Доступ к площадке, зарядка и мощность не подтверждены. Показатель выгоды — допущение о дополнительной успешной критической доставке по сравнению с одной базой.</p>
+<div class="grid"><section><h2>База заказчика</h2><div id="base"></div></section><section><h2>Дополнительный объект</h2><div id="added"></div></section></div>
+<section><h2>Сравнение за пять лет</h2><div id="results" aria-live="polite"></div></section>
+<p>Недоступность означает упущенную сценарную возможность, а не доказанный срыв или аварийный исход. Схема Вороного в отдельном SVG не содержит реальных координат.</p>
+<script>
+const defaults={"capex_rub": 1200000, "annual_opex_rub": 2300000, "provenance": "Illustrative customer_base values from infrastructure_assumptions.json; not measured customer costs", "equipment_rub": 1200000, "site_preparation_rub": 500000, "grid_connection_rub": 300000, "annual_lease_rub": 200000, "annual_electricity_rub": 100000, "annual_maintenance_rub": 200000, "annual_allocated_personnel_rub": 100000, "availability_fraction": 0.9, "planned_incremental_critical_successes_per_year": 60, "net_value_per_incremental_success_rub": 50000, "horizon_years": 5};
+const fields=[['capex_rub','CAPEX базы, руб.','base'],['annual_opex_rub','OPEX базы, руб./год','base'],
+['equipment_rub','Оборудование, руб.','added'],['site_preparation_rub','Подготовка, руб.','added'],
+['grid_connection_rub','Подключение, руб.','added'],['annual_lease_rub','Аренда, руб./год','added'],
+['annual_electricity_rub','Электроэнергия, руб./год','added'],['annual_maintenance_rub','ТО, руб./год','added'],
+['annual_allocated_personnel_rub','Персонал, руб./год','added'],
+['availability_fraction','Доступность, 0–1','added'],
+['planned_incremental_critical_successes_per_year','Доп. успешные критические доставки/год','added'],
+['net_value_per_incremental_success_rub','Чистая ценность одной доп. доставки, руб.','added']];
+for(const [key,label,group] of fields){const wrap=document.createElement('label');wrap.textContent=label;
+const input=document.createElement('input');input.type='number';input.min='0';input.step=key==='availability_fraction'?'0.01':'1';input.value=defaults[key];input.id=key;input.addEventListener('input',update);wrap.append(input);document.getElementById(group).append(wrap)}
+const money=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(n)+' ₽';
+function update(){const v={};for(const [key] of fields){const input=document.getElementById(key);v[key]=input.value===''?NaN:Number(input.value)}
+const out=document.getElementById('results');if(Object.values(v).some(x=>!Number.isFinite(x)||x<0)||v.availability_fraction>1||!Number.isInteger(v.planned_incremental_critical_successes_per_year)){
+out.textContent='Проверьте значения: расходы неотрицательны, доступность от 0 до 1, число доставок целое.';return}
+const cap=v.equipment_rub+v.site_preparation_rub+v.grid_connection_rub;
+const annual=v.annual_lease_rub+v.annual_electricity_rub+v.annual_maintenance_rub+v.annual_allocated_personnel_rub;
+const extra=cap+5*annual,base=v.capex_rub+5*v.annual_opex_rub;
+const successes=5*v.planned_incremental_critical_successes_per_year*v.availability_fraction;
+const actual=v.net_value_per_incremental_success_rub>0?Math.ceil(extra/v.net_value_per_incremental_success_rub):null;
+const needed=actual!==null&&v.availability_fraction>0?Math.ceil(actual/(5*v.availability_fraction)):null;
+const lost=5*v.planned_incremental_critical_successes_per_year*(1-v.availability_fraction)*v.net_value_per_incremental_success_rub;
+out.innerHTML='<p>Только база: CAPEX '+money(v.capex_rub)+', OPEX/год '+money(v.annual_opex_rub)+', TCO '+money(base)+'</p>'+
+'<p>База + объект: CAPEX '+money(v.capex_rub+cap)+', OPEX/год '+money(v.annual_opex_rub+annual)+', TCO '+money(base+extra)+'</p>'+
+'<p>Дополнительные инфраструктурные расходы: '+money(extra)+'</p>'+
+'<p>Порог: '+(actual===null?'не определён':actual+' фактически успешных критических доставок за 5 лет')+
+'; запланировать не менее '+(needed===null?'не определено':needed+'/год при заданной доступности')+'</p>'+
+'<p>Ожидаемые дополнительные успехи: '+successes.toFixed(1)+' за 5 лет; условный чистый эффект: '+money(successes*v.net_value_per_incremental_success_rub-extra)+'</p>'+
+'<p>Упущенная сценарная возможность из-за недоступности: '+money(lost)+'</p>'}
+update();
+</script></html>

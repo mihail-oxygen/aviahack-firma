@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "currency": "RUB",
+  "horizon_years": 5,
+  "deliveries_per_year": 500,
+  "cost_status": "synthetic_scenario_assumptions_not_quotes",
+  "assumption_note": "Все численные расходы трех вариантов условны. Ни один вариант не подтвержден договором, техническими условиями или допуском БАС.",
+  "source_price_context_not_used_in_tco": [
+    {
+      "item": "Эри мини 2",
+      "price_rub_from": 4500000,
+      "basis": "продажа, включая НДС; совместимость только с Геоскан 801, DJI Mavic 3, DJI Matrice 4 по карточке",
+      "compatible_with_tfm_confirmed": false,
+      "url": "https://xn--80aaorhk2b.xn--p1ai/product/eri-mini-2"
+    },
+    {
+      "item": "ЭРИ М350",
+      "price_rub_from": 11000000,
+      "basis": "продажа, включая НДС; заявлена совместимость с Matrice 350 RTK",
+      "compatible_with_tfm_confirmed": false,
+      "url": "https://xn--80aaorhk2b.xn--p1ai/product/eri_m350"
+    },
+    {
+      "item": "HIVE M300",
+      "price_rub_from_per_month": 600000,
+      "basis": "аренда от указанной суммы в месяц; заявлена совместимость с DJI M300 RTK",
+      "compatible_with_tfm_confirmed": false,
+      "url": "https://xn--80aaorhk2b.xn--p1ai/product/hive"
+    },
+    {
+      "item": "Аэропорты Севера: обработка прибывшего или убывшего груза",
+      "price_rub_per_kg_ex_vat": 19.52,
+      "basis": "прейскурант с 03.09.2026, строка 202001/202002; применимость к БАС не подтверждена",
+      "url": "https://sever.aero/wp-content/uploads/2026/10/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%E2%84%961-%D1%81-03.09.2026.pdf"
+    },
+    {
+      "item": "Аэропорты Севера: хранение грузового места, Нерюнгри",
+      "price_rub_per_place_day_ex_vat": 122.61,
+      "basis": "прейскурант с 01.01.2026, строка 2.13.2; не применен к БАС",
+      "url": "https://sever.aero/wp-content/uploads/2025/11/%D0%9F%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-2.pdf"
+    }
+  ],
+  "scenarios": {
+    "own_site": {
+      "label": "Собственный объект",
+      "site_setup_rub": 5000000,
+      "charging_equipment_rub": 5000000,
+      "grid_connection_rub": 1000000,
+      "other_capex_rub": 1000000,
+      "site_lease_rub_per_year": 0,
+      "electricity_kwh_per_year": 20000,
+      "electricity_rub_per_kwh": 10,
+      "maintenance_rub_per_year": 1000000,
+      "personnel_fte": 2,
+      "personnel_rub_per_fte_year": 1200000,
+      "other_opex_rub_per_year": 100000,
+      "airport_service_rub_per_delivery": 0
+    },
+    "airport": {
+      "label": "Аэропортовая инфраструктура",
+      "site_setup_rub": 400000,
+      "charging_equipment_rub": 800000,
+      "grid_connection_rub": 200000,
+      "other_capex_rub": 100000,
+      "site_lease_rub_per_year": 1200000,
+      "electricity_kwh_per_year": 20000,
+      "electricity_rub_per_kwh": 10,
+      "maintenance_rub_per_year": 300000,
+      "personnel_fte": 1,
+      "personnel_rub_per_fte_year": 1200000,
+      "other_opex_rub_per_year": 0,
+      "airport_service_rub_per_delivery": 1000
+    },
+    "customer_base": {
+      "label": "База промышленного заказчика",
+      "site_setup_rub": 300000,
+      "charging_equipment_rub": 800000,
+      "grid_connection_rub": 100000,
+      "other_capex_rub": 0,
+      "site_lease_rub_per_year": 600000,
+      "electricity_kwh_per_year": 20000,
+      "electricity_rub_per_kwh": 10,
+      "maintenance_rub_per_year": 300000,
+      "personnel_fte": 1,
+      "personnel_rub_per_fte_year": 1200000,
+      "other_opex_rub_per_year": 0,
+      "airport_service_rub_per_delivery": 0
+    }
+  }
+}

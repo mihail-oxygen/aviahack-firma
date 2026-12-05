@@ -1,0 +1,4 @@
+scenario,label,status,capex_rub,annual_lease_rub,annual_electricity_rub,annual_maintenance_rub,annual_personnel_rub,annual_other_rub,annual_service_fees_rub,annual_opex_rub,five_year_tco_rub,five_year_deliveries,infrastructure_rub_per_delivery
+own_site,Собственный объект,synthetic_not_a_quote,12000000.0,0.0,200000.0,1000000.0,2400000.0,100000.0,0.0,3700000.0,30500000.0,2500,12200.0
+airport,Аэропортовая инфраструктура,synthetic_not_a_quote,1500000.0,1200000.0,200000.0,300000.0,1200000.0,0.0,500000.0,3400000.0,18500000.0,2500,7400.0
+customer_base,База промышленного заказчика,synthetic_not_a_quote,1200000.0,600000.0,200000.0,300000.0,1200000.0,0.0,0.0,2300000.0,12700000.0,2500,5080.0
