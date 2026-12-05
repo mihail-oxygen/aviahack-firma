@@ -2,6 +2,7 @@
 from collections import deque
 from time import perf_counter
 import math
+import os
 import numpy as np
 import pyvista as pv
 from cellular_sim import CellularSimulation
@@ -29,8 +30,10 @@ def attach_cellular_simulation(plotter, points):
         if magnitude < 1e-9:
             return base
         return base*((1+.6*strength)+2*strength/magnitude)
+    control_mode = os.environ.get('AVIAHACK_CONTROL_MODE', 'autopilot')
     sim = CellularSimulation(points, wind=actual_wind, forecast_wind=forecast,
-                             signal_quality=signal_quality, measurement_noise_m=.8)
+                             signal_quality=signal_quality, measurement_noise_m=.8,
+                             wind_measurement_noise_mps=.6, control_mode=control_mode)
     ink, orange, teal = '#213841', '#FF910F', '#007E96'
     plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=2,
                      name='planned_route', pickable=False)
@@ -100,27 +103,36 @@ def attach_cellular_simulation(plotter, points):
             state['camera_ref'] = reference.copy()
         if force_hud or sim.time-state['hud_time'] >= .2:
             state['hud_time'] = sim.time
-            mode = ('ONBOARD TIMED PLAN' if not sim.link_up else
-                    'CELLULAR CORRECTION' if sim.active else 'CELLULAR MONITORING')
+            mode = (('ONBOARD TIMED PLAN' if not sim.link_up else
+                     'CELLULAR CORRECTION' if sim.active else 'CELLULAR MONITORING')
+                    if sim.control_mode == 'legacy' else
+                    'ONBOARD AUTOPILOT' if sim.control_mode == 'autopilot' else
+                    f'ONBOARD FEEDBACK + {sim.control_mode.upper()} FORECAST')
             saturated = abs(sim.command) >= sim.max_correction-.01
             if not sim.link_up:
                 signal_status = 'NO LINK'
-            elif sim.signal_level < .8:
+            elif sim.signal_level < .8 and sim.control_mode != 'autopilot':
                 signal_status = 'WEAK - OFFLINE PLAN READY' if sim.onboard_plan else 'WEAK - PREPARING OFFLINE FLIGHT'
+            elif sim.signal_level < .8:
+                signal_status = 'WEAK - ONBOARD AUTOPILOT ACTIVE'
             else:
                 signal_status = 'STABLE'
-            preparation = ('DELIVERED TO DRONE' if sim.instruction_delivered_time is not None else
+            preparation = ('NOT NEEDED: ONBOARD AUTOPILOT' if sim.control_mode == 'autopilot' else
+                           'DELIVERED TO DRONE' if sim.instruction_delivered_time is not None else
                            'SENDING' if sim.instruction_sent_time is not None else 'WAITING FOR WEAK SIGNAL')
             prediction = (f'{sim.onboard_plan["predicted_error_60s"]:+.1f} m'
                           if sim.onboard_plan else 'waiting')
-            next_turn = 'waiting for plan'
+            next_turn = 'autopilot controls locally' if sim.control_mode == 'autopilot' else 'waiting for plan'
             if sim.onboard_plan:
                 for offset, lateral in sim.onboard_plan['turn_schedule']:
                     turn_time = sim.onboard_plan['issued_at']+offset
                     if turn_time > sim.time:
-                        angle = math.degrees(math.asin(min(1., abs(lateral)/sim.speed)))
-                        side = 'left' if lateral > 0 else 'right' if lateral < 0 else 'straight'
-                        next_turn = f't={turn_time:.0f} s, {side} {angle:.1f} deg'
+                        if sim.control_mode == 'legacy':
+                            angle = math.degrees(math.asin(min(1., abs(lateral)/sim.speed)))
+                            side = 'left' if lateral > 0 else 'right' if lateral < 0 else 'straight'
+                            next_turn = f't={turn_time:.0f} s, {side} {angle:.1f} deg'
+                        else:
+                            next_turn = f't={turn_time:.0f} s, forecast update'
                         break
             text = (
                 f'Signal status: {signal_status}\n'
@@ -138,7 +150,7 @@ def attach_cellular_simulation(plotter, points):
                 f'Correction ends inside: {sim.exit_threshold:g} m\n'
                 f'Last measured error: {sim.measured_error:+.2f} m\n'
                 f'Packets sent: {sim.sent}\n'
-                f'Commands received: {sim.received}\n'
+                f'Network commands received: {sim.received}\n'
                 f'Plan steps executed: {sim.onboard_commands}\n'
                 f'Current lateral command: {sim.command:+.1f} m/s\n'
                 f'Next planned command: {next_turn}\n'
