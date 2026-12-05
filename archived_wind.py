@@ -1,4 +1,4 @@
-"""A two-hour ERA5 replay. Only hour zero is exposed to the controller."""
+"""ERA5 wind direction with a prescribed smooth 0–10 m/s speed scenario."""
 import json
 import math
 from pathlib import Path
@@ -44,4 +44,11 @@ class ArchivedWind:
         first = sample(0)
         alpha = float(np.clip(t_s/3600, 0, 1)) if self.truth else 0.
         vector = (1-alpha)*first + alpha*sample(1) if self.truth else first
+        if self.truth:
+            # The replay keeps ERA5's evolving direction. A deterministic,
+            # continuous speed profile makes wind correction visible; it is a
+            # scenario, not sub-hourly ERA5 measurements or random gusts.
+            speed = 5. + 5.*math.sin(2*math.pi*t_s/240.)
+            magnitude = np.linalg.norm(vector)
+            vector = vector*(speed/magnitude) if magnitude > 1e-9 else vector
         return np.r_[vector, 0.]
