@@ -14,16 +14,23 @@ def probe(method):
     start = time.perf_counter()
     from ml_wind.forecast import WindForecaster, ARTIFACTS
     import numpy as np
-    model = WindForecaster(method)
+    parts = method.split('+')
+    model = WindForecaster(parts[0])
+    secondary = WindForecaster(parts[1]) if len(parts) == 2 else None
+    def predict(history):
+        value = model.predict(history)
+        if secondary is not None:
+            return value, secondary.predict(history)
+        return value
     load_s = time.perf_counter()-start
     loaded_rss = process.memory_info().rss
     history = np.column_stack((np.linspace(.2, 1., 60), np.linspace(-1., .3, 60)))
     for _ in range(50):
-        model.predict(history)
+        predict(history)
     wall = []
     for _ in range(1000):
         start = time.perf_counter_ns()
-        model.predict(history)
+        predict(history)
         wall.append((time.perf_counter_ns()-start)/1000.)
     # Windows process CPU clocks may advance in ~15.6ms ticks. A short
     # persistence loop can otherwise misleadingly report zero CPU consumption.
@@ -32,15 +39,15 @@ def probe(method):
     start_cpu = time.process_time()
     while time.perf_counter()-cpu_wall_start < .5:
         for _ in range(100):
-            model.predict(history)
+            predict(history)
         cpu_calls += 100
     cpu_us = (time.process_time()-start_cpu)*1e6/cpu_calls
     report = json.loads((ARTIFACTS/'results.json').read_text(encoding='utf-8'))
-    name = 'ridge_matched' if method == 'ridge' else method
-    filename = report['validation_selection']['selected_models'][name].get('file')
+    filenames = {report['validation_selection']['selected_models'][
+        'ridge_matched' if name == 'ridge' else name].get('file') for name in parts}
     return {'method': method, 'load_with_imports_s': load_s, 'python_baseline_rss_bytes': baseline,
         'loaded_process_rss_bytes': loaded_rss, 'final_process_rss_bytes': process.memory_info().rss,
-        'model_file_bytes': (ARTIFACTS/filename).stat().st_size if filename else 0,
+        'model_file_bytes': sum((ARTIFACTS/name).stat().st_size for name in filenames if name),
         'inference_median_us': float(np.median(wall)), 'inference_p95_us': float(np.quantile(wall, .95)),
         'cpu_us_per_prediction': cpu_us, 'repeats': 1000, 'warmup': 50,
         'cpu_measurement_calls': cpu_calls, 'cpu_measurement_minimum_wall_s': .5,
@@ -50,7 +57,8 @@ def probe(method):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--probe', choices=('persistence', 'ema', 'kalman', 'ridge', 'catboost'))
+    parser.add_argument('--probe', choices=('persistence', 'ema', 'kalman', 'ridge', 'catboost',
+                                           'ridge+ema', 'ema+ridge'))
     args = parser.parse_args()
     if args.probe:
         print(json.dumps(probe(args.probe)))

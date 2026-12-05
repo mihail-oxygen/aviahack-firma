@@ -26,7 +26,7 @@ def route_distance(xy, points):
     return float(np.linalg.norm(feet-xy, axis=1).min())
 
 
-def run_flight(method, record, route_name, rotation, gap):
+def run_flight(method, record, route_name, rotation, gap, *, navigation_method=None, seed=7):
     history, future = record['history'], record['future']
     duration = 40+gap+25
     length = 20.*(duration+60)
@@ -58,17 +58,22 @@ def run_flight(method, record, route_name, rotation, gap):
     predictor = None
     if method != 'autopilot':
         # Identical pre-flight GNSS-derived wind observations, noise and seed.
-        noise = np.random.default_rng(7).normal(0., .3, history.shape)
+        noise = np.random.default_rng(seed).normal(0., .3, history.shape)
         predictor = SimulationForecastAdapter(WindForecaster(method), rotation,
+            (history+noise)[:-1], np.arange(-59., 0.))
+    navigation_predictor = None
+    if navigation_method is not None:
+        noise = np.random.default_rng(seed).normal(0., .3, history.shape)
+        navigation_predictor = SimulationForecastAdapter(WindForecaster(navigation_method), rotation,
             (history+noise)[:-1], np.arange(-59., 0.))
     sim = CellularSimulation(route, speed_mps=20., wind=hidden_wind,
         control_mode='autopilot' if method == 'autopilot' else 'persistence',
-        wind_predictor=predictor, signal_quality=signal,
+        wind_predictor=predictor, navigation_predictor=navigation_predictor, signal_quality=signal,
         gnss_available=lambda x,y: not (40 <= holder['sim'].time < 40+gap),
-        measurement_noise_m=.8, wind_measurement_noise_mps=.3, seed=7)
+        measurement_noise_m=.8, wind_measurement_noise_mps=.3, seed=seed)
     holder['sim'] = sim
     # The baseline receives the same pre-flight measurements as the predictors.
-    shared = history+np.random.default_rng(7).normal(0., .3, history.shape)
+    shared = history+np.random.default_rng(seed).normal(0., .3, history.shape)
     filtered = shared[0].copy()
     for measurement in shared[1:]:
         filtered += .25*(measurement-filtered)

@@ -17,7 +17,8 @@ class CellularSimulation:
                  lateral_accel_mps2=2., measurement_noise_m=0., seed=7,
                  control_mode='legacy', wind_measurement_noise_mps=0.,
                  gnss_available=None, ins_velocity_bias_mps=(.03, -.02),
-                 goal_tolerance_m=None, terminal_time_limit_s=900., wind_predictor=None):
+                 goal_tolerance_m=None, terminal_time_limit_s=900., wind_predictor=None,
+                 navigation_predictor=None):
         points = np.asarray(points, dtype=float)
         if points.ndim != 2 or points.shape[1] != 3 or len(points) < 2 or not np.isfinite(points).all():
             raise ValueError('Need at least two finite XYZ points')
@@ -31,6 +32,8 @@ class CellularSimulation:
             raise ValueError('Delays and sensor noise must be finite and non-negative')
         if control_mode not in ('legacy', 'autopilot', 'persistence', 'ema', 'kalman'):
             raise ValueError('Unknown control mode')
+        if navigation_predictor is not None and (wind_predictor is None or control_mode in ('legacy', 'autopilot')):
+            raise ValueError('Separate navigation forecast requires a predictive control mode and wind predictor')
         if not math.isfinite(wind_measurement_noise_mps) or wind_measurement_noise_mps < 0:
             raise ValueError('Wind measurement noise must be non-negative')
         if goal_tolerance_m is not None and (not math.isfinite(goal_tolerance_m) or goal_tolerance_m <= 0):
@@ -48,6 +51,7 @@ class CellularSimulation:
         self.wind_field = wind
         self.forecast_wind = forecast_wind
         self.wind_predictor = wind_predictor
+        self.navigation_predictor = navigation_predictor
         self.control_mode = control_mode
         self.wind_measurement_noise = wind_measurement_noise_mps
         self.gnss_available = gnss_available or (lambda x, y: True)
@@ -61,6 +65,8 @@ class CellularSimulation:
     def reset(self):
         if self.wind_predictor is not None:
             self.wind_predictor.reset()
+        if self.navigation_predictor is not None:
+            self.navigation_predictor.reset()
         if getattr(self, '_planned_points', None) is not None:
             self._bind_route(self._planned_points, planned=True)
         self.time = self.distance = self.error = self.command = self.applied_correction = 0.
@@ -210,6 +216,9 @@ class CellularSimulation:
         if self.wind_predictor is not None:
             self.wind_predictor.observe(packet['timestamp'],
                 (packet['ground_velocity']-packet['air_velocity'])[:2])
+        if self.navigation_predictor is not None:
+            self.navigation_predictor.observe(packet['timestamp'],
+                (packet['ground_velocity']-packet['air_velocity'])[:2])
         observed = packet['error']
         if not self.controller_active and abs(observed) > self.enter_threshold:
             self.controller_active = True
@@ -315,9 +324,12 @@ class CellularSimulation:
                 prediction_start = perf_counter()
                 if self.wind_predictor is not None:
                     self.wind_predictor.prepare()
+                if self.navigation_predictor is not None:
+                    self.navigation_predictor.prepare()
                 # Only archived forecast and delivered telemetry inform the plan.
                 schedule = []
                 wind_schedule = []
+                navigation_schedule = []
                 predicted_error = self.measured_error
                 predicted_error_60s = predicted_error
                 predicted_applied = self.applied_correction
@@ -334,6 +346,10 @@ class CellularSimulation:
                         nav_normal = np.r_[self.nav_normal, 0.] if not self.gnss_up else normal
                         predicted_wind, sigma = self._wind_prediction(future_position, nav_normal, seconds)
                     wind_schedule.append((seconds, predicted_wind, sigma))
+                    if self.navigation_predictor is not None:
+                        nav_prior, nav_sigma = self.navigation_predictor.at(
+                            self.time+seconds, nav_normal)
+                        navigation_schedule.append((seconds, nav_prior, nav_sigma))
                     lateral = float(np.clip(-predicted_wind-plan_gain*predicted_error,
                                             -self.max_correction, self.max_correction))
                     if seconds == 0:
@@ -347,6 +363,8 @@ class CellularSimulation:
                 plan = dict(issued_at=self.time, turn_schedule=schedule,
                             wind_schedule=wind_schedule, method=self.control_mode,
                             predicted_error_60s=predicted_error_60s)
+                if self.navigation_predictor is not None:
+                    plan['navigation_wind_schedule'] = navigation_schedule
                 self.prediction_compute_seconds += perf_counter()-prediction_start
                 self.instruction_sent_time = self.time
                 self.last_instruction_sent_time = self.time
@@ -420,8 +438,9 @@ class CellularSimulation:
                 nav_wind = self.onboard_wind_vector.copy()
                 if not self.gnss_up and self.control_mode != 'autopilot' and self.onboard_plan and 'wind_schedule' in self.onboard_plan:
                     age = max(0., self.time-self.onboard_plan['issued_at'])
-                    index = max(i for i,(start,_,_) in enumerate(self.onboard_plan['wind_schedule']) if start <= age)
-                    _, prior, sigma = self.onboard_plan['wind_schedule'][index]
+                    nav_schedule = self.onboard_plan.get('navigation_wind_schedule', self.onboard_plan['wind_schedule'])
+                    index = max(i for i,(start,_,_) in enumerate(nav_schedule) if start <= age)
+                    _, prior, sigma = nav_schedule[index]
                     weight = .5/(1.+sigma*sigma/4.)
                     cross = float(np.dot(nav_wind, self.nav_normal))
                     nav_wind += weight*(prior-cross)*self.nav_normal
