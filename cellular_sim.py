@@ -5,6 +5,7 @@ are inputs for simulation, not confirmed aircraft performance figures.
 """
 from collections import deque
 import math
+from time import perf_counter
 import numpy as np
 
 
@@ -13,7 +14,8 @@ class CellularSimulation:
                  uplink_s=.2, downlink_s=.2, gain=.45, max_correction_mps=8.,
                  wind=None, forecast_wind=None, link_available=None, signal_quality=None,
                  enter_threshold_m=10., exit_threshold_m=3.,
-                 lateral_accel_mps2=2., measurement_noise_m=0., seed=7):
+                 lateral_accel_mps2=2., measurement_noise_m=0., seed=7,
+                 control_mode='legacy', wind_measurement_noise_mps=0.):
         self.points = np.asarray(points, dtype=float)
         if self.points.ndim != 2 or self.points.shape[1] != 3 or len(self.points) < 2 or not np.isfinite(self.points).all():
             raise ValueError('Need at least two finite XYZ points')
@@ -28,6 +30,10 @@ class CellularSimulation:
             raise ValueError('Require exit < entry threshold and correction < airspeed')
         if any(not math.isfinite(v) or v < 0 for v in (uplink_s, downlink_s, measurement_noise_m)):
             raise ValueError('Delays and sensor noise must be finite and non-negative')
+        if control_mode not in ('legacy', 'autopilot', 'persistence', 'ema', 'kalman'):
+            raise ValueError('Unknown control mode')
+        if not math.isfinite(wind_measurement_noise_mps) or wind_measurement_noise_mps < 0:
+            raise ValueError('Wind measurement noise must be non-negative')
         self.cumulative = np.r_[0., distances.cumsum()]
         directions = np.diff(self.points[:, :2], axis=0)/distances[:, None]
         tangents = np.vstack((directions[0], directions[:-1]+directions[1:], directions[-1]))
@@ -42,6 +48,8 @@ class CellularSimulation:
         self.acceleration, self.noise, self.seed = lateral_accel_mps2, measurement_noise_m, seed
         self.wind_field = wind
         self.forecast_wind = forecast_wind
+        self.control_mode = control_mode
+        self.wind_measurement_noise = wind_measurement_noise_mps
         self.link_available = link_available or (lambda x, y: True)
         self.signal_field = signal_quality
         self.reset()
@@ -53,6 +61,14 @@ class CellularSimulation:
         self.measured_error = self.estimated_crosswind = 0.
         self.estimated_crosswind_slope = 0.
         self.last_wind_sample = None
+        self.bias_latest = np.zeros(3)
+        self.bias_ema = np.zeros(3)
+        self.bias_kalman = np.zeros(3)
+        self.bias_variance = np.ones(3)*4.
+        self.residual_variance = np.ones(3)*4.
+        self.bias_samples = 0
+        self.onboard_crosswind = 0.
+        self.onboard_error = 0.
         self.active = self.controller_active = self.trim_enabled = False
         self.rng = np.random.default_rng(self.seed)
         self.uplink_queue, self.downlink_queue = deque(), deque()
@@ -71,6 +87,7 @@ class CellularSimulation:
         self.onboard_bias = 0.
         self.last_onboard_sample = -1.
         self.onboard_commands = 0
+        self.prediction_compute_seconds = 0.
         self.offline_buffer = []
         self.synchronized_packets = 0
         self.link_transitions = []
@@ -109,6 +126,22 @@ class CellularSimulation:
             self.controller_active = False
         # Estimate crosswind using delivered velocity measurements, not live wind.
         wind_estimate = float(np.dot(packet['ground_velocity']-packet['air_velocity'], packet['normal']))
+        if self.control_mode != 'legacy':
+            observed_wind = packet['ground_velocity']-packet['air_velocity']
+            meteo = self._meteo(*packet['position'], packet['timestamp'])
+            residual = observed_wind-meteo
+            self.bias_latest = residual
+            if self.bias_samples == 0:
+                self.bias_ema = residual.copy()
+                self.bias_kalman = residual.copy()
+            else:
+                self.bias_ema += .25*(residual-self.bias_ema)
+                self.residual_variance = .9*self.residual_variance+.1*(residual-self.bias_ema)**2
+                prior = self.bias_variance+.03
+                gain = prior/(prior+.25)
+                self.bias_kalman += gain*(residual-self.bias_kalman)
+                self.bias_variance = (1-gain)*prior
+            self.bias_samples += 1
         if self.last_wind_sample is not None:
             previous_time, previous_wind = self.last_wind_sample
             sample_dt = packet['timestamp']-previous_time
@@ -120,7 +153,29 @@ class CellularSimulation:
         trim = -self.estimated_crosswind if self.trim_enabled else 0.
         command = trim - (self.gain*observed if self.controller_active else 0.)
         command = float(np.clip(command, -self.max_correction, self.max_correction))
-        self.downlink_queue.append((self.time+self.downlink/max(self.signal_level,.2), observed, command, self.controller_active))
+        if self.control_mode == 'legacy':
+            self.downlink_queue.append((self.time+self.downlink/max(self.signal_level,.2), observed, command, self.controller_active))
+        else:
+            self.measured_error = observed
+
+    def _meteo(self, x, y, z, t):
+        if self.forecast_wind is None:
+            return np.zeros(3)
+        value = np.asarray(self.forecast_wind(x, y, z, t), dtype=float)
+        if value.shape != (3,) or not np.isfinite(value).all():
+            raise ValueError('Forecast wind must return a finite ENU vector')
+        return value
+
+    def _wind_prediction(self, position, normal, horizon):
+        meteo = self._meteo(*position, self.time+horizon)
+        bias = {'persistence': self.bias_latest, 'ema': self.bias_ema,
+                'kalman': self.bias_kalman}[self.control_mode]
+        variance = (self.bias_variance if self.control_mode == 'kalman'
+                    else self.residual_variance)
+        # Heuristic forecast uncertainty, not calibrated aircraft accuracy.
+        sigma = math.sqrt(float(np.dot(normal[:2]**2, variance[:2])) +
+                          1. + .01*horizon)
+        return float(np.dot(meteo+bias, normal)), sigma
 
     def _quality(self, x, y):
         value = (self.signal_field(x,y) if self.signal_field is not None else
@@ -151,17 +206,26 @@ class CellularSimulation:
                 self.weak_signal = True
                 self.prediction_started = True
                 self.events.append(dict(t=self.time, event='signal_weakening', quality=self.signal_level))
-            if weak and (self.last_instruction_sent_time is None or
+            if weak and self.control_mode != 'autopilot' and (self.last_instruction_sent_time is None or
                          self.time-self.last_instruction_sent_time >= 10.):
-                # Only delivered telemetry informs this finite, timed plan.
-                # The hidden future wind field is never read by the controller.
+                prediction_start = perf_counter()
+                # Only archived forecast and delivered telemetry inform the plan.
                 schedule = []
+                wind_schedule = []
                 predicted_error = self.measured_error
                 predicted_error_60s = predicted_error
                 predicted_applied = self.applied_correction
                 plan_gain = min(self.gain, .08)
                 for seconds in range(0, 421, 5):
-                    predicted_wind = self.estimated_crosswind + self.estimated_crosswind_slope*min(seconds, 45)
+                    if self.control_mode == 'legacy':
+                        predicted_wind = self.estimated_crosswind + self.estimated_crosswind_slope*min(seconds, 45)
+                        sigma = 0.
+                    else:
+                        future_s = min(self.cumulative[-1], self.distance+self.speed*seconds)
+                        future_position = np.array([np.interp(future_s, self.cumulative, self.points[:, axis])
+                                                    for axis in range(3)])
+                        predicted_wind, sigma = self._wind_prediction(future_position, normal, seconds)
+                    wind_schedule.append((seconds, predicted_wind, sigma))
                     lateral = float(np.clip(-predicted_wind-plan_gain*predicted_error,
                                             -self.max_correction, self.max_correction))
                     if seconds == 0:
@@ -173,7 +237,9 @@ class CellularSimulation:
                     if seconds == 55:
                         predicted_error_60s = predicted_error
                 plan = dict(issued_at=self.time, turn_schedule=schedule,
+                            wind_schedule=wind_schedule, method=self.control_mode,
                             predicted_error_60s=predicted_error_60s)
+                self.prediction_compute_seconds += perf_counter()-prediction_start
                 self.instruction_sent_time = self.time
                 self.last_instruction_sent_time = self.time
                 self.instruction_queue.append((self.time+self.downlink/max(self.signal_level,.2), plan))
@@ -202,10 +268,27 @@ class CellularSimulation:
                 index = max(i for i, (start, _) in enumerate(schedule) if start <= age)
                 if index != self.onboard_schedule_index:
                     self.onboard_schedule_index = index
-                    self.command = schedule[index][1]
+                    if self.control_mode == 'legacy':
+                        self.command = schedule[index][1]
                     self.onboard_commands += 1
-                    self.events.append(dict(t=self.time, event='onboard_command', scheduled=True,
-                                            command_mps=self.command, plan_offset_s=schedule[index][0]))
+                    if self.control_mode == 'legacy':
+                        self.events.append(dict(t=self.time, event='onboard_command', scheduled=True,
+                                                command_mps=self.command, plan_offset_s=schedule[index][0]))
+                    elif 'wind_schedule' in self.onboard_plan:
+                        _, wind_prior, sigma = self.onboard_plan['wind_schedule'][index]
+                        self.events.append(dict(t=self.time, event='forecast_step',
+                                                forecast_crosswind_mps=wind_prior,
+                                                uncertainty_mps=sigma, plan_offset_s=schedule[index][0]))
+            if self.control_mode != 'legacy':
+                target_wind = self.onboard_crosswind
+                if (not self.link_up and self.control_mode != 'autopilot' and
+                        self.onboard_plan is not None and 'wind_schedule' in self.onboard_plan):
+                    entry = self.onboard_plan['wind_schedule'][self.onboard_schedule_index]
+                    _, forecast_crosswind, sigma = entry
+                    forecast_weight = .5/(1.+sigma*sigma/4.)
+                    target_wind += forecast_weight*(forecast_crosswind-target_wind)
+                self.command = float(np.clip(-target_wind-.08*self.onboard_error,
+                                             -self.max_correction, self.max_correction))
             change = np.clip(self.command-self.applied_correction, -self.acceleration*h, self.acceleration*h)
             self.applied_correction += float(change)
             forward = math.sqrt(max(0., self.speed**2-self.applied_correction**2))
@@ -222,9 +305,17 @@ class CellularSimulation:
             self.distance = min(self.cumulative[-1], self.distance+max(0., float(np.dot(self.ground_velocity, tangent)))*h)
             self.error = float(np.dot(self.actual_xy-self.reference[:2], self.normal[:2]))
             if self.time + 1e-9 >= self.next_telemetry:
+                noisy_ground = self.ground_velocity.copy()
+                if self.wind_measurement_noise:
+                    noisy_ground[:2] += self.rng.normal(0, self.wind_measurement_noise, 2)
                 packet = dict(error=self.error+self.rng.normal(0, self.noise),
                               air_velocity=self.air_velocity.copy(), ground_velocity=self.ground_velocity.copy(),
-                              normal=normal.copy(), timestamp=self.time)
+                              normal=normal.copy(), timestamp=self.time, position=self.position.copy())
+                packet['ground_velocity'] = noisy_ground
+                if self.control_mode != 'legacy':
+                    sample = float(np.dot(packet['ground_velocity']-packet['air_velocity'], packet['normal']))
+                    self.onboard_crosswind += .25*(sample-self.onboard_crosswind)
+                    self.onboard_error = packet['error']
                 if self.link_up:
                     self.uplink_queue.append((self.time+self.uplink/max(self.signal_level,.2), packet))
                     self.sent += 1
