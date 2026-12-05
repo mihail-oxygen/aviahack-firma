@@ -54,6 +54,7 @@
 | Ветер, связь, задержки, коррекция и автономный план | [OFFLINE_MODEL.md](OFFLINE_MODEL.md), `archived_wind.py`, `cellular_sim.py`, `cellular_view.py` |
 | Пять воспроизводимых полётов и смысл метрики | [MODEL_EVALUATION.md](MODEL_EVALUATION.md), `scripts/evaluate_flights.py` |
 | Парное сравнение штатного контура и трёх прогнозов | [FORECAST_COMPARISON.md](FORECAST_COMPARISON.md), `scripts/compare_forecasts.py` |
+| Большие зоны совместной потери связи и GNSS | [LARGE_OUTAGE_COMPARISON.md](data/routes/LARGE_OUTAGE_COMPARISON.md), `scripts/compare_large_outages.py` |
 | Сравнение с условным режимом без коррекции | [MODEL_COMPARISON.md](MODEL_COMPARISON.md), `scripts/compare_no_correction.py` |
 | Сильный ветер и открытые характеристики БВС | [STRESS_AIRCRAFT_REVIEW.md](STRESS_AIRCRAFT_REVIEW.md), `scripts/stress_wind.py` |
 | Загрузка остальных наборов команды | [scripts/README.md](scripts/README.md), [data/DATA_DICTIONARY.md](data/DATA_DICTIONARY.md) |
