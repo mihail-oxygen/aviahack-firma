@@ -69,12 +69,33 @@ def gui():
     import tkinter as tk
     from tkinter import messagebox, ttk
     window = tk.Tk()
-    window.title('Маршрут по рельефу — aviahack')
-    window.geometry('600x620')
-    frame = ttk.Frame(window, padding=20)
-    frame.pack(fill='both', expand=True)
-    ttk.Label(frame, text='Расчёт маршрута A* и 3D-карта', font=('Segoe UI', 15)).pack(anchor='w')
-    ttk.Label(frame, text='Территория: 65–66° N, 130–131° E. Высоты — метры.\nИсторический ветер ERA5; по центру маршрута условная зона без связи.\nПараметры ниже — допущения симуляции.', wraplength=550).pack(anchor='w', pady=10)
+    window.title('ФиРМа — планирование полёта')
+    window.geometry('720x810')
+    window.minsize(660, 780)
+    window.configure(bg='#EDF2F6')
+    style = ttk.Style(window)
+    style.theme_use('clam')
+    style.configure('.', font=('Segoe UI', 10))
+    style.configure('TFrame', background='#FFFFFF')
+    style.configure('TLabel', background='#FFFFFF', foreground='#253C4C')
+    style.configure('Section.TLabel', font=('Segoe UI Semibold', 11), foreground='#087EA4')
+    style.configure('TEntry', fieldbackground='#F4F7FA', foreground='#203648', padding=6,
+                    bordercolor='#D7E2EA', lightcolor='#D7E2EA', darkcolor='#D7E2EA')
+    style.configure('Accent.TButton', background='#087EA4', foreground='#FFFFFF',
+                    font=('Segoe UI Semibold', 11), padding=12, borderwidth=0)
+    style.map('Accent.TButton', background=[('active', '#066A8D'), ('disabled', '#A3B5C1')])
+    header = tk.Frame(window, bg='#17364A', padx=28, pady=20)
+    header.pack(fill='x')
+    tk.Label(header, text='ФиРМа  /  ПЛАНИРОВАНИЕ', bg='#17364A', fg='#A5D7E8',
+             font=('Segoe UI Semibold', 10)).pack(anchor='w')
+    tk.Label(header, text='Постройте маршрут полёта', bg='#17364A', fg='#FFFFFF',
+             font=('Segoe UI Semibold', 22)).pack(anchor='w', pady=(7,5))
+    tk.Label(header, text='Рельеф Якутии · 3D-карта · симуляция ветра и навигации',
+             bg='#17364A', fg='#C3D7E2', font=('Segoe UI', 10)).pack(anchor='w')
+    frame = ttk.Frame(window, padding=(28,18))
+    frame.pack(fill='both', expand=True, padx=18, pady=18)
+    ttk.Label(frame, text='Участок: 65–66° N, 130–131° E. Высоты указаны в метрах.',
+              foreground='#637B8D').pack(anchor='w', pady=(0,8))
     fields = {}
     for key, label, value in [
         ('slat', 'Старт: широта', '65.12'), ('slon', 'Старт: долгота', '130.12'),
@@ -83,15 +104,18 @@ def gui():
         ('max', 'Максимум над поверхностью, м', '500'),
         ('ceiling', 'Абсолютный потолок, м', '2000'),
         ('gradient', 'Максимальный градиент набора/снижения', '0.15')]:
+        if key in ('slat', 'min'):
+            ttk.Label(frame, text='01  Точки маршрута' if key == 'slat' else '02  Ограничения полёта',
+                      style='Section.TLabel').pack(anchor='w', pady=(12,8))
         row = ttk.Frame(frame)
-        row.pack(fill='x', pady=4)
+        row.pack(fill='x', pady=3)
         ttk.Label(row, text=label).pack(side='left')
         entry = ttk.Entry(row, width=15)
         entry.insert(0, value)
         entry.pack(side='right')
         fields[key] = entry
     status = tk.StringVar(value='Выберите координаты и нажмите «Построить».')
-    ttk.Label(frame, textvariable=status, wraplength=550).pack(anchor='w', pady=15)
+    ttk.Label(frame, textvariable=status, wraplength=590, foreground='#637B8D').pack(anchor='w', pady=(18,10))
     def build():
         try:
             v = {k: float(e.get().replace(',', '.')) for k, e in fields.items()}
@@ -124,8 +148,10 @@ def gui():
                 subprocess.Popen([sys.executable, '-B', str(Path(__file__)), '--show', str(path)])
         threading.Thread(target=worker, daemon=True).start()
         window.after(100, poll)
-    button = ttk.Button(frame, text='Построить и открыть карту', command=build)
+    button = ttk.Button(frame, text='Построить маршрут и открыть 3D-карту', style='Accent.TButton', command=build)
     button.pack(fill='x')
+    ttk.Label(frame, text='Параметры аппарата и зоны потери сигналов — допущения симуляции.',
+              foreground='#8193A0', font=('Segoe UI', 9), wraplength=590).pack(anchor='w', pady=(10,0))
     window.mainloop()
 
 

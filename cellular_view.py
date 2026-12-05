@@ -11,7 +11,8 @@ from archived_wind import ArchivedWind
 
 def attach_cellular_simulation(plotter, points):
     plotter.render_window.SetMultiSamples(4)
-    plotter.window_size = (960, 600)
+    plotter.window_size = (1360, 900)
+    plotter.set_background('#EAF1F4', top='#F8FAFC')
     forecast = ArchivedWind()
     archived_actual_wind = ArchivedWind(truth=True)
     distances = np.r_[0., np.linalg.norm(np.diff(points[:, :2], axis=0), axis=1).cumsum()]
@@ -38,12 +39,13 @@ def attach_cellular_simulation(plotter, points):
                              measurement_noise_m=.8,
                              wind_measurement_noise_mps=.6, control_mode=control_mode,
                              goal_tolerance_m=10.)
-    ink, orange, teal = '#213841', '#FF910F', '#007E96'
-    plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=2,
+    ink, orange, teal = '#203648', '#F46B32', '#087EA4'
+    font_file = 'C:/Windows/Fonts/segoeui.ttf' if os.path.exists('C:/Windows/Fonts/segoeui.ttf') else None
+    plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=5, lighting=False,
                      name='planned_route', pickable=False)
     zone = pv.Cylinder(center=(zone_center[0],zone_center[1],1300), direction=(0,0,1),
                        radius=zone_radius, height=1800, capping=False, resolution=64)
-    plotter.add_mesh(zone, color='#D24848', opacity=.22, name='simulated_signal_gap', pickable=False)
+    plotter.add_mesh(zone, color='#D24848', opacity=.12, name='simulated_signal_gap', pickable=False)
     angles=np.linspace(0,2*np.pi,129)
     for radius, color, width, name in [
         (zone_radius, '#D24848', 5, 'signal_gap_boundary'),
@@ -60,25 +62,78 @@ def attach_cellular_simulation(plotter, points):
                      name='simulated_gnss_gap_boundary', pickable=False)
     plotter.add_mesh(pv.Disc(inner=zone_radius, outer=zone_radius+fade_width,
                              c_res=128, center=tuple(zone_center+[0,0,10]), normal=(0,0,1)),
-                     color='#E6A23C', opacity=.2, name='weak_signal_area', pickable=False)
+                     color='#E6A23C', opacity=.12, name='weak_signal_area', pickable=False)
     plotter.add_mesh(pv.Disc(inner=0, outer=zone_radius, c_res=128,
                              center=tuple(zone_center+[0,0,10]), normal=(0,0,1)),
-                     color='#D24848', opacity=.22, name='no_signal_area', pickable=False)
+                     color='#D24848', opacity=.12, name='no_signal_area', pickable=False)
     normals = np.column_stack((-sim.tangents[:, 1], sim.tangents[:, 0], np.zeros(len(points))))
     corridors = [pv.lines_from_points(points+side*sim.enter_threshold*normals) for side in (-1, 1)]
     for i, mesh in enumerate(corridors):
         plotter.add_mesh(mesh, color=teal, opacity=.35, line_width=1, name=f'tolerance_{i}', pickable=False)
     drone = plotter.add_mesh(pv.Sphere(radius=4, theta_resolution=16, phi_resolution=12),
-                            color=orange, name='actual_drone', pickable=False)
+                            color=orange, ambient=.55, name='actual_drone', pickable=False)
     target = plotter.add_mesh(pv.Sphere(radius=2, theta_resolution=12, phi_resolution=8),
                              color=teal, name='reference_position', pickable=False)
     connector = pv.Line(sim.reference, sim.reference+[.001, 0, 0])
     plotter.add_mesh(connector, color='#D24848', line_width=2, name='lateral_error', pickable=False)
     trail = pv.lines_from_points([sim.position, sim.position+[.001, 0, 0]])
-    plotter.add_mesh(trail, color=orange, line_width=2, name='actual_trail', pickable=False)
+    plotter.add_mesh(trail, color=orange, line_width=6, lighting=False, name='actual_trail', pickable=False)
     history = deque([sim.position.copy()], maxlen=1500)
-    hud = plotter.add_text('', position='upper_left', font_size=10, color=ink,
-                           name='cellular_status', render=False)
+    # Normalized overlay panels keep controls separate from the terrain.
+    from vtkmodules.vtkRenderingCore import vtkActor2D, vtkPolyDataMapper2D, vtkCoordinate
+    def panel(x0, y0, x1, y1, color, opacity=1.):
+        mesh = pv.PolyData([(x0,y0,0), (x1,y0,0), (x1,y1,0), (x0,y1,0)],
+                           faces=[4,0,1,2,3])
+        mapper = vtkPolyDataMapper2D()
+        mapper.SetInputData(mesh)
+        coordinate = vtkCoordinate()
+        coordinate.SetCoordinateSystemToNormalizedViewport()
+        mapper.SetTransformCoordinate(coordinate)
+        actor = vtkActor2D()
+        actor.SetMapper(mapper)
+        actor.GetProperty().SetColor(pv.Color(color).float_rgb)
+        actor.GetProperty().SetOpacity(opacity)
+        plotter.add_actor(actor, reset_camera=False, pickable=False)
+        return actor
+    panel(0., 0., .265, 1., '#FFFFFF', .97)
+    panel(.265, 0., .267, 1., '#D7E2EA')
+    panel(.285, .025, .975, .145, '#FFFFFF', .94)
+    overlay_texts = []
+    def label(text, x, y, size=11, color=ink):
+        actor = plotter.add_text(text, position=(0,0), font_size=size,
+                                 color=color, font='arial', font_file=font_file, render=False)
+        actor.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()
+        actor.GetPositionCoordinate().SetValue(x,y)
+        actor.GetTextProperty().SetVerticalJustificationToTop()
+        actor.GetTextProperty().SetLineSpacing(1.25)
+        overlay_texts.append((actor, actor.GetTextProperty().GetFontSize()))
+        return actor
+    label('ФиРМа / ПОЛЁТ', .018, .968, 21)
+    label('МАРШРУТ · ВЕТЕР · НАВИГАЦИЯ', .019, .922, 9, '#748799')
+    label('3D / ЯКУТИЯ', .29, .96, 17)
+    label('Copernicus DEM  •  высоты в метрах', .29, .925, 10, '#597080')
+    label('МАРШРУТ И ТРАЕКТОРИЯ', .29, .885, 10)
+    label('Синий — маршрут     Оранжевый — полёт', .29, .859, 10, '#597080')
+    label('УПРАВЛЕНИЕ ПОЛЁТОМ', .019, .285, 9, '#748799')
+    label('WASD / стрелки — камера   •   F — дрон   •   H — обзор', .30, .044, 9, '#597080')
+    hud = label('', .019, .866, 9)
+    hud_values = label('', .174, .866, 9)
+    hud.GetTextProperty().SetLineSpacing(1.05)
+    hud_values.GetTextProperty().SetLineSpacing(1.05)
+    status_badge = label('', .29, .805, 11)
+    terrain_actor = plotter.renderer.actors.get('terrain')
+    if terrain_actor is not None:
+        label('ВЫСОТА / м', .79, .247, 9, '#597080')
+        height_bar = plotter.add_scalar_bar(title='', mapper=terrain_actor.mapper,
+                               position_x=.79, position_y=.19, width=.17, height=.04,
+                               color=ink, fmt='%.0f', n_labels=3, title_font_size=11,
+                               label_font_size=10, vertical=False)
+        if font_file:
+            for prop in (height_bar.GetTitleTextProperty(), height_bar.GetLabelTextProperty()):
+                prop.SetFontFamily(4)
+                prop.SetFontFile(font_file)
+    label('Красный — нет сотовой связи   •   Фиолетовый — нет GNSS',
+          .30, .166, 9, '#597080')
     state = dict(playing=False, timer=False, follow=False, wall=perf_counter(), time_scale=1.,
                  busy=False,
                  accumulator=0., hud_time=-1., trail_time=0., camera_ref=sim.reference.copy(),
@@ -86,6 +141,7 @@ def attach_cellular_simulation(plotter, points):
     buttons = {}
     plotter.view_isometric()
     plotter.reset_camera()
+    plotter.camera.SetWindowCenter(-.24, 0.)
     overview = tuple(tuple(float(v) for v in part) for part in plotter.camera_position)
 
     def close_camera():
@@ -112,65 +168,38 @@ def attach_cellular_simulation(plotter, points):
             state['camera_ref'] = reference.copy()
         if force_hud or sim.time-state['hud_time'] >= .2:
             state['hud_time'] = sim.time
-            mode = (('ONBOARD TIMED PLAN' if not sim.link_up else
-                     'CELLULAR CORRECTION' if sim.active else 'CELLULAR MONITORING')
-                    if sim.control_mode == 'legacy' else
-                    'ONBOARD AUTOPILOT' if sim.control_mode == 'autopilot' else
-                    f'ONBOARD FEEDBACK + {sim.control_mode.upper()} FORECAST')
             saturated = abs(sim.command) >= sim.max_correction-.01
-            if not sim.link_up:
-                signal_status = 'NO LINK'
-            elif sim.signal_level < .8 and sim.control_mode != 'autopilot':
-                signal_status = 'WEAK - OFFLINE PLAN READY' if sim.onboard_plan else 'WEAK - PREPARING OFFLINE FLIGHT'
-            elif sim.signal_level < .8:
-                signal_status = 'WEAK - ONBOARD AUTOPILOT ACTIVE'
-            else:
-                signal_status = 'STABLE'
-            preparation = ('NOT NEEDED: ONBOARD AUTOPILOT' if sim.control_mode == 'autopilot' else
-                           'DELIVERED TO DRONE' if sim.instruction_delivered_time is not None else
-                           'SENDING' if sim.instruction_sent_time is not None else 'WAITING FOR WEAK SIGNAL')
-            prediction = (f'{sim.onboard_plan["predicted_error_60s"]:+.1f} m'
-                          if sim.onboard_plan else 'waiting')
-            next_turn = 'autopilot controls locally' if sim.control_mode == 'autopilot' else 'waiting for plan'
-            if sim.onboard_plan:
-                for offset, lateral in sim.onboard_plan['turn_schedule']:
-                    turn_time = sim.onboard_plan['issued_at']+offset
-                    if turn_time > sim.time:
-                        if sim.control_mode == 'legacy':
-                            angle = math.degrees(math.asin(min(1., abs(lateral)/sim.speed)))
-                            side = 'left' if lateral > 0 else 'right' if lateral < 0 else 'straight'
-                            next_turn = f't={turn_time:.0f} s, {side} {angle:.1f} deg'
-                        else:
-                            next_turn = f't={turn_time:.0f} s, forecast update'
-                        break
             text = (
-                f'Signal status: {signal_status}\n'
-                f'Signal quality: {sim.signal_level*100:.0f} %\n'
-                f'GNSS: {"AVAILABLE" if sim.gnss_up else "LOST - INS"}\n'
-                f'Navigation estimate error: {np.linalg.norm(sim.estimated_xy-sim.actual_xy):.1f} m\n'
-                f'Flight time: {sim.time:.1f} s\n'
-                f'Time acceleration: {state["time_scale"]:.0f}x\n'
-                f'Route distance: {sim.distance/1000:.2f} km\n'
-                f'Ground speed: {np.linalg.norm(sim.ground_velocity)*3.6:.1f} km/h\n'
-                f'Airspeed: {np.linalg.norm(sim.air_velocity)*3.6:.1f} km/h\n'
-                f'Wind speed: {np.linalg.norm(sim.wind_vector):.1f} m/s\n'
-                f'Wind east: {sim.wind_vector[0]:+.1f} m/s\n'
-                f'Wind north: {sim.wind_vector[1]:+.1f} m/s\n'
-                f'Route error: {sim.error:+.2f} m\n'
-                f'Goal distance: {np.linalg.norm(sim.actual_xy-sim.planned_goal[:2]):.1f} m\n'
-                f'Goal reached: {"YES" if sim.goal_reached else "NO"}\n'
-                f'Correction starts above: {sim.enter_threshold:g} m\n'
-                f'Correction ends inside: {sim.exit_threshold:g} m\n'
-                f'Last measured error: {sim.measured_error:+.2f} m\n'
-                f'Packets sent: {sim.sent}\n'
-                f'Network commands received: {sim.received}\n'
-                f'Plan steps executed: {sim.onboard_commands}\n'
-                f'Current lateral command: {sim.command:+.1f} m/s\n'
-                f'Next planned command: {next_turn}\n'
-                f'Offline instructions: {preparation}\n'
-                f'Predicted error after 60 s: {prediction}\n'
-                f'Control mode: {mode}'+(' (LIMIT REACHED)' if saturated else ''))
-            hud.SetText(2, text)
+                'ПОЛЁТ\n'
+                f'Время                         {sim.time:.1f} с\n'
+                f'Пройдено                     {sim.distance/1000:.2f} км\n'
+                f'Путевая скорость           {np.linalg.norm(sim.ground_velocity)*3.6:.1f} км/ч\n'
+                f'Воздушная скорость       {np.linalg.norm(sim.air_velocity)*3.6:.1f} км/ч\n\n'
+                'ВЕТЕР\n'
+                f'Скорость                      {np.linalg.norm(sim.wind_vector):.1f} м/с\n'
+                f'На восток                     {sim.wind_vector[0]:+.1f} м/с\n'
+                f'На север                       {sim.wind_vector[1]:+.1f} м/с\n\n'
+                'НАВИГАЦИЯ\n'
+                f'Ошибка маршрута         {sim.error:+.1f} м\n'
+                f'Ошибка координат        {np.linalg.norm(sim.estimated_xy-sim.actual_xy):.1f} м\n'
+                f'До цели                         {np.linalg.norm(sim.actual_xy-sim.planned_goal[:2])/1000:.2f} км\n'
+                f'Цель достигнута            {"Да" if sim.goal_reached else "Нет"}\n\n'
+                'СВЯЗЬ И УПРАВЛЕНИЕ\n'
+                f'Сотовый сигнал             {sim.signal_level*100:.0f} %\n'
+                f'GNSS                             {"Доступен" if sim.gnss_up else "Нет (ИНС)"}\n'
+                f'Боковая команда            {sim.command:+.1f} м/с\n'
+                f'Пакетов телеметрии       {sim.sent}\n'
+                f'Метод                            {sim.control_mode.upper()}\n'
+                f'План получен                 {"Да" if sim.instruction_delivered_time is not None else "Нет"}\n'
+                f'Шагов плана                   {sim.onboard_commands}')
+            import re
+            rows = [re.split(r' {2,}', row, maxsplit=1) for row in text.split('\n')]
+            hud.SetInput('\n'.join(row[0] for row in rows))
+            hud_values.SetInput('\n'.join(row[1] if len(row) > 1 else '' for row in rows))
+            status_badge.SetInput(('ПАУЗА' if not state['playing'] else 'ПОЛЁТ') +
+                                  ('  /  ПРЕДЕЛ КОРРЕКЦИИ' if saturated else '') +
+                                  ('  /  НЕТ СОТОВОЙ СВЯЗИ' if not sim.link_up else ''))
+            status_badge.GetTextProperty().SetColor(pv.Color('#BA4B32' if saturated else teal).float_rgb)
         if render:
             plotter.render()
 
@@ -241,12 +270,18 @@ def attach_cellular_simulation(plotter, points):
         refresh(force_hud=True)
 
     for key, label, y, callback, initial in [
-        ('play', 'Play / pause', 85, play, False),
-        ('reset', 'Restart flight', 130, restart, False),
-        ('follow', 'Follow drone (off: entire route)', 175, follow, False)]:
+        ('play', 'Старт / пауза', 190, play, False),
+        ('reset', 'Начать заново', 145, restart, False),
+        ('follow', 'Следить за дроном', 100, follow, False)]:
         buttons[key] = plotter.add_checkbox_button_widget(callback, value=initial,
-            position=(15, y), size=24, color_on=teal, color_off='#A8B9BE')
-        plotter.add_text(label, position=(50, y+5), font_size=10, color=ink)
+            position=(26, y), size=24, color_on=teal, color_off='#D8E3EB',
+            background_color='#FFFFFF')
+        # Use the same normalized text layout as the information panels.
+        actor = plotter.add_text(label, position=(0,0), font_size=11, color=ink, font_file=font_file)
+        actor.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()
+        actor.GetPositionCoordinate().SetValue(.047, (y+25)/900)
+        actor.GetTextProperty().SetVerticalJustificationToTop()
+        overlay_texts.append((actor, actor.GetTextProperty().GetFontSize()))
 
     def threshold(value):
         sim.enter_threshold = float(value)
@@ -255,20 +290,34 @@ def attach_cellular_simulation(plotter, points):
             mesh.points = points+side*float(value)*normals
         refresh(force_hud=True)
 
-    plotter.add_slider_widget(threshold, (5, 30), value=10, title='Tolerance (m)',
-        pointa=(.63, .12), pointb=(.93, .12), interaction_event='always', color=teal)
+    tolerance_slider = plotter.add_slider_widget(threshold, (5, 30), value=10, title='Допуск отклонения / м',
+        pointa=(.32, .09), pointb=(.58, .09), interaction_event='always', color=teal)
     def set_time_scale(value):
         state['time_scale'] = float(round(value))
         state['wall'] = perf_counter()
         refresh(force_hud=True)
 
-    plotter.add_slider_widget(set_time_scale, (1, 50), value=1, title='Simulation speed (1-50x)',
-        pointa=(.63, .36), pointb=(.93, .36), interaction_event='always', color=orange,
+    speed_slider = plotter.add_slider_widget(set_time_scale, (1, 50), value=1, title='Скорость симуляции / x',
+        pointa=(.68, .09), pointb=(.94, .09), interaction_event='always', color=orange,
         fmt='%.0f')
-    plotter.add_text('Teal: plan   Orange: drone   Amber: signal fading   Red: no cell   Purple: no GNSS\n'
-                     'WASD / arrows: move camera   Space: play/pause   F: follow   H: overview\n'
-                     'Mouse: rotate / zoom',
-                     position='lower_left', font_size=10, color=ink)
+    for slider in (tolerance_slider, speed_slider):
+        rep = slider.GetRepresentation()
+        rep.SetSliderLength(.018)
+        rep.SetSliderWidth(.022)
+        rep.SetTubeWidth(.004)
+        rep.SetEndCapLength(.004)
+        rep.SetEndCapWidth(.014)
+        rep.SetTitleHeight(.016)
+        rep.GetTitleProperty().SetColor(pv.Color(ink).float_rgb)
+        rep.GetLabelProperty().SetColor(pv.Color(ink).float_rgb)
+        rep.GetTitleProperty().ShadowOff()
+        rep.GetLabelProperty().ShadowOff()
+        rep.SetLabelHeight(.017)
+        if font_file:
+            for prop in (rep.GetTitleProperty(), rep.GetLabelProperty()):
+                prop.SetFontFamily(4)
+                prop.SetFontFile(font_file)
+
     def toggle():
         play(not state['playing'])
         buttons['play'].GetRepresentation().SetState(int(state['playing']))
@@ -297,6 +346,18 @@ def attach_cellular_simulation(plotter, points):
         plotter.add_key_event(key, lambda direction=direction: move_camera(direction))
     plotter.add_key_event('f', lambda: follow(True))
     plotter.add_key_event('h', lambda: follow(False))
+    def resize_overlay(*_):
+        width, height = plotter.window_size
+        scale = max(.5, min(width/1360., height/900.))
+        for actor, original_size in overlay_texts:
+            actor.GetTextProperty().SetFontSize(max(9, int(original_size*scale)))
+        for key, y in (('play',190), ('reset',145), ('follow',100)):
+            rep = buttons[key].GetRepresentation()
+            left, bottom = 26*width/1360., y*height/900.
+            rep.PlaceWidget([left,left+24*scale,bottom,bottom+24*scale,0.,0.])
+    plotter.iren.add_observer('ConfigureEvent', resize_overlay)
+    plotter._resize_overlay = resize_overlay
+    plotter._overlay_texts = overlay_texts
     plotter._cellular_simulation = sim
     plotter._zone_wind = actual_wind
     plotter._zone_center = zone_center

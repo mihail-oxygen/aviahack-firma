@@ -415,8 +415,14 @@ def create_interactive_plotter(dem_path: Path, waypoints: list[tuple[float, floa
         if not np.all(valid):
             cells_valid = valid[:-1, :-1] & valid[1:, :-1] & valid[:-1, 1:] & valid[1:, 1:]
             grid = grid.hide_cells(np.flatnonzero(~cells_valid.ravel(order="F")))
-        plotter.add_mesh(grid, color=IVORY, show_scalar_bar=False, ambient=0.35,
-                         diffuse=0.6, specular=0.08, pickable=True, name="terrain")
+        elevation_cmap = LinearSegmentedColormap.from_list(
+            "geographic_height", ["#39775b", "#77a66b", "#b5c383", "#e2cc95",
+                                   "#c4a17a", "#997e6c", "#ded6ca", "#f5f2eb"])
+        plotter.add_mesh(grid, scalars="Elevation (m)", cmap=elevation_cmap,
+                         show_scalar_bar=not cellular_sim, ambient=0.3,
+                         diffuse=0.7, specular=0., pickable=True, name="terrain",
+                         scalar_bar_args=dict(title="Elevation / m", color=INK,
+                                              fmt="%.0f", n_labels=4))
 
         # Latitude and longitude lines follow the actual terrain surface.
         grid_offset = max(6.0, float(np.ptp(values[valid])) * 0.006)
