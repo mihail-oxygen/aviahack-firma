@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "currency": "RUB",
+  "scenarios": {
+    "base": {
+      "flights_per_year": 500,
+      "cargo_mass_kg": 20,
+      "rate_rub_per_kg_km": 8,
+      "distance_before_km": 109.6,
+      "distance_after_km": 89.3,
+      "affected_share": 0.6,
+      "variable_cost_share": 0.5,
+      "prevented_failures_per_year": 25,
+      "loss_per_failure_rub": 30000,
+      "investment_rub": 600000,
+      "annual_support_rub": 120000
+    },
+    "cautious": {
+      "flights_per_year": 300,
+      "cargo_mass_kg": 20,
+      "rate_rub_per_kg_km": 8,
+      "distance_before_km": 109.6,
+      "distance_after_km": 89.3,
+      "affected_share": 0.3,
+      "variable_cost_share": 0.3,
+      "prevented_failures_per_year": 10,
+      "loss_per_failure_rub": 20000,
+      "investment_rub": 800000,
+      "annual_support_rub": 180000
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "currency": "RUB",
+  "scenarios": {
+    "base": {
+      "transport_savings_rub": 487200,
+      "avoided_losses_rub": 750000,
+      "annual_net_savings_rub": 1117200,
+      "payback_possible": true,
+      "payback_months": 6.44,
+      "first_year_effect_rub": 517200,
+      "three_year_effect_rub": 2751600
+    },
+    "cautious": {
+      "transport_savings_rub": 87696,
+      "avoided_losses_rub": 200000,
+      "annual_net_savings_rub": 107696,
+      "payback_possible": true,
+      "payback_months": 89.14,
+      "first_year_effect_rub": -692304,
+      "three_year_effect_rub": -476912
+    }
+  }
+}
