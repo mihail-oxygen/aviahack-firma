@@ -51,6 +51,8 @@ class CellularSimulation:
         self.next_telemetry = 0.
         self.sent = self.received = 0
         self.measured_error = self.estimated_crosswind = 0.
+        self.estimated_crosswind_slope = 0.
+        self.last_wind_sample = None
         self.active = self.controller_active = self.trim_enabled = False
         self.rng = np.random.default_rng(self.seed)
         self.uplink_queue, self.downlink_queue = deque(), deque()
@@ -65,6 +67,7 @@ class CellularSimulation:
         self.instruction_delivered_time = None
         self.instruction_queue = deque()
         self.onboard_plan = None
+        self.onboard_schedule_index = -1
         self.onboard_bias = 0.
         self.last_onboard_sample = -1.
         self.onboard_commands = 0
@@ -105,6 +108,13 @@ class CellularSimulation:
             self.controller_active = False
         # Estimate crosswind using delivered velocity measurements, not live wind.
         wind_estimate = float(np.dot(packet['ground_velocity']-packet['air_velocity'], packet['normal']))
+        if self.last_wind_sample is not None:
+            previous_time, previous_wind = self.last_wind_sample
+            sample_dt = packet['timestamp']-previous_time
+            if sample_dt > 0:
+                slope = float(np.clip((wind_estimate-previous_wind)/sample_dt, -.08, .08))
+                self.estimated_crosswind_slope += .25*(slope-self.estimated_crosswind_slope)
+        self.last_wind_sample = (packet['timestamp'], wind_estimate)
         self.estimated_crosswind += .5*(wind_estimate-self.estimated_crosswind)
         trim = -self.estimated_crosswind if self.trim_enabled else 0.
         command = trim - (self.gain*observed if self.controller_active else 0.)
@@ -142,14 +152,15 @@ class CellularSimulation:
                 self.events.append(dict(t=self.time, event='signal_weakening', quality=self.signal_level))
             if weak and (self.last_instruction_sent_time is None or
                          self.time-self.last_instruction_sent_time >= 10.):
-                # Last ground estimate and a 60-second error projection are
-                # transmitted before signal loss, then refined on board.
-                forecast = (np.zeros(3) if self.forecast_wind is None else
-                            np.asarray(self.forecast_wind(*self.position, self.time), dtype=float))
-                expected_crosswind = float(np.dot(forecast, normal))
-                plan = dict(bias=self.estimated_crosswind-expected_crosswind, gain=self.gain,
-                            enter_m=self.enter_threshold, exit_m=self.exit_threshold,
-                            predicted_error_60s=self.measured_error+60*(self.estimated_crosswind+self.command))
+                # Only delivered telemetry informs this finite, timed plan.
+                # The hidden future wind field is never read by the controller.
+                schedule = []
+                for seconds in range(0, 421, 30):
+                    predicted_wind = self.estimated_crosswind + self.estimated_crosswind_slope*min(seconds, 45)
+                    lateral = float(np.clip(-predicted_wind, -self.max_correction, self.max_correction))
+                    schedule.append((seconds, lateral))
+                plan = dict(issued_at=self.time, turn_schedule=schedule,
+                            predicted_error_60s=self.measured_error+60*(self.estimated_crosswind+schedule[2][1]))
                 self.instruction_sent_time = self.time
                 self.last_instruction_sent_time = self.time
                 self.instruction_queue.append((self.time+self.downlink/max(self.signal_level,.2), plan))
@@ -164,9 +175,24 @@ class CellularSimulation:
                     self.uplink_queue.clear()
                     self.downlink_queue.clear()
                     self.instruction_queue.clear()
+                    if self.onboard_plan is None:
+                        self.onboard_plan = dict(issued_at=self.time, turn_schedule=[(0, self.command)],
+                                                 predicted_error_60s=self.measured_error)
+                    self.onboard_schedule_index = -1
+                    self.active = self.controller_active = False
                 else:
                     self.synchronized_packets += len(self.offline_buffer)
                     self.offline_buffer.clear()
+            if not self.link_up:
+                age = max(0., self.time-self.onboard_plan['issued_at'])
+                schedule = self.onboard_plan['turn_schedule']
+                index = max(i for i, (start, _) in enumerate(schedule) if start <= age)
+                if index != self.onboard_schedule_index:
+                    self.onboard_schedule_index = index
+                    self.command = schedule[index][1]
+                    self.onboard_commands += 1
+                    self.events.append(dict(t=self.time, event='onboard_command', scheduled=True,
+                                            command_mps=self.command, plan_offset_s=schedule[index][0]))
             change = np.clip(self.command-self.applied_correction, -self.acceleration*h, self.acceleration*h)
             self.applied_correction += float(change)
             forward = math.sqrt(max(0., self.speed**2-self.applied_correction**2))
@@ -183,29 +209,7 @@ class CellularSimulation:
                     self.sent += 1
                 else:
                     self.offline_buffer.append(packet)
-                    # The on-board model sees only the preflight field and current sensors.
-                    # Future ERA5 hour is read by the simulator's wind function only.
-                    forecast = (np.zeros(3) if self.forecast_wind is None else
-                                np.asarray(self.forecast_wind(*self.position, self.time), dtype=float))
-                    observed_crosswind = float(np.dot(packet['ground_velocity']-packet['air_velocity'], normal))
-                    expected_crosswind = float(np.dot(forecast, normal))
-                    self.onboard_bias += .2*(observed_crosswind-expected_crosswind-self.onboard_bias)
-                    estimate = expected_crosswind+self.onboard_bias
-                    onboard_enter = self.onboard_plan['enter_m'] if self.onboard_plan else self.enter_threshold
-                    onboard_exit = self.onboard_plan['exit_m'] if self.onboard_plan else self.exit_threshold
-                    onboard_gain = self.onboard_plan['gain'] if self.onboard_plan else self.gain
-                    if not self.controller_active and abs(packet['error']) > onboard_enter:
-                        self.controller_active = True
-                    elif self.controller_active and abs(packet['error']) <= onboard_exit:
-                        self.controller_active = False
-                    self.trim_enabled = True
-                    self.command = float(np.clip(-estimate-(onboard_gain*packet['error'] if self.controller_active else 0.),
-                                                  -self.max_correction, self.max_correction))
-                    self.active = self.controller_active
-                    self.measured_error = packet['error']
-                    self.onboard_commands += 1
-                    self.events.append(dict(t=self.time, event='onboard_command',
-                                            measured_error_m=packet['error'], command_mps=self.command))
+                    # Sensors are logged but cannot rewrite the uploaded plan.
                 self.next_telemetry += self.period
             while self.uplink_queue and self.uplink_queue[0][0] <= self.time+1e-9:
                 _, packet = self.uplink_queue.popleft()
@@ -213,7 +217,7 @@ class CellularSimulation:
             while self.instruction_queue and self.instruction_queue[0][0] <= self.time+1e-9:
                 _, plan = self.instruction_queue.popleft()
                 self.onboard_plan = plan
-                self.onboard_bias = plan['bias']
+                self.onboard_schedule_index = -1
                 self.instruction_delivered_time = self.time
                 self.events.append(dict(t=self.time, event='instruction_delivered',
                                         predicted_error_60s=plan['predicted_error_60s']))
