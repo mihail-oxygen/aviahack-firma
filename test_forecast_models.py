@@ -11,6 +11,29 @@ def quality(x, y):
 
 
 class ForecastModelTests(unittest.TestCase):
+    def test_cellular_and_gnss_fail_independently(self):
+        sim = CellularSimulation(ROUTE, speed_mps=20, control_mode='autopilot',
+                                 signal_quality=lambda x,y: 0. if 100 < x < 300 else 1.,
+                                 gnss_available=lambda x,y: not (500 < x < 700))
+        sim.step(40)
+        self.assertEqual(len(sim.link_transitions), 2)
+        self.assertEqual(len(sim.gnss_transitions), 2)
+        self.assertLess(sim.link_transitions[0][0], sim.gnss_transitions[0][0])
+
+    def test_hidden_wind_does_not_reveal_truth_during_dual_loss(self):
+        flights = []
+        for later in (3., 9.):
+            sim = CellularSimulation(ROUTE, speed_mps=20, control_mode='autopilot',
+                                     wind=lambda x,y,z,t,later=later: (0, 3. if x < 100 else later, 0),
+                                     signal_quality=lambda x,y: 0. if x >= 100 else 1.,
+                                     gnss_available=lambda x,y: x < 100)
+            sim.step(25)
+            flights.append(sim)
+        self.assertAlmostEqual(flights[0].command, flights[1].command, places=6)
+        np.testing.assert_allclose(flights[0].estimated_xy, flights[1].estimated_xy, atol=1e-6)
+        self.assertGreater(abs(flights[0].error-flights[1].error), 30.)
+        self.assertGreater(np.linalg.norm(flights[1].estimated_xy-flights[1].actual_xy), 30.)
+
     def test_onboard_autopilot_corrects_without_cellular(self):
         sim = CellularSimulation(ROUTE, speed_mps=20, wind=lambda *p: (0, 3, 0),
                                  signal_quality=lambda *p: 0., control_mode='autopilot')
