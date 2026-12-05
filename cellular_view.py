@@ -12,8 +12,8 @@ from coverage_field import PointCoverage
 
 def attach_cellular_simulation(plotter, points, forecast_profile=None):
     plotter.render_window.SetMultiSamples(4)
-    plotter.window_size = (1360, 900)
-    plotter.set_background('#EAF1F4', top='#F8FAFC')
+    plotter.window_size = (1440, 1000)
+    plotter.set_background('#EDEEF8', top='#FAFAFD')
     forecast = ArchivedWind()
     archived_actual_wind = ArchivedWind(truth=True)
     distances = np.r_[0., np.linalg.norm(np.diff(points[:, :2], axis=0), axis=1).cumsum()]
@@ -42,7 +42,7 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
                              goal_tolerance_m=10.)
     sim.forecast_profile = profile_name
     sim.signal_level = coverage(*sim.position[:2])
-    ink, orange, teal = '#203648', '#F46B32', '#087EA4'
+    ink, orange, teal = '#252549', '#FF8A00', '#3033BE'
     font_file = 'C:/Windows/Fonts/segoeui.ttf' if os.path.exists('C:/Windows/Fonts/segoeui.ttf') else None
     plotter.add_mesh(pv.lines_from_points(points), color=teal, line_width=5, lighting=False,
                      name='planned_route', pickable=False)
@@ -55,10 +55,20 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
     # Transparent interpolated layer follows the real DEM; height colours remain underneath.
     from matplotlib.colors import LinearSegmentedColormap
     coverage_cmap = LinearSegmentedColormap.from_list('coverage_quality',
-        [(0.,'#CF5263'),(.2,'#E4B04B'),(.5,'#42AC82'),(1.,'#168460')])
-    plotter.add_mesh(overlay, scalars='Signal quality', clim=(0.,1.),
-                     cmap=coverage_cmap, opacity=.075,
-                     nan_opacity=0., lighting=False, show_scalar_bar=False,
+        [(0.,'#D96C61'),(.25,'#DB9D55'),(.55,'#ABC4C9'),(1.,'#4D82DE')])
+    # Fade the support boundary too: unknown areas must not create a hard edge.
+    xy=overlay.points[:,:2]
+    nearest=np.empty(len(xy))
+    for start in range(0,len(xy),128):
+        delta=xy[start:start+128,None,:]-coverage.samples[None,:,:2]
+        nearest[start:start+128]=np.sqrt(np.min(np.sum(delta*delta,axis=2),axis=1))
+    support=np.clip(1-nearest/coverage.radius,0.,1.)
+    support=support*support*(3-2*support)
+    rgba=coverage_cmap(np.nan_to_num(overlay['Signal quality'],nan=0.))
+    rgba[:,3]=support*np.isfinite(overlay['Signal quality'])
+    overlay['Coverage RGBA']=(rgba*255).astype(np.uint8)
+    plotter.add_mesh(overlay, scalars='Coverage RGBA', rgb=True, opacity=.14,
+                     lighting=False, show_scalar_bar=False,
                      name='coverage_area', pickable=False)
     plotter._coverage_field = coverage
     plotter._coverage_overlay = overlay
@@ -91,9 +101,10 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
         actor.GetProperty().SetOpacity(opacity)
         plotter.add_actor(actor, reset_camera=False, pickable=False)
         return actor
-    panel(0., 0., .265, 1., '#FFFFFF', .97)
-    panel(.265, 0., .267, 1., '#D7E2EA')
-    panel(.285, .025, .975, .145, '#FFFFFF', .94)
+    panel(0., 0., .365, 1., '#FFFFFF', .99)
+    panel(0., .835, .365, 1., '#3033BE')
+    panel(.365, 0., .369, 1., '#FF8A00')
+    panel(.39, .025, .975, .145, '#FFFFFF', .94)
     overlay_texts = []
     def label(text, x, y, size=11, color=ink):
         actor = plotter.add_text(text, position=(0,0), font_size=size,
@@ -104,36 +115,37 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
         actor.GetTextProperty().SetLineSpacing(1.25)
         overlay_texts.append((actor, actor.GetTextProperty().GetFontSize()))
         return actor
-    label('ФиРМа / ПОЛЁТ', .018, .968, 21)
-    label('МАРШРУТ · ВЕТЕР · НАВИГАЦИЯ', .019, .922, 9, '#748799')
-    label('3D / ЯКУТИЯ', .29, .96, 17)
-    label('Copernicus DEM  •  высоты в метрах', .29, .925, 10, '#597080')
-    label('МАРШРУТ И ТРАЕКТОРИЯ', .29, .885, 10)
-    label('Синий — маршрут     Оранжевый — полёт', .29, .859, 10, '#597080')
-    label('УПРАВЛЕНИЕ ПОЛЁТОМ', .019, .285, 9, '#748799')
-    label('WASD / стрелки — камера   •   F — дрон   •   H — обзор', .30, .044, 9, '#597080')
-    hud = label('', .019, .866, 9)
-    hud_values = label('', .174, .866, 9)
-    hud.GetTextProperty().SetLineSpacing(1.05)
-    hud_values.GetTextProperty().SetLineSpacing(1.05)
-    status_badge = label('', .29, .805, 11)
+    label('ФиРМа / ПОЛЁТ', .020, .970, 21, '#FFFFFF')
+    label('ЯКУТИЯ  /  РЕЛЬЕФ И СВЯЗЬ', .022, .920, 12, '#FFFFFF')
+    label('Copernicus DEM  •  высоты в метрах', .022, .879, 10, '#D7DAFF')
+    label('УПРАВЛЕНИЕ ПОЛЁТОМ', .022, .148, 9, teal)
+    label('WASD / стрелки — камера   •   F — дрон   •   H — обзор', .405, .044, 9, '#5E627D')
+    hud = label('', .022, .830, 9)
+    hud_values = label('', .251, .830, 9)
+    hud.GetTextProperty().SetLineSpacing(1.0)
+    hud_values.GetTextProperty().SetLineSpacing(1.0)
+    status_badge = label('', .022, .854, 8, '#FFFFFF')
     terrain_actor = plotter.renderer.actors.get('terrain')
     if terrain_actor is not None:
-        label('ВЫСОТА / м', .79, .247, 9, '#597080')
+        label('ВЫСОТА / м', .022, .247, 9, '#5E627D')
         height_bar = plotter.add_scalar_bar(title='', mapper=terrain_actor.mapper,
-                               position_x=.79, position_y=.19, width=.17, height=.04,
+                               position_x=.022, position_y=.208, width=.315, height=.024,
                                color=ink, fmt='%.0f', n_labels=3, title_font_size=11,
                                label_font_size=10, vertical=False)
         if font_file:
             for prop in (height_bar.GetTitleTextProperty(), height_bar.GetLabelTextProperty()):
                 prop.SetFontFamily(4)
                 prop.SetFontFile(font_file)
-    label('Связь: зелёный — есть · жёлтый — слабая · красный — нет · без слоя — неизвестно',
-          .30, .166, 8, '#597080')
-    label('Синтетическое покрытие · слой 100 м AGL · V — скрыть/показать',
-          .29, .775, 9, '#597080')
-    label('Рельеф — основной слой · статус GNSS — на панели слева',
-          .29, .748, 9, '#597080')
+    label('КАРТА И ПОКРЫТИЕ', .022, .370, 9, teal)
+    label('Синий — маршрут   •   Оранжевый — траектория', .022, .343, 9, '#5E627D')
+    label('Сотовый сигнал: плавная заливка без границ', .022, .317, 9, '#5E627D')
+    label('Нет связи                 Слабая                 Есть связь', .022, .290, 8, '#5E627D')
+    # A continuous legend for the same scalar field as the map, never contours.
+    for i in range(64):
+        q=i/63
+        panel(.022+i*.315/64,.265,.022+(i+1)*.315/64,.275,coverage_cmap(q)[:3])
+    label('Синтетический слой 100 м AGL  •  V — скрыть', .022, .190, 8, '#5E627D')
+    label('Без заливки — нет данных о покрытии', .022, .170, 8, '#5E627D')
     state = dict(playing=False, timer=False, follow=False, wall=perf_counter(), time_scale=1.,
                  busy=False,
                  accumulator=0., hud_time=-1., trail_time=0., camera_ref=sim.reference.copy(),
@@ -141,7 +153,8 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
     buttons = {}
     plotter.view_isometric()
     plotter.reset_camera()
-    plotter.camera.SetWindowCenter(-.24, 0.)
+    plotter.camera.SetWindowCenter(-.36, 0.)
+    plotter.camera.zoom(.90)
     overview = tuple(tuple(float(v) for v in part) for part in plotter.camera_position)
 
     def close_camera():
@@ -209,18 +222,16 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
                 f'{online_stats}'
                 f'План получен                 {"Да" if sim.instruction_delivered_time is not None else "Нет"}\n'
                 f'Шагов плана                   {sim.onboard_commands}')
+            # Keep all parameters while reserving space for the fixed legend.
+            text=text.replace('\n\n','\n')
             import re
             rows = [re.split(r' {2,}', row, maxsplit=1) for row in text.split('\n')]
             hud.SetInput('\n'.join(row[0] for row in rows))
             hud_values.SetInput('\n'.join(row[1] if len(row) > 1 else '' for row in rows))
             status_badge.SetInput(('ПАУЗА' if not state['playing'] else 'ПОЛЁТ') +
-                                  ('  /  ВЫБОР ЗАФИКСИРОВАН' if profile_name=='auto' and not sim.gnss_up else '') +
-                                  ('  /  НАКОПЛЕНИЕ ИСТОРИИ' if sim.wind_predictor is not None and
-                                   len(sim.wind_predictor.samples) < 60 else '') +
-                                  ('  /  ПРЕДЕЛ КОРРЕКЦИИ' if saturated else '') +
-                                  ('  /  ПОКРЫТИЕ НЕИЗВЕСТНО' if coverage.quality(*sim.position[:2]) is None else
-                                   '  /  НЕТ СОТОВОЙ СВЯЗИ' if sim.signal_level <= 0 else ''))
-            status_badge.GetTextProperty().SetColor(pv.Color('#BA4B32' if saturated else teal).float_rgb)
+                                  ('  /  ИНС' if not sim.gnss_up else '') +
+                                  ('  /  ПРЕДЕЛ КОРРЕКЦИИ' if saturated else ''))
+            status_badge.GetTextProperty().SetColor(pv.Color('#FFD49A' if saturated else '#FFFFFF').float_rgb)
         if render:
             plotter.render()
 
@@ -292,16 +303,16 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
         refresh(force_hud=True)
 
     for key, label, y, callback, initial in [
-        ('play', 'Старт / пауза', 190, play, False),
-        ('reset', 'Начать заново', 145, restart, False),
-        ('follow', 'Следить за дроном', 100, follow, False)]:
+        ('play', 'Старт / пауза', 104, play, False),
+        ('reset', 'Начать заново', 64, restart, False),
+        ('follow', 'Следить за дроном', 24, follow, False)]:
         buttons[key] = plotter.add_checkbox_button_widget(callback, value=initial,
             position=(26, y), size=24, color_on=teal, color_off='#D8E3EB',
             background_color='#FFFFFF')
         # Use the same normalized text layout as the information panels.
         actor = plotter.add_text(label, position=(0,0), font_size=11, color=ink, font_file=font_file)
         actor.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()
-        actor.GetPositionCoordinate().SetValue(.047, (y+25)/900)
+        actor.GetPositionCoordinate().SetValue(.050, (y+25)/1000)
         actor.GetTextProperty().SetVerticalJustificationToTop()
         overlay_texts.append((actor, actor.GetTextProperty().GetFontSize()))
 
@@ -313,14 +324,14 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
         refresh(force_hud=True)
 
     tolerance_slider = plotter.add_slider_widget(threshold, (5, 30), value=10, title='Допуск отклонения / м',
-        pointa=(.32, .09), pointb=(.58, .09), interaction_event='always', color=teal)
+        pointa=(.42, .09), pointb=(.65, .09), interaction_event='always', color=teal)
     def set_time_scale(value):
         state['time_scale'] = float(round(value))
         state['wall'] = perf_counter()
         refresh(force_hud=True)
 
     speed_slider = plotter.add_slider_widget(set_time_scale, (1, 50), value=1, title='Скорость симуляции / x',
-        pointa=(.68, .09), pointb=(.94, .09), interaction_event='always', color=orange,
+        pointa=(.74, .09), pointb=(.95, .09), interaction_event='always', color=orange,
         fmt='%.0f')
     for slider in (tolerance_slider, speed_slider):
         rep = slider.GetRepresentation()
@@ -378,12 +389,12 @@ def attach_cellular_simulation(plotter, points, forecast_profile=None):
     plotter.add_key_event('h', lambda: follow(False))
     def resize_overlay(*_):
         width, height = plotter.window_size
-        scale = max(.5, min(width/1360., height/900.))
+        scale = max(.5, min(width/1440., height/1000.))
         for actor, original_size in overlay_texts:
             actor.GetTextProperty().SetFontSize(max(9, int(original_size*scale)))
-        for key, y in (('play',190), ('reset',145), ('follow',100)):
+        for key, y in (('play',104), ('reset',64), ('follow',24)):
             rep = buttons[key].GetRepresentation()
-            left, bottom = 26*width/1360., y*height/900.
+            left, bottom = 26*width/1440., y*height/1000.
             rep.PlaceWidget([left,left+24*scale,bottom,bottom+24*scale,0.,0.])
     plotter.iren.add_observer('ConfigureEvent', resize_overlay)
     plotter._resize_overlay = resize_overlay
