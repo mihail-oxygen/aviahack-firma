@@ -1,0 +1,679 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "evidence_type": "software_simulation_saved_results",
+  "source_commit": "4c5a65da150677e0318dad04d747ceefc8c16f29",
+  "baseline": "autopilot",
+  "with_firma_method": "persistence",
+  "interpretation": "With Firma denotes only the implemented forecast add-on, not the complete proposed product.",
+  "selection": "persistence chosen by lowest mean MAE among forecast methods on these same 8 scenarios; exploratory, no held-out validation",
+  "difference_definition": "with_firma - without_firma; absolute_difference = abs(difference)",
+  "improvement_definition": "100*(without_firma-with_firma)/without_firma; positive is lower, negative is worse for error/path/time; counts have no improvement percentage",
+  "missing_encoding": "JSON null; empty numeric CSV cells, with an explicit reason; never zero-fill",
+  "limitations": [
+    "Saved results aggregated without re-running simulations.",
+    "Same initial configuration, weather field function and RNG seed within a pair; sampled winds/noise need not match pointwise when trajectories or event times diverge.",
+    "No real flight tests, no calibrated TFM dynamics, no estimate of aircraft-loss probability.",
+    "Horizontal kinematics; source Z follows a reference path, ground_vz=0. 3D distance is an exported geometric statistic, not a physical vertical energy model.",
+    "The two experiments use different routes and outage conditions and MUST NOT be joined into a single flight table."
+  ],
+  "experiments": {
+    "existing_route_94km": {
+      "planned_length_horizontal_km": 94.76060574888274,
+      "planned_length_3d_km": 94.80340872214245,
+      "paired_runs": 1,
+      "total_analyzed_flights": 2,
+      "metrics": [
+        {
+          "metric": "mean_abs_cross_track_m",
+          "label": "Среднее абсолютное поперечное отклонение (MAE)",
+          "unit": "м",
+          "without_firma": null,
+          "with_firma": null,
+          "difference": null,
+          "absolute_difference": null,
+          "improvement_pct": null,
+          "aggregation": "not recorded",
+          "status": "missing",
+          "missing_reason": "Energy summary has no cross-track errors; referenced raw energy_*.csv are not in the published source tree."
+        },
+        {
+          "metric": "max_abs_cross_track_m",
+          "label": "Максимальное абсолютное поперечное отклонение",
+          "unit": "м",
+          "without_firma": null,
+          "with_firma": null,
+          "difference": null,
+          "absolute_difference": null,
+          "improvement_pct": null,
+          "aggregation": "not recorded",
+          "status": "missing",
+          "missing_reason": "No raw cross-track samples/XYZ trajectory files available for this pair."
+        },
+        {
+          "metric": "endpoint_error_m",
+          "label": "Ошибка конечного позиционирования по горизонтали",
+          "unit": "м",
+          "without_firma": 634.7967118050191,
+          "with_firma": 636.914927590344,
+          "difference": 2.118215785324878,
+          "absolute_difference": 2.118215785324878,
+          "improvement_pct": -0.33368411428941025,
+          "aggregation": "one saved flight per variant, at simulation termination",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "actual_path_3d_km",
+          "label": "Фактическая длина моделируемой траектории, 3D",
+          "unit": "км",
+          "without_firma": 97.04903849633033,
+          "with_firma": 97.01175982716599,
+          "difference": -0.037278669164336975,
+          "absolute_difference": 0.037278669164336975,
+          "improvement_pct": 0.03841219835036962,
+          "aggregation": "sum of 3D XYZ step distances in source exporter; carried from saved summary, not reintegrated",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "flight_time_s",
+          "label": "Продолжительность моделируемого рейса",
+          "unit": "с",
+          "without_firma": 2349.619999998153,
+          "with_firma": 2349.3599999981534,
+          "difference": -0.25999999999976353,
+          "absolute_difference": 0.25999999999976353,
+          "improvement_pct": 0.011065619121388476,
+          "aggregation": "source simulation elapsed time, not Python wall-clock",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "run_count",
+          "label": "Количество прогонов на вариант",
+          "unit": "прогонов",
+          "without_firma": 1.0,
+          "with_firma": 1.0,
+          "difference": 0.0,
+          "absolute_difference": 0.0,
+          "improvement_pct": null,
+          "aggregation": "one saved pair, fixed seed 7",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "actual_path_horizontal_km",
+          "label": "Фактическая длина траектории по горизонтали",
+          "unit": "км",
+          "without_firma": 97.00634165542068,
+          "with_firma": 96.96906047000265,
+          "difference": -0.037281185418038376,
+          "absolute_difference": 0.037281185418038376,
+          "improvement_pct": 0.038431699187735646,
+          "aggregation": "sum of horizontal XYZ step distances in source exporter",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "horizontal_excess_over_plan_km",
+          "label": "Превышение горизонтальной длины над плановой",
+          "unit": "км",
+          "without_firma": 2.2457359065379423,
+          "with_firma": 2.2084547211199097,
+          "difference": -0.0372811854180326,
+          "absolute_difference": 0.0372811854180326,
+          "improvement_pct": 1.6600876937264541,
+          "aggregation": "horizontal actual path minus horizontal planned polyline; failed arrivals, not delivery overhead",
+          "status": "available",
+          "missing_reason": null
+        }
+      ],
+      "settings": {
+        "route_csv": "data/routes/route.csv",
+        "planned_length_m": 94760.60574888278,
+        "zone_center_xyz_m": [
+          -10709.384076320144,
+          -2336.886513173319,
+          1400.0
+        ],
+        "cellular_radius_m": 7000.0,
+        "cellular_fade_width_m": 4000.0,
+        "gnss_center_offset_east_m": 1000.0,
+        "gnss_radius_m": 4500.0,
+        "wind": "ArchivedWind(truth=True) with the cellular_view spatial amplification; forecast is ArchivedWind(truth=False)",
+        "goal_tolerance_m": 10.0,
+        "sample_dt_s": 0.02,
+        "forecast_method": "persistence",
+        "comparison_scenario": "two 9 km routes; two overlapping cellular/GNSS gaps; two wind phases"
+      },
+      "success_without_firma": false,
+      "success_with_firma": false,
+      "goal_tolerance_m": 10.0,
+      "independent_trajectory_recalculation_available": false,
+      "availability": "Saved summary only; raw trajectory CSVs not tracked in the source commit."
+    },
+    "paired_scenario_grid": {
+      "paired_runs": 8,
+      "total_analyzed_flights": 16,
+      "source_flights_all_methods": 32,
+      "metrics": [
+        {
+          "metric": "mean_abs_cross_track_m",
+          "label": "Среднее абсолютное поперечное отклонение (MAE)",
+          "unit": "м",
+          "without_firma": 42.83853157477847,
+          "with_firma": 44.604916469413446,
+          "difference": 1.7663848946349745,
+          "absolute_difference": 1.7663848946349745,
+          "improvement_pct": -4.12335537587602,
+          "aggregation": "unweighted mean of 8 per-flight MAEs; source sampling ~1 s",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "max_abs_cross_track_m",
+          "label": "Максимальное абсолютное поперечное отклонение",
+          "unit": "м",
+          "without_firma": 330.95168549619046,
+          "with_firma": 340.58739163833195,
+          "difference": 9.635706142141487,
+          "absolute_difference": 9.635706142141487,
+          "improvement_pct": -2.911514448912635,
+          "aggregation": "maximum across all 8 flights, at saved error sample times",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "endpoint_error_m",
+          "label": "Ошибка конечного позиционирования по горизонтали",
+          "unit": "м",
+          "without_firma": 57.97811195411724,
+          "with_firma": 59.60410526631717,
+          "difference": 1.625993312199931,
+          "absolute_difference": 1.625993312199931,
+          "improvement_pct": -2.8044951058197807,
+          "aggregation": "unweighted mean of 8 per-flight horizontal endpoint errors",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "actual_path_3d_km",
+          "label": "Фактическая длина моделируемой траектории, 3D",
+          "unit": "км",
+          "without_firma": null,
+          "with_firma": null,
+          "difference": null,
+          "absolute_difference": null,
+          "improvement_pct": null,
+          "aggregation": "not recorded",
+          "status": "missing",
+          "missing_reason": "Per-step XYZ trajectories/path integrals are absent for this 32-flight experiment."
+        },
+        {
+          "metric": "flight_time_s",
+          "label": "Продолжительность моделируемого рейса",
+          "unit": "с",
+          "without_firma": null,
+          "with_firma": null,
+          "difference": null,
+          "absolute_difference": null,
+          "improvement_pct": null,
+          "aggregation": "not recorded",
+          "status": "missing",
+          "missing_reason": "total_compute_s is Python wall-clock computation, not simulated flight duration; samples are not a time series."
+        },
+        {
+          "metric": "run_count",
+          "label": "Количество прогонов на вариант",
+          "unit": "прогонов",
+          "without_firma": 8.0,
+          "with_firma": 8.0,
+          "difference": 0.0,
+          "absolute_difference": 0.0,
+          "improvement_pct": null,
+          "aggregation": "8 distinct paired scenario configurations, one fixed seed; not independent Monte Carlo trials",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "mean_signed_cross_track_m",
+          "label": "Среднее знаковое поперечное отклонение",
+          "unit": "м",
+          "without_firma": 25.92072298242632,
+          "with_firma": 29.57695622393438,
+          "difference": 3.656233241508062,
+          "absolute_difference": 3.656233241508062,
+          "improvement_pct": null,
+          "aggregation": "unweighted mean of signed per-flight means; percent not used as a quality criterion",
+          "status": "available",
+          "missing_reason": null
+        },
+        {
+          "metric": "mean_run_max_cross_track_m",
+          "label": "Среднее из максимумов отдельных прогонов",
+          "unit": "м",
+          "without_firma": 117.10937608955275,
+          "with_firma": 121.43229644491308,
+          "difference": 4.322920355360324,
+          "absolute_difference": 4.322920355360324,
+          "improvement_pct": -3.6913529041898543,
+          "aggregation": "mean of 8 maxima; NOT the overall maximum",
+          "status": "available",
+          "missing_reason": null
+        }
+      ],
+      "paired_scenarios": [
+        {
+          "route": "straight",
+          "gap_m": 1500,
+          "phase_s": 0,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 4.12873838733102,
+              "with_firma": 5.572359354352498,
+              "difference": 1.4436209670214781,
+              "absolute_difference": 1.4436209670214781,
+              "improvement_pct": -34.96518383076076,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 18.959399214191627,
+              "with_firma": 30.357331618206192,
+              "difference": 11.397932404014565,
+              "absolute_difference": 11.397932404014565,
+              "improvement_pct": -60.11758218310473,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 1.2009338515871304,
+              "with_firma": 1.226143342071038,
+              "difference": 0.025209490483907526,
+              "absolute_difference": 0.025209490483907526,
+              "improvement_pct": -2.099157289187174,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "route": "straight",
+          "gap_m": 1500,
+          "phase_s": 120,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 5.6679682379324685,
+              "with_firma": 6.35978623717659,
+              "difference": 0.6918179992441216,
+              "absolute_difference": 0.6918179992441216,
+              "improvement_pct": -12.205749400890774,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 31.601481623662625,
+              "with_firma": 36.25902302539634,
+              "difference": 4.657541401733713,
+              "absolute_difference": 4.657541401733713,
+              "improvement_pct": -14.738364033685778,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 0.7244693422070462,
+              "with_firma": 0.40404510074735983,
+              "difference": -0.32042424145968634,
+              "absolute_difference": 0.32042424145968634,
+              "improvement_pct": 44.228820019289685,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "route": "straight",
+          "gap_m": 3500,
+          "phase_s": 0,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 11.547161266918794,
+              "with_firma": 10.977072360661298,
+              "difference": -0.5700889062574959,
+              "absolute_difference": 0.5700889062574959,
+              "improvement_pct": 4.9370481028158055,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 61.688821589419256,
+              "with_firma": 32.66745776394814,
+              "difference": -29.021363825471113,
+              "absolute_difference": 29.021363825471113,
+              "improvement_pct": 47.04476934026699,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 0.5331539321803379,
+              "with_firma": 0.2565401587835228,
+              "difference": -0.2766137733968151,
+              "absolute_difference": 0.2766137733968151,
+              "improvement_pct": 51.88253461164593,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "route": "straight",
+          "gap_m": 3500,
+          "phase_s": 120,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 52.792232104730566,
+              "with_firma": 57.10711133094045,
+              "difference": 4.314879226209882,
+              "absolute_difference": 4.314879226209882,
+              "improvement_pct": -8.173322199466611,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 200.51680710023192,
+              "with_firma": 210.05407042256348,
+              "difference": 9.537263322331569,
+              "absolute_difference": 9.537263322331569,
+              "improvement_pct": -4.756341106889956,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 20.75240090206064,
+              "with_firma": 26.200821344302945,
+              "difference": 5.4484204422423055,
+              "absolute_difference": 5.4484204422423055,
+              "improvement_pct": -26.254410118403683,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "route": "dogleg",
+          "gap_m": 1500,
+          "phase_s": 0,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 33.762669144389946,
+              "with_firma": 33.60161590805932,
+              "difference": -0.1610532363306234,
+              "absolute_difference": 0.1610532363306234,
+              "improvement_pct": 0.477015711174554,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 69.58368366465211,
+              "with_firma": 74.14536554830755,
+              "difference": 4.561681883655439,
+              "absolute_difference": 4.561681883655439,
+              "improvement_pct": -6.555677485601028,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 37.190676695856524,
+              "with_firma": 36.50537743820296,
+              "difference": -0.6852992576535613,
+              "absolute_difference": 0.6852992576535613,
+              "improvement_pct": 1.8426641258988212,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "route": "dogleg",
+          "gap_m": 1500,
+          "phase_s": 120,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 61.1032265018862,
+              "with_firma": 61.20838388996816,
+              "difference": 0.10515738808196318,
+              "absolute_difference": 0.10515738808196318,
+              "improvement_pct": -0.17209793017839584,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 134.73123730980092,
+              "with_firma": 136.01643157003548,
+              "difference": 1.2851942602345616,
+              "absolute_difference": 1.2851942602345616,
+              "improvement_pct": -0.9538947952206412,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 88.66152125795246,
+              "with_firma": 89.82775455643376,
+              "difference": 1.166233298481302,
+              "absolute_difference": 1.166233298481302,
+              "improvement_pct": -1.315377045120007,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "route": "dogleg",
+          "gap_m": 3500,
+          "phase_s": 0,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 38.32277484335795,
+              "with_firma": 43.13785714817113,
+              "difference": 4.815082304813181,
+              "absolute_difference": 4.815082304813181,
+              "improvement_pct": -12.564545037499354,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 88.84189271827316,
+              "with_firma": 111.37129997251547,
+              "difference": 22.529407254242315,
+              "absolute_difference": 22.529407254242315,
+              "improvement_pct": -25.35899063484093,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 35.303746776454844,
+              "with_firma": 33.422046883312866,
+              "difference": -1.8816998931419775,
+              "absolute_difference": 1.8816998931419775,
+              "improvement_pct": 5.330028863669907,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        },
+        {
+          "route": "dogleg",
+          "gap_m": 3500,
+          "phase_s": 120,
+          "metrics": [
+            {
+              "metric": "mean_abs_cross_track_m",
+              "label": "Среднее абсолютное поперечное отклонение (MAE)",
+              "unit": "м",
+              "without_firma": 135.38348211168082,
+              "with_firma": 138.8751455259781,
+              "difference": 3.4916634142972782,
+              "absolute_difference": 3.4916634142972782,
+              "improvement_pct": -2.5790911563472183,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "max_abs_cross_track_m",
+              "label": "Максимальное абсолютное поперечное отклонение",
+              "unit": "м",
+              "without_firma": 330.95168549619046,
+              "with_firma": 340.58739163833195,
+              "difference": 9.635706142141487,
+              "absolute_difference": 9.635706142141487,
+              "improvement_pct": -2.911514448912635,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            },
+            {
+              "metric": "endpoint_error_m",
+              "label": "Ошибка конечного позиционирования по горизонтали",
+              "unit": "м",
+              "without_firma": 279.45799287463893,
+              "with_firma": 288.99011330668293,
+              "difference": 9.532120432043996,
+              "absolute_difference": 9.532120432043996,
+              "improvement_pct": -3.410931401171258,
+              "aggregation": "one paired scenario",
+              "status": "available",
+              "missing_reason": null
+            }
+          ]
+        }
+      ],
+      "settings": {
+        "routes": [
+          "straight",
+          "dogleg"
+        ],
+        "eastbound_extent_m": 9000,
+        "gap_lengths_m": [
+          1500,
+          3500
+        ],
+        "wind_phases_s": [
+          0,
+          120
+        ],
+        "seed": 7,
+        "measurement_noise_m": 0.8,
+        "wind_measurement_noise_mps": 0.6,
+        "wind": "ArchivedWind truth=True plus prescribed spatial amplification; forecast truth=False",
+        "gnss_unavailable_rule": "3100 < x < 2900 + gap_m; evaluated on actual position",
+        "weather_times": [
+          "2025-09-25T23:00",
+          "2025-09-26T00:00"
+        ],
+        "weather_type": "ERA5 historical direction plus prescribed synthetic speed/time and spatial scenario"
+      },
+      "alternative_forecasts": {
+        "persistence": {
+          "mae_m": 44.604916469413446,
+          "endpoint_error_m": 59.60410526631717
+        },
+        "ema": {
+          "mae_m": 45.72616891447633,
+          "endpoint_error_m": 61.78198477915995
+        },
+        "kalman": {
+          "mae_m": 45.77487248278728,
+          "endpoint_error_m": 61.84057211978867
+        }
+      },
+      "success_rate": null,
+      "success_reason": "This experiment does not enable the 10 m goal check; final error is not an arrival certificate."
+    }
+  }
+}

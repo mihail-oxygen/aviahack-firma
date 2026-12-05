@@ -1,0 +1,6 @@
+*.json text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.png binary
+source/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

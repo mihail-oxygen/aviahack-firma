@@ -1,0 +1,67 @@
+{
+  "source_commit": "4c5a65da150677e0318dad04d747ceefc8c16f29",
+  "source_branch": "feature/route-wind-cellular-simulation",
+  "files": [
+    {
+      "path": "data/routes/forecast_comparison.csv",
+      "sha256": "45889457f8c938c22693ec34de96bf0b9324f895a404df1b36f2bb13a8fb55bf",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/data/routes/forecast_comparison.csv"
+    },
+    {
+      "path": "data/routes/forecast_comparison.json",
+      "sha256": "0cf74442c299e42714c5e791ccdcfa419a528b9939c70bd1923483224b1bce40",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/data/routes/forecast_comparison.json"
+    },
+    {
+      "path": "data/routes/energy_trajectories_summary.json",
+      "sha256": "1d09680085ab41582ebf8c777962befcc86313b926a640c54660e4caaa3aa9cc",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/data/routes/energy_trajectories_summary.json"
+    },
+    {
+      "path": "data/routes/route.csv",
+      "sha256": "e3b542787d707cfdb431419015b450937ed1df676dee00041d329520443244ee",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/data/routes/route.csv"
+    },
+    {
+      "path": "data/processed/route_wind_scenario.json",
+      "sha256": "d06fa7f61d53bbdd9c8710db8310b9e3a80ceb38be58a856e77d1d321a1d0875",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/data/processed/route_wind_scenario.json"
+    },
+    {
+      "path": "scripts/compare_forecasts.py",
+      "sha256": "2fbb3812a7c3d4bd099c999167b8704b770d6769f50d5a1e1a2cae48bd14c2f6",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/scripts/compare_forecasts.py"
+    },
+    {
+      "path": "scripts/export_energy_trajectories.py",
+      "sha256": "073954447e94fac587d51064d7aee957770ce810606c6929c21fa19ae48b91db",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/scripts/export_energy_trajectories.py"
+    },
+    {
+      "path": "cellular_sim.py",
+      "sha256": "0882a1300cda7a30300577e11c43bb0554cc15ac847ddf3d4f0b49ce77b52713",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/cellular_sim.py"
+    },
+    {
+      "path": "archived_wind.py",
+      "sha256": "f2829bbfd85a9ca6dfbba23adfa169f64b5993bbdf6a56ed04c67f99f37873b9",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/archived_wind.py"
+    },
+    {
+      "path": "FORECAST_COMPARISON.md",
+      "sha256": "682ca300e75d5c28055c3150c0828c319db58686b677be876a158c393bc84b25",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/FORECAST_COMPARISON.md"
+    },
+    {
+      "path": "data/routes/ENERGY_TRAJECTORIES.md",
+      "sha256": "a50075c4a493cc1d50d3042170e8fbe18aeac1ab99458e66f547194e00c9362c",
+      "url": "https://github.com/mihail-oxygen/aviahack-firma/blob/4c5a65da150677e0318dad04d747ceefc8c16f29/data/routes/ENERGY_TRAJECTORIES.md"
+    }
+  ],
+  "date": "2026-12-05",
+  "verification_scope": "Saved results and generator configuration inspected; simulations not rerun.",
+  "missing_raw_trajectories": [
+    "data/routes/energy_autopilot.csv",
+    "data/routes/energy_persistence.csv"
+  ]
+}

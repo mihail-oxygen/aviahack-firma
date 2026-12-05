@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "eligible_for_completed_delivery_comparison": false,
+  "reason": "Both saved 94.76 km flights miss the 10 m goal tolerance. Raw trajectory CSVs unavailable; no power/thrust model.",
+  "source_commit": "4c5a65da150677e0318dad04d747ceefc8c16f29",
+  "accepted_economics_route_metrics": null,
+  "measured_energy_savings_wh": null,
+  "diagnostic_only": {
+    "actual_path_3d_km": {
+      "without_firma": 97.04903849633033,
+      "with_firma": 97.01175982716599,
+      "unit": "км"
+    },
+    "actual_path_horizontal_km": {
+      "without_firma": 97.00634165542068,
+      "with_firma": 96.96906047000265,
+      "unit": "км"
+    },
+    "horizontal_excess_over_plan_km": {
+      "without_firma": 2.2457359065379423,
+      "with_firma": 2.2084547211199097,
+      "unit": "км"
+    },
+    "flight_time_s": {
+      "without_firma": 2349.619999998153,
+      "with_firma": 2349.3599999981534,
+      "unit": "с"
+    },
+    "endpoint_error_m": {
+      "without_firma": 634.7967118050191,
+      "with_firma": 636.914927590344,
+      "unit": "м"
+    }
+  },
+  "simulation_summary_verified": true,
+  "trajectory_reintegrated": false,
+  "required_next": [
+    "Publish full XYZ/time/cross-track traces for this same pair.",
+    "Obtain comparable completed routes and phase durations before delivery savings claims.",
+    "Use validated aircraft power versus flight mode, battery temperature and payload."
+  ]
+}
