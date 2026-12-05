@@ -1,0 +1,110 @@
+{
+  "verified_cells": 109117,
+  "verified_layer_records": 545585,
+  "all_manifest_hashes_valid": true,
+  "partition_area_matches_district": true,
+  "model_reader_roundtrip_valid": true,
+  "every_cell_geometry_valid_and_in_district": true,
+  "boundary_tolerance_deg": 1e-10,
+  "max_outside_area_deg2": 1.4698382739202582e-16,
+  "outside_and_unsupported_height_rejected": true,
+  "examples": {
+    "unavailable": {
+      "cell_id": "cell:5:-211",
+      "lon": 128.1156397780333,
+      "lat": 63.11531342883786,
+      "height_agl_m": 50.0,
+      "result": {
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "lon": 128.1156397780333,
+        "lat": 63.11531342883786,
+        "evaluation": "analytic_terrain_profile_at_query_point",
+        "height_agl_m": 50.0,
+        "link_status": "unavailable",
+        "signal_quality": 0.0,
+        "serving_station_id": null,
+        "best_candidate_station_id": "syn-bs-0004",
+        "reachable_station_ids": [],
+        "link_margin_db": -15.8407,
+        "uplink_delay_s": null,
+        "downlink_delay_s": null,
+        "packet_loss_probability": 1.0,
+        "reason": "insufficient_link_margin",
+        "uplink_rx_dbm": -109.8407,
+        "downlink_rx_dbm": -93.3372,
+        "uplink_margin_db": -15.8407,
+        "downlink_margin_db": -1.3372,
+        "diffraction_loss_db": 6.065,
+        "distance_m": 24985.0125,
+        "max_obstacle_above_los_m": 0.1099
+      }
+    },
+    "degraded": {
+      "cell_id": "cell:-94:-201",
+      "lon": 126.14270659497097,
+      "lat": 63.18913923064942,
+      "height_agl_m": 300.0,
+      "result": {
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "lon": 126.14270659497097,
+        "lat": 63.18913923064942,
+        "evaluation": "analytic_terrain_profile_at_query_point",
+        "height_agl_m": 300.0,
+        "link_status": "degraded",
+        "signal_quality": 0.013,
+        "serving_station_id": "syn-bs-0002",
+        "best_candidate_station_id": "syn-bs-0002",
+        "reachable_station_ids": [
+          "syn-bs-0002"
+        ],
+        "link_margin_db": 0.2074,
+        "uplink_delay_s": 1.0,
+        "downlink_delay_s": 1.0,
+        "packet_loss_probability": 0.3456,
+        "reason": "bidirectional_link_budget",
+        "uplink_rx_dbm": -93.7926,
+        "downlink_rx_dbm": -77.2891,
+        "uplink_margin_db": 0.2074,
+        "downlink_margin_db": 14.7109,
+        "diffraction_loss_db": 0.0,
+        "distance_m": 10663.5852,
+        "max_obstacle_above_los_m": -24.8526
+      }
+    },
+    "available": {
+      "cell_id": "cell:-92:-196",
+      "lon": 126.17958699455119,
+      "lat": 63.23450018924978,
+      "height_agl_m": 200.0,
+      "result": {
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "lon": 126.17958699455119,
+        "lat": 63.23450018924978,
+        "evaluation": "analytic_terrain_profile_at_query_point",
+        "height_agl_m": 200.0,
+        "link_status": "available",
+        "signal_quality": 0.5246,
+        "serving_station_id": "syn-bs-0002",
+        "best_candidate_station_id": "syn-bs-0002",
+        "reachable_station_ids": [
+          "syn-bs-0002"
+        ],
+        "link_margin_db": 8.3929,
+        "uplink_delay_s": 0.3813,
+        "downlink_delay_s": 0.3813,
+        "packet_loss_probability": 0.1717,
+        "reason": "bidirectional_link_budget",
+        "uplink_rx_dbm": -85.6071,
+        "downlink_rx_dbm": -69.1036,
+        "uplink_margin_db": 8.3929,
+        "downlink_margin_db": 22.8964,
+        "diffraction_loss_db": 0.0,
+        "distance_m": 5305.1366,
+        "max_obstacle_above_los_m": -33.8625
+      }
+    }
+  }
+}

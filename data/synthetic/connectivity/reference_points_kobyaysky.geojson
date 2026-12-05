@@ -1,0 +1,583 @@
+{
+  "type": "FeatureCollection",
+  "role": "reference_only_not_used_by_synthetic_radio",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.475186,
+          63.918943
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 1,
+        "area": 42743,
+        "cell": 12541,
+        "range": 1000,
+        "samples": 5,
+        "created": 1505522081,
+        "updated": 1505525292,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:1:42743:12541"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.475021,
+          63.918644
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 1,
+        "area": 42743,
+        "cell": 12543,
+        "range": 1000,
+        "samples": 6,
+        "created": 1505520260,
+        "updated": 1505521408,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:1:42743:12543"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.48054504395,
+          63.921890258789
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 2,
+        "area": 1417,
+        "cell": 29801,
+        "range": 1000,
+        "samples": 1,
+        "created": 1488467819,
+        "updated": 1488467819,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:2:1417:29801"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.48054504395,
+          63.921890258789
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 2,
+        "area": 1417,
+        "cell": 29802,
+        "range": 1000,
+        "samples": 1,
+        "created": 1488467819,
+        "updated": 1488467819,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:2:1417:29802"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.48054504395,
+          63.921890258789
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 2,
+        "area": 1417,
+        "cell": 29803,
+        "range": 1000,
+        "samples": 1,
+        "created": 1488467819,
+        "updated": 1488467819,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:2:1417:29803"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.48054504395,
+          63.921890258789
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 2,
+        "area": 1417,
+        "cell": 29806,
+        "range": 1000,
+        "samples": 1,
+        "created": 1488467819,
+        "updated": 1488467819,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:2:1417:29806"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.051895,
+          63.877029
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 99,
+        "area": 31516,
+        "cell": 45762,
+        "range": 1000,
+        "samples": 6,
+        "created": 1386646126,
+        "updated": 1386646126,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:99:31516:45762"
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.045077,
+          63.876138
+        ]
+      },
+      "properties": {
+        "mcc": 250,
+        "net": 99,
+        "area": 31516,
+        "cell": 55741,
+        "range": 1000,
+        "samples": 19,
+        "created": 1383963710,
+        "updated": 1386646221,
+        "radio": "GSM",
+        "coverage_status": "unknown",
+        "source": "OpenCellID",
+        "position_kind": "estimated_cell",
+        "range_kind": "reported_estimate_not_coverage",
+        "snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "record_kind": "cell_estimate",
+        "source_layer": "historical_cells",
+        "source_snapshot": "historical OpenCellID via ClickHouse (observations through 2020)",
+        "source_attribution": {
+          "source": "https://opencellid.org",
+          "mirror": "https://clickhouse.com/docs/get-started/sample-datasets/cell-towers",
+          "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "text": "Cell data from OpenCellID, CC BY-SA 4.0; filtered by MCC and bounding box."
+        },
+        "within_project_district": true
+      },
+      "id": "historical_cells:GSM:250:99:31516:55741"
+    },
+    {
+      "type": "Feature",
+      "id": "candidates:osm/node/8994564800",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.4736337,
+          63.9230062
+        ]
+      },
+      "properties": {
+        "entity_kind": "mapped_physical_structure",
+        "classification": "telecom_candidate",
+        "cellular_use_confirmed_by": null,
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/node/8994564800",
+        "osm_type": "node",
+        "osm_id": 8994564800,
+        "osm_version": 1,
+        "osm_timestamp": "2021-08-10 01:14:09+00:00",
+        "position_kind": "mapped_node",
+        "survey_verified": false,
+        "operator_raw": null,
+        "structure_height_agl_m": 30.0,
+        "antenna_height_agl_m": null,
+        "ground_elevation_m": null,
+        "frequency_mhz": null,
+        "tx_power_dbm": null,
+        "antenna_gain_dbi": null,
+        "antenna_azimuth_deg": null,
+        "antenna_downtilt_deg": null,
+        "receiver_sensitivity_dbm": null,
+        "range_m": null,
+        "coverage_status": "not_modelled",
+        "terrain_model": null,
+        "terrain_profile_ref": null,
+        "range_model": null,
+        "tags": {
+          "height": "30",
+          "man_made": "mast",
+          "tower:construction": "lattice",
+          "tower:type": "communication"
+        },
+        "record_kind": "telecom_candidate",
+        "source_layer": "candidates",
+        "source_snapshot": "OSM structures: Kobyaysky district",
+        "source_attribution": {
+          "source": "https://www.openstreetmap.org",
+          "mirror": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+          "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "text": "© OpenStreetMap contributors, ODbL 1.0; filtered by tags and district boundary"
+        },
+        "within_project_district": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "candidates:osm/way/350690704",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.49953860000001,
+          63.57593534
+        ]
+      },
+      "properties": {
+        "entity_kind": "mapped_physical_structure",
+        "classification": "telecom_candidate",
+        "cellular_use_confirmed_by": null,
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/way/350690704",
+        "osm_type": "way",
+        "osm_id": 350690704,
+        "osm_version": 3,
+        "osm_timestamp": "2017-06-20 13:19:21+00:00",
+        "position_kind": "mean_of_way_vertices_not_surveyed",
+        "survey_verified": false,
+        "operator_raw": "ОАО «Вымпел-Коммуникации»",
+        "structure_height_agl_m": 30.0,
+        "antenna_height_agl_m": null,
+        "ground_elevation_m": null,
+        "frequency_mhz": null,
+        "tx_power_dbm": null,
+        "antenna_gain_dbi": null,
+        "antenna_azimuth_deg": null,
+        "antenna_downtilt_deg": null,
+        "receiver_sensitivity_dbm": null,
+        "range_m": null,
+        "coverage_status": "not_modelled",
+        "terrain_model": null,
+        "terrain_profile_ref": null,
+        "range_model": null,
+        "tags": {
+          "building": "yes",
+          "building:levels": "25",
+          "height": "30",
+          "man_made": "tower",
+          "name": "Базовая станция",
+          "operator": "ОАО «Вымпел-Коммуникации»",
+          "structure": "lattice",
+          "tower:type": "communication"
+        },
+        "record_kind": "telecom_candidate",
+        "source_layer": "candidates",
+        "source_snapshot": "OSM structures: Kobyaysky district",
+        "source_attribution": {
+          "source": "https://www.openstreetmap.org",
+          "mirror": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+          "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "text": "© OpenStreetMap contributors, ODbL 1.0; filtered by tags and district boundary"
+        },
+        "within_project_district": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "candidates:osm/way/445314026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.77117056,
+          63.92878024
+        ]
+      },
+      "properties": {
+        "entity_kind": "mapped_physical_structure",
+        "classification": "telecom_candidate",
+        "cellular_use_confirmed_by": null,
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/way/445314026",
+        "osm_type": "way",
+        "osm_id": 445314026,
+        "osm_version": 1,
+        "osm_timestamp": "2016-10-02 12:35:58+00:00",
+        "position_kind": "mean_of_way_vertices_not_surveyed",
+        "survey_verified": false,
+        "operator_raw": null,
+        "structure_height_agl_m": null,
+        "antenna_height_agl_m": null,
+        "ground_elevation_m": null,
+        "frequency_mhz": null,
+        "tx_power_dbm": null,
+        "antenna_gain_dbi": null,
+        "antenna_azimuth_deg": null,
+        "antenna_downtilt_deg": null,
+        "receiver_sensitivity_dbm": null,
+        "range_m": null,
+        "coverage_status": "not_modelled",
+        "terrain_model": null,
+        "terrain_profile_ref": null,
+        "range_model": null,
+        "tags": {
+          "building": "yes",
+          "man_made": "tower",
+          "name": "Антенна",
+          "tower:type": "communication"
+        },
+        "record_kind": "telecom_candidate",
+        "source_layer": "candidates",
+        "source_snapshot": "OSM structures: Kobyaysky district",
+        "source_attribution": {
+          "source": "https://www.openstreetmap.org",
+          "mirror": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+          "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "text": "© OpenStreetMap contributors, ODbL 1.0; filtered by tags and district boundary"
+        },
+        "within_project_district": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "candidates:osm/way/502777996",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.98542504,
+          63.190829859999994
+        ]
+      },
+      "properties": {
+        "entity_kind": "mapped_physical_structure",
+        "classification": "telecom_candidate",
+        "cellular_use_confirmed_by": null,
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/way/502777996",
+        "osm_type": "way",
+        "osm_id": 502777996,
+        "osm_version": 1,
+        "osm_timestamp": "2017-06-22 21:36:57+00:00",
+        "position_kind": "mean_of_way_vertices_not_surveyed",
+        "survey_verified": false,
+        "operator_raw": null,
+        "structure_height_agl_m": 25.0,
+        "antenna_height_agl_m": null,
+        "ground_elevation_m": null,
+        "frequency_mhz": null,
+        "tx_power_dbm": null,
+        "antenna_gain_dbi": null,
+        "antenna_azimuth_deg": null,
+        "antenna_downtilt_deg": null,
+        "receiver_sensitivity_dbm": null,
+        "range_m": null,
+        "coverage_status": "not_modelled",
+        "terrain_model": null,
+        "terrain_profile_ref": null,
+        "range_model": null,
+        "tags": {
+          "building": "yes",
+          "height": "25",
+          "man_made": "tower",
+          "name": "antenna",
+          "tower:type": "communication"
+        },
+        "record_kind": "telecom_candidate",
+        "source_layer": "candidates",
+        "source_snapshot": "OSM structures: Kobyaysky district",
+        "source_attribution": {
+          "source": "https://www.openstreetmap.org",
+          "mirror": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+          "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "text": "© OpenStreetMap contributors, ODbL 1.0; filtered by tags and district boundary"
+        },
+        "within_project_district": true
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "candidates:osm/way/505410355",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.46332367999999,
+          63.48750679999999
+        ]
+      },
+      "properties": {
+        "entity_kind": "mapped_physical_structure",
+        "classification": "telecom_candidate",
+        "cellular_use_confirmed_by": null,
+        "source": "OpenStreetMap",
+        "source_url": "https://www.openstreetmap.org/way/505410355",
+        "osm_type": "way",
+        "osm_id": 505410355,
+        "osm_version": 1,
+        "osm_timestamp": "2017-07-05 22:20:38+00:00",
+        "position_kind": "mean_of_way_vertices_not_surveyed",
+        "survey_verified": false,
+        "operator_raw": null,
+        "structure_height_agl_m": 35.0,
+        "antenna_height_agl_m": null,
+        "ground_elevation_m": null,
+        "frequency_mhz": null,
+        "tx_power_dbm": null,
+        "antenna_gain_dbi": null,
+        "antenna_azimuth_deg": null,
+        "antenna_downtilt_deg": null,
+        "receiver_sensitivity_dbm": null,
+        "range_m": null,
+        "coverage_status": "not_modelled",
+        "terrain_model": null,
+        "terrain_profile_ref": null,
+        "range_model": null,
+        "tags": {
+          "building": "yes",
+          "height": "35",
+          "man_made": "tower",
+          "name": "Antenna",
+          "tower:type": "communication"
+        },
+        "record_kind": "telecom_candidate",
+        "source_layer": "candidates",
+        "source_snapshot": "OSM structures: Kobyaysky district",
+        "source_attribution": {
+          "source": "https://www.openstreetmap.org",
+          "mirror": "https://download.geofabrik.de/russia/far-eastern-fed-district.html",
+          "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "text": "© OpenStreetMap contributors, ODbL 1.0; filtered by tags and district boundary"
+        },
+        "within_project_district": true
+      }
+    }
+  ]
+}

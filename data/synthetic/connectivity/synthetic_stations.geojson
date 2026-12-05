@@ -1,0 +1,4941 @@
+{
+  "type": "FeatureCollection",
+  "schema_version": 1,
+  "data_kind": "synthetic",
+  "scenario_id": "kobyaysky-synthetic-terrain-v1",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "syn-bs-0000",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.98082077181961,
+          63.297386679849836
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0000",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -151384.77240155227,
+        "y_m": -186203.3101297589,
+        "ground_elevation_synthetic_m": 531.1492900897371,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 591.1492900897371,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.64514214891835,
+          63.325548556854166
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0001",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -117977.71031417984,
+        "y_m": -184475.80492556264,
+        "ground_elevation_synthetic_m": 1059.6424188866235,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1089.6424188866235,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.20168431856479,
+          63.28104620564864
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0002",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -90243.7139805024,
+        "y_m": -190345.7572021683,
+        "ground_elevation_synthetic_m": 945.1325738212407,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1005.1325738212407,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0003",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.86922707478821,
+          63.3396812436234
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0003",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -56634.043691872655,
+        "y_m": -184583.84772040407,
+        "ground_elevation_synthetic_m": 638.7020586721261,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 688.7020586721261,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0004",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.04441189819897,
+          63.33717000015012
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0004",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 2224.6597761608946,
+        "y_m": -185367.14974015657,
+        "ground_elevation_synthetic_m": 1010.6705855028727,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1040.6705855028727,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0005",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.07332749620662,
+          63.495285121261105
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0005",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -195478.20423397032,
+        "y_m": -161697.2154554167,
+        "ground_elevation_synthetic_m": 818.6424038986775,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 848.6424038986775,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0006",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.66910049175951,
+          63.51809339205381
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0006",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -165717.96014490727,
+        "y_m": -160853.6778505096,
+        "ground_elevation_synthetic_m": 779.8770931038387,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 839.8770931038387,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0007",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.27765410863043,
+          63.51024484132199
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0007",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -135500.40838956152,
+        "y_m": -163171.31789951384,
+        "ground_elevation_synthetic_m": 949.221162210364,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 979.221162210364,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0008",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.885467099375,
+          63.54226231673344
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0008",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -105142.74557330622,
+        "y_m": -160756.92773137716,
+        "ground_elevation_synthetic_m": 1236.4850952758645,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1296.4850952758645,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0009",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.45434004096064,
+          63.51854348874362
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0009",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -76927.17799180171,
+        "y_m": -164215.45694683486,
+        "ground_elevation_synthetic_m": 938.9267762030205,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 988.9267762030205,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0010",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.02521325747082,
+          63.524981374198866
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0010",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -48507.015871314194,
+        "y_m": -164061.95254432093,
+        "ground_elevation_synthetic_m": 598.0695544368898,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 628.0695544368898,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0011",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.64277927098539,
+          63.53312999349774
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0011",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -17771.45289108837,
+        "y_m": -163476.08279938006,
+        "ground_elevation_synthetic_m": 1043.9676192897632,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1103.9676192897632,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0012",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.29954895545507,
+          63.51601485081277
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0012",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 14911.305302912224,
+        "y_m": -165398.6116541445,
+        "ground_elevation_synthetic_m": 954.0542985584303,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1004.0542985584303,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0013",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.8686119112944,
+          63.521593363626955
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0013",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 43229.08669889407,
+        "y_m": -164516.26305700597,
+        "ground_elevation_synthetic_m": 927.8554436435728,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 977.8554436435728,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0014",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.56654608858528,
+          63.55909477348862
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0014",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 77855.51241861036,
+        "y_m": -159671.277072416,
+        "ground_elevation_synthetic_m": 792.5637344409975,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 842.5637344409975,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0015",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          123.77383269764549,
+          63.74732175498925
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0015",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -208505.16380008272,
+        "y_m": -132704.79818687166,
+        "ground_elevation_synthetic_m": 1222.6740248081624,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1252.6740248081624,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0016",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.30333856653684,
+          63.76047579635448
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0016",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -182329.46152772038,
+        "y_m": -132872.0123479441,
+        "ground_elevation_synthetic_m": 786.2148838931054,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 846.2148838931054,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0017",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.9361308775329,
+          63.751503078865966
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0017",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -151194.67954129685,
+        "y_m": -135533.97961032955,
+        "ground_elevation_synthetic_m": 977.2357154216361,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1017.2357154216361,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0018",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.63236389372516,
+          63.752479750935954
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0018",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -116852.45638432742,
+        "y_m": -136895.75885230175,
+        "ground_elevation_synthetic_m": 1178.9854681564982,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1238.9854681564982,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0019",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.13860088944968,
+          63.78190477502895
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0019",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -91780.3892829036,
+        "y_m": -134449.70294992655,
+        "ground_elevation_synthetic_m": 1210.11161888393,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1270.11161888393,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0020",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.80116715434701,
+          63.77064274200419
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0020",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -59139.94121850522,
+        "y_m": -136492.70206900264,
+        "ground_elevation_synthetic_m": 884.7401589722224,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 914.7401589722224,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0021",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.36401421936668,
+          63.80979838850507
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0021",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -31331.832066010258,
+        "y_m": -132529.67402139775,
+        "ground_elevation_synthetic_m": 962.8843252402439,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 992.8843252402439,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0022",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.02213696016327,
+          63.800400840269155
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0022",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 1090.960271947738,
+        "y_m": -133734.05886084214,
+        "ground_elevation_synthetic_m": 1196.8459906765122,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1246.8459906765122,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0023",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.67728579056,
+          63.77647585244108
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0023",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 33405.88012511014,
+        "y_m": -136222.88118925702,
+        "ground_elevation_synthetic_m": 1169.8192205441565,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1229.8192205441565,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0024",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.19522643239708,
+          63.78001142919598
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0024",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 58942.46791606523,
+        "y_m": -135451.90877506312,
+        "ground_elevation_synthetic_m": 943.0406550484171,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 983.0406550484171,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0025",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.8808610202707,
+          63.75680962461138
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0025",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 92822.25880202555,
+        "y_m": -137217.59354546014,
+        "ground_elevation_synthetic_m": 1017.5546238342165,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1067.5546238342165,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.4888077108972,
+          63.74745316470417
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0026",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 122851.49009161248,
+        "y_m": -137226.8168776138,
+        "ground_elevation_synthetic_m": 1572.4111190483427,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1622.4111190483427,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0027",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.01732145859762,
+          63.75875128041761
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0027",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 148861.26205054473,
+        "y_m": -134836.95678321895,
+        "ground_elevation_synthetic_m": 1084.024958115765,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1124.024958115765,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0028",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.6868350865313,
+          63.758805492094325
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0028",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 181856.1403980449,
+        "y_m": -133086.10443735524,
+        "ground_elevation_synthetic_m": 807.0236585368596,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 837.0236585368596,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0029",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.19584324099853,
+          63.73610688259281
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0029",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 207093.62275687014,
+        "y_m": -134051.6354018666,
+        "ground_elevation_synthetic_m": 692.7157018622484,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 742.7157018622484,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0030",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.00770858866828,
+          63.94312437033249
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0030",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -195615.80428005382,
+        "y_m": -111666.302685947,
+        "ground_elevation_synthetic_m": 976.3872723845997,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1016.3872723845997,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0031",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.5711413094957,
+          63.95990386124393
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0031",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -167938.48051022209,
+        "y_m": -111413.63285711623,
+        "ground_elevation_synthetic_m": 878.8892819657958,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 908.8892819657958,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0032",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.19770472177206,
+          63.97677042265198
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0032",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -137191.33047189494,
+        "y_m": -111042.73300222078,
+        "ground_elevation_synthetic_m": 1034.927700515282,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1074.927700515282,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0033",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.88049033948916,
+          64.00634561161807
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0033",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -103669.79265261954,
+        "y_m": -109044.64294313794,
+        "ground_elevation_synthetic_m": 1137.8688890610374,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1187.8688890610374,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0034",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.47036973586383,
+          64.00878065152997
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0034",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -74818.02666408918,
+        "y_m": -109603.34434440419,
+        "ground_elevation_synthetic_m": 953.0782159280612,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1013.0782159280612,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0035",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.08867186899438,
+          64.04127140361626
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0035",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -44526.390810334124,
+        "y_m": -106563.77066487406,
+        "ground_elevation_synthetic_m": 724.7423312576348,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 764.7423312576348,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0036",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.63065066175949,
+          63.991823252429604
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0036",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -18078.506121870687,
+        "y_m": -112343.29615774182,
+        "ground_elevation_synthetic_m": 1024.6458676778504,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1084.6458676778504,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0037",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.3654949038419,
+          64.02219847387008
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0037",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 17870.396821866838,
+        "y_m": -108958.36628043244,
+        "ground_elevation_synthetic_m": 1167.7800561254905,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1197.7800561254905,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0038",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.9805361774625,
+          63.9819264881252
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0038",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 48009.47741558633,
+        "y_m": -113128.0684248832,
+        "ground_elevation_synthetic_m": 885.6362566951109,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 925.6362566951109,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0039",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.5843047388771,
+          63.97620606746077
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0039",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 77582.10804277634,
+        "y_m": -113167.86864986204,
+        "ground_elevation_synthetic_m": 932.5645835131885,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 992.5645835131885,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0040",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.13315433987694,
+          64.02149999150203
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0040",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 104280.29459732708,
+        "y_m": -107333.82963324354,
+        "ground_elevation_synthetic_m": 1337.1087541763072,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1377.1087541763072,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0041",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.70240240940777,
+          63.98257879191408
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0041",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 132276.58906678154,
+        "y_m": -110608.02662813073,
+        "ground_elevation_synthetic_m": 1428.6598750107235,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1458.6598750107235,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0042",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.4397264612751,
+          63.98451842548916
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0042",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 168321.9853361048,
+        "y_m": -108644.71316004265,
+        "ground_elevation_synthetic_m": 732.8703724662375,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 772.8703724662375,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0043",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.0396242753819,
+          63.969531559891735
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0043",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 197745.0451496693,
+        "y_m": -108581.35099195539,
+        "ground_elevation_synthetic_m": 817.1993746145027,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 847.1993746145027,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0044",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.93928154178077,
+          64.20303540501828
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0044",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -148619.54332047928,
+        "y_m": -85262.32788575206,
+        "ground_elevation_synthetic_m": 883.6100170355362,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 933.6100170355362,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0045",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.47895608355918,
+          64.19365278134576
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0045",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -122472.12870812554,
+        "y_m": -87461.23113848733,
+        "ground_elevation_synthetic_m": 1002.3234038873994,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1052.3234038873993,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0046",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.07308600552994,
+          64.22955346590601
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0046",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -93498.82632490214,
+        "y_m": -84473.34889598395,
+        "ground_elevation_synthetic_m": 1064.9605693701494,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1124.9605693701494,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0047",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.76487620055546,
+          64.23692799125935
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0047",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -59921.139392296864,
+        "y_m": -84488.58321638274,
+        "ground_elevation_synthetic_m": 734.4491090015628,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 784.4491090015628,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0048",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.3217666784987,
+          64.25125166866529
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0048",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -32888.48868246961,
+        "y_m": -83299.59298866289,
+        "ground_elevation_synthetic_m": 741.3061879246917,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 791.3061879246917,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0049",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.97936373537281,
+          64.26251627999304
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0049",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -1000.2937544153951,
+        "y_m": -82219.58768060838,
+        "ground_elevation_synthetic_m": 1107.8783393961817,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1157.8783393961817,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0050",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.55497412156834,
+          64.22895975425658
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0050",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 26933.36023965856,
+        "y_m": -85842.74052656122,
+        "ground_elevation_synthetic_m": 1116.7014320929472,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1146.7014320929472,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0051",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.27257632641425,
+          64.22076983885194
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0051",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 61773.93929842745,
+        "y_m": -86253.60901420882,
+        "ground_elevation_synthetic_m": 631.5516282838222,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 681.5516282838222,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0052",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.90549163438965,
+          64.26038567003918
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0052",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 92356.62586243603,
+        "y_m": -81069.05720266356,
+        "ground_elevation_synthetic_m": 898.716587292975,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 928.716587292975,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0053",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.420936205509,
+          64.19446030653667
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0053",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 117608.01917895729,
+        "y_m": -87560.82383411226,
+        "ground_elevation_synthetic_m": 1088.487849537502,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1138.487849537502,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0054",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.08768382449978,
+          64.20815156910827
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0054",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 149900.11630281783,
+        "y_m": -84629.12362164521,
+        "ground_elevation_synthetic_m": 1098.9425536029896,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1158.9425536029896,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0055",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.68186272641955,
+          64.21292013847699
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0055",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 178683.94681022587,
+        "y_m": -82558.30946686772,
+        "ground_elevation_synthetic_m": 537.9357961538599,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 597.9357961538599,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0056",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.26233922702167,
+          64.18108579988444
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0056",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 207051.0861623199,
+        "y_m": -84334.5772583545,
+        "ground_elevation_synthetic_m": 748.5613052354418,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 808.5613052354418,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0057",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.14503914769041,
+          64.41925084880198
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0057",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -137552.77010874983,
+        "y_m": -61647.54330294589,
+        "ground_elevation_synthetic_m": 1137.7055655674437,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1167.7055655674437,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0058",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.80191788462562,
+          64.44255584923167
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0058",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -105829.60177312979,
+        "y_m": -60312.84029906334,
+        "ground_elevation_synthetic_m": 1734.0654387299267,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1774.0654387299267,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0059",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.43930703278237,
+          64.48418255813907
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0059",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -75035.39929934424,
+        "y_m": -56583.680265075,
+        "ground_elevation_synthetic_m": 724.0514092790455,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 774.0514092790455,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0060",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.07029079557806,
+          64.50377898332805
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0060",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -44669.860116599804,
+        "y_m": -54995.40758507362,
+        "ground_elevation_synthetic_m": 526.7964366746887,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 556.7964366746887,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0061",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.6850201523992,
+          64.4908903175471
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0061",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -15141.519264945238,
+        "y_m": -56722.40175183849,
+        "ground_elevation_synthetic_m": 701.7592563132371,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 741.7592563132371,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0062",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.35840677275965,
+          64.50588344235048
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0062",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 17219.6466852659,
+        "y_m": -55039.82857706849,
+        "ground_elevation_synthetic_m": 998.1697005290199,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1048.1697005290198,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0063",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.99702793939187,
+          64.50592008804145
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0063",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 47900.30864740777,
+        "y_m": -54707.55492950752,
+        "ground_elevation_synthetic_m": 548.6336954782561,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 608.6336954782561,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0064",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.63177494958353,
+          64.47417962968147
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0064",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 78480.79533444466,
+        "y_m": -57612.40686219256,
+        "ground_elevation_synthetic_m": 784.2193604210523,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 834.2193604210523,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0065",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.22991759188585,
+          64.4595870645552
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0065",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 107294.99276102705,
+        "y_m": -58361.68657927443,
+        "ground_elevation_synthetic_m": 780.2995522539795,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 810.2995522539795,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0066",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.82935017423497,
+          64.44547033802823
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0066",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 136189.4367439097,
+        "y_m": -58782.590811232156,
+        "ground_elevation_synthetic_m": 889.3810149587449,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 939.3810149587449,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0067",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.407377039578,
+          64.42936481284566
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0067",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 164082.95785483505,
+        "y_m": -59206.4594894804,
+        "ground_elevation_synthetic_m": 764.561628046535,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 814.561628046535,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0068",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.97676470445612,
+          64.42496369371506
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0068",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 191497.41106230175,
+        "y_m": -58098.68617522216,
+        "ground_elevation_synthetic_m": 443.4304571659128,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 483.4304571659128,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0069",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.67367214291585,
+          64.39784639250885
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0069",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 225219.34647857727,
+        "y_m": -58823.54559450058,
+        "ground_elevation_synthetic_m": 919.9153324761595,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 969.9153324761595,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0070",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.41036105872924,
+          64.67804107156289
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0070",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -123599.58406161093,
+        "y_m": -33368.074420584635,
+        "ground_elevation_synthetic_m": 1038.0335718836197,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1088.0335718836197,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0071",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.11392864045449,
+          64.72952451686027
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0071",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -89860.9489886511,
+        "y_m": -28817.278113458553,
+        "ground_elevation_synthetic_m": 1058.6877146684487,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1088.6877146684487,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0072",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.67814863788527,
+          64.69595541487226
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0072",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -63062.04083126515,
+        "y_m": -33239.952868859065,
+        "ground_elevation_synthetic_m": 955.0984305117846,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1005.0984305117846,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0073",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.35993262879933,
+          64.71320047500241
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0073",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -30518.293906904608,
+        "y_m": -31821.224289546568,
+        "ground_elevation_synthetic_m": 1400.919206049617,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1430.919206049617,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0074",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.92680072621896,
+          64.68491284112088
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0074",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -3493.8331092253825,
+        "y_m": -35127.16024279859,
+        "ground_elevation_synthetic_m": 1119.7292803836617,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1179.7292803836617,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0075",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.65799742372744,
+          64.70040745111392
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0075",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 31387.97551938229,
+        "y_m": -33238.66306930552,
+        "ground_elevation_synthetic_m": 814.3006064025413,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 874.3006064025413,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0076",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.28697530033227,
+          64.70398096444586
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0076",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 61380.267970664194,
+        "y_m": -32379.641593417524,
+        "ground_elevation_synthetic_m": 673.1337773338514,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 723.1337773338514,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0077",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.8876759064269,
+          64.66989875734305
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0077",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 90135.3930247279,
+        "y_m": -35459.78116350909,
+        "ground_elevation_synthetic_m": 495.20935309837415,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 535.2093530983741,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0078",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.51177972875652,
+          64.70110289188962
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0078",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 119783.67372904961,
+        "y_m": -30948.529393610235,
+        "ground_elevation_synthetic_m": 1022.4657066983117,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1072.4657066983118,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0079",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.1381430385948,
+          64.70365729567605
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0079",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 149616.8436221257,
+        "y_m": -29331.75020814461,
+        "ground_elevation_synthetic_m": 895.8115204093975,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 945.8115204093975,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0080",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.7741479893129,
+          64.66730023234564
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0080",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 180146.17238020158,
+        "y_m": -31723.626774764212,
+        "ground_elevation_synthetic_m": 615.7672543697597,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 655.7672543697597,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0081",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.08888483928672,
+          64.93944851739818
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0081",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -137592.8843685917,
+        "y_m": -3586.590441661261,
+        "ground_elevation_synthetic_m": 1079.0917174136214,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1129.0917174136214,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0082",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.79013891635215,
+          64.8975827639564
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0082",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -104627.80207533266,
+        "y_m": -9592.381087549336,
+        "ground_elevation_synthetic_m": 1171.5479916740303,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1221.5479916740303,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0083",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.42699926931985,
+          64.91280209522166
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0083",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -74440.79462608192,
+        "y_m": -8796.980639606429,
+        "ground_elevation_synthetic_m": 907.6189502124065,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 947.6189502124065,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0084",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.08863999663403,
+          64.9642685554301
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0084",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -43049.72270277953,
+        "y_m": -3673.871643433986,
+        "ground_elevation_synthetic_m": 647.7392865574546,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 707.7392865574546,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0085",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.7127604004339,
+          64.95852763465606
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0085",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -13571.62917225384,
+        "y_m": -4593.058360813003,
+        "ground_elevation_synthetic_m": 1172.5038427441914,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1212.5038427441914,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0086",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.33724308622806,
+          64.92723725280652
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0086",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 15952.79121797144,
+        "y_m": -8069.979628186765,
+        "ground_elevation_synthetic_m": 1836.6862347627284,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1886.6862347627284,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0087",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.9785997821196,
+          64.9097240142135
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0087",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 46319.713847741936,
+        "y_m": -9707.034448538381,
+        "ground_elevation_synthetic_m": 1505.7082530270943,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1565.7082530270943,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0088",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.63928694694783,
+          64.93082935324855
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0088",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 77524.93703454373,
+        "y_m": -6708.142905016696,
+        "ground_elevation_synthetic_m": 739.2353118438252,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 799.2353118438252,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0089",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.185142112398,
+          64.92099235616455
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0089",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 103367.84391348105,
+        "y_m": -7024.508757604346,
+        "ground_elevation_synthetic_m": 878.9218044570043,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 918.9218044570043,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0090",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.82548180049668,
+          64.92646130544912
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0090",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 133612.97626199105,
+        "y_m": -5216.597442346013,
+        "ground_elevation_synthetic_m": 1237.525431910724,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1267.525431910724,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0091",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.42329537161714,
+          64.91304765656984
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0091",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 161937.0424805648,
+        "y_m": -5314.809544630407,
+        "ground_elevation_synthetic_m": 755.1895347313949,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 815.1895347313949,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0092",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          132.15655884092195,
+          64.8594291120325
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0092",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 196968.0291809164,
+        "y_m": -9204.10234259993,
+        "ground_elevation_synthetic_m": 835.7991913153502,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 875.7991913153502,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0093",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          125.4483726080098,
+          65.16164562310288
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0093",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -119612.64614393422,
+        "y_m": 20434.644210427854,
+        "ground_elevation_synthetic_m": 1316.4383826067399,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1356.4383826067399,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0094",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.03542529186396,
+          65.14437901670935
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0094",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -92163.95967748681,
+        "y_m": 17528.201245965953,
+        "ground_elevation_synthetic_m": 1248.6888165345208,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1298.6888165345208,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0095",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.78287682646805,
+          65.16081893283615
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0095",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -57069.480072443876,
+        "y_m": 18479.19586676634,
+        "ground_elevation_synthetic_m": 941.0343723130798,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 971.0343723130798,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0096",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.3884739381359,
+          65.19302783106322
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0096",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -28640.375911111776,
+        "y_m": 21659.826276286618,
+        "ground_elevation_synthetic_m": 794.4016897500537,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 834.4016897500537,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0097",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.00925295740583,
+          65.19341981367684
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0097",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 433.35621577498296,
+        "y_m": 21565.151319549746,
+        "ground_elevation_synthetic_m": 1320.8927264212768,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1350.8927264212768,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0098",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.68009968137244,
+          65.20156460895217
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0098",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 31841.59964070005,
+        "y_m": 22644.36448117852,
+        "ground_elevation_synthetic_m": 1349.3242089733317,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1389.3242089733317,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0099",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.32876386837174,
+          65.19849005410435
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0099",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 62215.06634428085,
+        "y_m": 22783.767144898535,
+        "ground_elevation_synthetic_m": 935.4156345912814,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 985.4156345912814,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0100",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.9341193545964,
+          65.1351684664362
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0100",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 90767.1111157577,
+        "y_m": 16457.71410325793,
+        "ground_elevation_synthetic_m": 1874.0371081515475,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1934.0371081515475,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0101",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.5295672928131,
+          65.15017308940716
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0101",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 118630.31697766924,
+        "y_m": 19114.962763642412,
+        "ground_elevation_synthetic_m": 1536.3681032288732,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1586.3681032288732,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0102",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.1421429102744,
+          65.13095805421585
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0102",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 147442.54914677708,
+        "y_m": 18262.596716371077,
+        "ground_elevation_synthetic_m": 1329.824632352553,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1389.824632352553,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0103",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.79611100972204,
+          65.15332566005824
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0103",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 177944.20756878742,
+        "y_m": 22434.548944867864,
+        "ground_elevation_synthetic_m": 854.1768696043775,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 894.1768696043775,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0104",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.41052103221169,
+          65.40911068433245
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0104",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -73828.47625398675,
+        "y_m": 46541.67127752863,
+        "ground_elevation_synthetic_m": 879.8911159833931,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 919.8911159833931,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0105",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.00014790090427,
+          65.42446312789852
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0105",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -46417.34650801355,
+        "y_m": 47692.5422545094,
+        "ground_elevation_synthetic_m": 795.8257469777657,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 835.8257469777657,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0106",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.70844696940155,
+          65.43406627980988
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0106",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -13530.715991436431,
+        "y_m": 48427.512301042465,
+        "ground_elevation_synthetic_m": 1071.80578545897,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1131.80578545897,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0107",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.3058336714782,
+          65.41677690392459
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0107",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 14202.808800518138,
+        "y_m": 46502.941953289235,
+        "ground_elevation_synthetic_m": 1851.3422538241896,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1881.3422538241896,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0108",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.95655233522677,
+          65.42921483948332
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0108",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 44399.32079060732,
+        "y_m": 48191.195213747575,
+        "ground_elevation_synthetic_m": 907.8204122956785,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 937.8204122956785,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0109",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.64134711588943,
+          65.4084655615677
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0109",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 76238.96843626129,
+        "y_m": 46531.304259252945,
+        "ground_elevation_synthetic_m": 902.2613833476325,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 952.2613833476325,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0110",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.21173211941294,
+          65.36853026453241
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0110",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 102878.91293716583,
+        "y_m": 42888.27629167792,
+        "ground_elevation_synthetic_m": 1218.2620718234984,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1258.2620718234984,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0111",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.86321468857997,
+          65.3897508678757
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0111",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 133055.96613369897,
+        "y_m": 46467.76074402696,
+        "ground_elevation_synthetic_m": 1215.189729025153,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1265.189729025153,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0112",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.61089661456808,
+          65.35933331037862
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0112",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 167959.59066738188,
+        "y_m": 44859.85317421927,
+        "ground_elevation_synthetic_m": 1691.8946938054582,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1751.8946938054582,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0113",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.32767456753766,
+          65.66128927455263
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0113",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -30931.289688325836,
+        "y_m": 73895.86455163591,
+        "ground_elevation_synthetic_m": 774.9403083293885,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 814.9403083293885,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0114",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.9990604940679,
+          65.66651260670623
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0114",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -43.21548377719637,
+        "y_m": 74313.76196007627,
+        "ground_elevation_synthetic_m": 1381.5663208985966,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1431.5663208985966,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0115",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.72313093648566,
+          65.61381331078965
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0115",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 33329.327385365366,
+        "y_m": 68628.45662902742,
+        "ground_elevation_synthetic_m": 992.5340307656913,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1032.5340307656913,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0116",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.31015466821484,
+          65.63490336546911
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0116",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 60333.357453709796,
+        "y_m": 71414.6143415163,
+        "ground_elevation_synthetic_m": 630.3199746441684,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 680.3199746441684,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0117",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.88818250268136,
+          65.60930859922748
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0117",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 87030.29287773061,
+        "y_m": 69235.41173178061,
+        "ground_elevation_synthetic_m": 555.9227870708203,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 595.9227870708203,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0118",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.64860561586624,
+          65.60637415554334
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0118",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 122074.9754046137,
+        "y_m": 70166.1326853677,
+        "ground_elevation_synthetic_m": 1129.023717371358,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1169.023717371358,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0119",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.30768374715862,
+          65.59173903562177
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0119",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 152511.31223103532,
+        "y_m": 69967.48732650076,
+        "ground_elevation_synthetic_m": 974.7965656813276,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1034.7965656813276,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0120",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.70370615424008,
+          65.90474288792004
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0120",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -13503.854952223162,
+        "y_m": 100908.18519193407,
+        "ground_elevation_synthetic_m": 1330.4337291498548,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 1370.4337291498548,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0121",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.26793348140652,
+          65.84825771973671
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0121",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 12238.140562936904,
+        "y_m": 94604.320045577,
+        "ground_elevation_synthetic_m": 1078.8014886639892,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1108.8014886639892,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0122",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.0178090063933,
+          65.87356023872935
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0122",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 46441.86532479366,
+        "y_m": 97773.70402065651,
+        "ground_elevation_synthetic_m": 655.0059687471303,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 705.0059687471303,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0123",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.7164427928879,
+          65.83872030333298
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0123",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 78419.37244761409,
+        "y_m": 94580.14431055023,
+        "ground_elevation_synthetic_m": 469.08203655069786,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 509.08203655069786,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0124",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          130.3071656230287,
+          65.83653693149677
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0124",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 105405.6797267758,
+        "y_m": 95196.11973310646,
+        "ground_elevation_synthetic_m": 712.1124074547866,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 742.1124074547866,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0125",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.00964832193847,
+          65.86827582068726
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0125",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 137307.55843604472,
+        "y_m": 100081.42227551155,
+        "ground_elevation_synthetic_m": 834.504877362591,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 894.504877362591,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0126",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.28051496321918,
+          66.0961839371301
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0126",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -32546.21955244544,
+        "y_m": 122407.88284085934,
+        "ground_elevation_synthetic_m": 1279.465506845776,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1309.465506845776,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0127",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.0131510856062,
+          66.137995668452
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0127",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 593.9326022075411,
+        "y_m": 126884.63832748296,
+        "ground_elevation_synthetic_m": 1143.7915939260981,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1173.7915939260981,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0128",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.6779373509734,
+          66.12719272229907
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0128",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 30629.555246428215,
+        "y_m": 125844.43970027252,
+        "ground_elevation_synthetic_m": 865.7894940660891,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 915.7894940660891,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0129",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.40109069072014,
+          66.12690840457589
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0129",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 63298.49170767345,
+        "y_m": 126350.56082539399,
+        "ground_elevation_synthetic_m": 657.8755600458443,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 717.8755600458443,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0130",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.9578264939469,
+          66.09543170471869
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0130",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 88552.77124122102,
+        "y_m": 123511.36518620251,
+        "ground_elevation_synthetic_m": 673.3255898744817,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 713.3255898744817,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0131",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.021629914738,
+          66.3428078246797
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0131",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -43827.559719849414,
+        "y_m": 150061.27418078747,
+        "ground_elevation_synthetic_m": 1390.415611424675,
+        "antenna_height_agl_m": 30.0,
+        "antenna_elevation_synthetic_m": 1420.415611424675,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0132",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          127.65847084211981,
+          66.34258710287588
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0132",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": -15300.015635481035,
+        "y_m": 149738.38664682556,
+        "ground_elevation_synthetic_m": 925.2754194447054,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 985.2754194447054,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0133",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.37261203096998,
+          66.35813557385731
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0133",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 16682.168236025445,
+        "y_m": 151479.92866163477,
+        "ground_elevation_synthetic_m": 1241.2655194719007,
+        "antenna_height_agl_m": 60.0,
+        "antenna_elevation_synthetic_m": 1301.2655194719007,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0134",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.0678653056728,
+          66.33161462725916
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0134",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 47857.490738615554,
+        "y_m": 148878.35730290937,
+        "ground_elevation_synthetic_m": 764.1522333472474,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 814.1522333472474,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0135",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          129.694454691268,
+          66.33713819060922
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0135",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 75916.2913278746,
+        "y_m": 150108.45426756915,
+        "ground_elevation_synthetic_m": 797.3127607284412,
+        "antenna_height_agl_m": 40.0,
+        "antenna_elevation_synthetic_m": 837.3127607284412,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "syn-bs-0136",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.6109309051001,
+          66.58208060950477
+        ]
+      },
+      "properties": {
+        "station_id": "syn-bs-0136",
+        "data_kind": "synthetic",
+        "scenario_id": "kobyaysky-synthetic-terrain-v1",
+        "record_kind": "synthetic_base_station",
+        "network_id": "synthetic-network",
+        "x_m": 27108.241404744433,
+        "y_m": 176532.3937165475,
+        "ground_elevation_synthetic_m": 1256.0016747441946,
+        "antenna_height_agl_m": 50.0,
+        "antenna_elevation_synthetic_m": 1306.0016747441946,
+        "real_elevation_amsl_m": null,
+        "antenna_pattern": "constant_gain_ideal_omni",
+        "azimuth_deg": null,
+        "downtilt_deg": 0,
+        "antenna_gain_dbi": 12,
+        "feeder_loss_db": 3,
+        "tx_power_downlink_dbm": 40,
+        "rx_sensitivity_uplink_dbm": -102,
+        "frequency_downlink_mhz": 900,
+        "frequency_uplink_mhz": 850,
+        "coverage_radius_m": null,
+        "range_kind": "terrain_dependent_no_single_radius",
+        "provenance": "generated_triangular_lattice_with_jitter_not_real_operator_data"
+      }
+    }
+  ],
+  "height_datum": "synthetic_local_vertical_datum_not_real_AMSL"
+}

@@ -1,0 +1,4 @@
+numpy==2.5.5
+shapely==2.2.0
+pyproj==3.7.2
+Pillow>=11,<14

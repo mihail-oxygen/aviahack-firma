@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "data_kind": "synthetic",
+  "encoding": "UTF-8",
+  "coverage_format": "gzip compressed JSON Lines; one GeoJSON Feature per line",
+  "coordinates": {
+    "geometry": "WGS84 [longitude,latitude]",
+    "x_m/y_m": "LAEA CRS in config/connectivity_demo.json",
+    "z": "synthetic vertical datum; never real AMSL",
+    "height_agl_m": "metres above the synthetic local surface"
+  },
+  "coverage_fields": {
+    "cell_id": {
+      "unit": null,
+      "meaning": "Stable projected-grid ID cell:i:j",
+      "nullable": false
+    },
+    "geometry": {
+      "unit": "degrees",
+      "meaning": "Clipped cell footprint, not a radio-radius buffer",
+      "nullable": false
+    },
+    "area_m2": {
+      "unit": "m2",
+      "meaning": "Area in equal-area projected CRS",
+      "nullable": false
+    },
+    "sample_lon/sample_lat": {
+      "unit": "degrees",
+      "meaning": "Representative point inside the clipped cell",
+      "nullable": false
+    },
+    "sample_x_m/sample_y_m": {
+      "unit": "m",
+      "meaning": "Same representative point in metric CRS",
+      "nullable": false
+    },
+    "ground_elevation_synthetic_m": {
+      "unit": "m",
+      "meaning": "Synthetic terrain height at sample; not measured elevation",
+      "nullable": false
+    },
+    "layers": {
+      "unit": null,
+      "meaning": "Independent results at 50,100,200,300,500 m AGL",
+      "nullable": false
+    },
+    "height_agl_m": {
+      "unit": "m",
+      "meaning": "Height above synthetic surface",
+      "nullable": false
+    },
+    "link_status": {
+      "unit": null,
+      "meaning": "available if minimum UL/DL fade-reserved margin >=8 dB; degraded if >=0; unavailable otherwise",
+      "nullable": false
+    },
+    "signal_quality": {
+      "unit": "dimensionless 0..1",
+      "meaning": "Synthetic margin-derived channel control, NOT RSRP/SINR/probability",
+      "nullable": false
+    },
+    "serving_station_id": {
+      "unit": null,
+      "meaning": "Single station satisfying both uplink and downlink, selected by max(min(UL margin,DL margin))",
+      "nullable": true
+    },
+    "best_candidate_station_id": {
+      "unit": null,
+      "meaning": "Best evaluated station, even if link unusable; null if all beyond safe evaluation horizon",
+      "nullable": true
+    },
+    "reachable_station_ids": {
+      "unit": null,
+      "meaning": "All evaluated stations satisfying BOTH directions; overlapping footprints retained",
+      "nullable": false
+    },
+    "link_margin_db": {
+      "unit": "dB",
+      "meaning": "min(uplink_margin_db,downlink_margin_db)",
+      "nullable": true
+    },
+    "uplink_rx_dbm/downlink_rx_dbm": {
+      "unit": "dBm",
+      "meaning": "Received power of selected best candidate, NOT LTE RSRP",
+      "nullable": true
+    },
+    "uplink_margin_db/downlink_margin_db": {
+      "unit": "dB",
+      "meaning": "Received power minus receiver sensitivity minus fade margin",
+      "nullable": true
+    },
+    "diffraction_loss_db": {
+      "unit": "dB",
+      "meaning": "Dominant knife-edge approximation at maximum UL/DL frequency",
+      "nullable": true
+    },
+    "max_obstacle_above_los_m": {
+      "unit": "m",
+      "meaning": "Largest profile excess over LOS, including effective-Earth bulge; negative means geometric LOS clear, but Fresnel clearance can still be insufficient",
+      "nullable": true
+    },
+    "distance_m": {
+      "unit": "m",
+      "meaning": "Horizontal LAEA distance to best evaluated candidate; radio path loss uses slant distance",
+      "nullable": true
+    },
+    "uplink_delay_s/downlink_delay_s": {
+      "unit": "s",
+      "meaning": "One-way delay model derived from synthetic quality; null if unavailable",
+      "nullable": true
+    },
+    "packet_loss_probability": {
+      "unit": "dimensionless 0..1",
+      "meaning": "Synthetic Bernoulli loss probability; 1 for unavailable; independent losses only",
+      "nullable": false
+    },
+    "reason": {
+      "unit": null,
+      "meaning": "Decision explanation; no viable candidate vs insufficient link budget",
+      "nullable": false
+    }
+  },
+  "station_fields": {
+    "tx_power_downlink_dbm": "Total abstract-channel transmitter power; not per-resource LTE power",
+    "rx_sensitivity_uplink_dbm": "Synthetic station receiver threshold",
+    "antenna_gain_dbi": "Constant ideal-omni gain used in link budget",
+    "feeder_loss_db": "Feeder/connector loss",
+    "antenna_height_agl_m": "Height above synthetic ground",
+    "antenna_elevation_synthetic_m": "Synthetic ground + antenna AGL",
+    "real_elevation_amsl_m": "null: no actual DEM involved",
+    "coverage_radius_m": "null by design: terrain-dependent coverage is not circular",
+    "frequency_uplink_mhz/frequency_downlink_mhz": "Abstract bidirectional channel frequencies; not a claim about a real operator",
+    "azimuth_deg": "null for constant-gain omni antenna; no sectors simulated",
+    "downtilt_deg": "0; ideal constant gain has no vertical lobes"
+  },
+  "footprint_fields": {
+    "geometry": "Union of usable grid cells PER station and height, including overlaps with other stations",
+    "max_usable_sample_distance_m": "Farthest usable SAMPLE; NOT a guaranteed uninterrupted radial range",
+    "max_usable_sample_distance_by_bearing_bin_m": "36 bins [0,10),[10,20),... clockwise from projected grid north; null if no samples; holes can precede reach"
+  },
+  "null_rules": [
+    "null means unknown/not evaluated/not applicable, never zero",
+    "Outside district or unsupported height is an error, never automatically unavailable"
+  ],
+  "sampling_warning": "Cell classification applies to its representative sample; resolution is 1km. Do not treat every subpoint as measured. Use model_input.link_at to recompute the analytic terrain profile at a precise coordinate.",
+  "terrain_warning": "Radio profile is evaluated from analytic hills/ridges/valleys, not interpolated from export raster. Synthetic terrain raster is only a visualization grid; keep terrain model/version/seed.",
+  "propagation_warning": "FSPL reference + chosen log-distance exponent + excess loss + one dominant knife-edge. Not a complete ITU-R P.526 implementation, not calibrated for Yakutia. Multiple diffraction, interference, capacity and antenna lobes are not simulated.",
+  "provenance": "District clipping boundary is OSM-derived; preserve attribution/ODbL information from manifest. Station/radio/terrain values are generated assumptions, not observations."
+}
